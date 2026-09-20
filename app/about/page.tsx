@@ -32,6 +32,11 @@ export default function AboutPage() {
         <p>
           Unlike many other online tools, we don't save your content or sell your data. Every tool on this site processes data client-side, right in your web browser. This ensures complete privacy and lightning-fast results.
         </p>
+
+        <h2>Contact Us</h2>
+        <p>
+          Have questions, suggestions, or need help? We'd love to hear from you. You can reach out to us at <strong>contact@seoopti.vercel.app</strong> and our team will get back to you as soon as possible.
+        </p>
       </div>
     </div>
   );

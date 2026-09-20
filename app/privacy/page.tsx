@@ -26,14 +26,20 @@ export default function PrivacyPage() {
           All data processing for our tools happens client-side, directly in your web browser. When you use tools like the JSON Formatter or Meta Tag Generator, your text or code is never sent to our servers.
         </p>
 
-        <h2>3. Cookies</h2>
+        <h2>3. Google AdSense and the DoubleClick DART Cookie</h2>
         <p>
-          We use cookies primarily for analytics and necessary site functionality. You can manage your cookie preferences using the consent banner on our website.
+          Google, as a third-party vendor, uses cookies to serve ads on our site. Google's use of the DART cookie enables it to serve ads to our users based on their visit to our site and other sites on the Internet.
+        </p>
+        <p>
+          Users may opt out of the use of the DART cookie by visiting the Google Ad and Content Network privacy policy. We have implemented Google AdSense on our website, which uses advertising cookies to enable Google and its partners to serve ads based on your prior visits to our website or other websites.
+        </p>
+        <p>
+          You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.
         </p>
 
-        <h2>4. Third-Party Services</h2>
+        <h2>4. Other Third-Party Cookies</h2>
         <p>
-          We use Google AdSense to serve advertisements, which may use cookies to serve ads based on your prior visits to our website or other websites.
+          We use cookies primarily for analytics and necessary site functionality. You can manage your cookie preferences using the consent banner on our website.
         </p>
       </div>
     </div>

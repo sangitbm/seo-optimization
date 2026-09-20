@@ -432,5 +432,29 @@ export const toolContent: Record<string, ToolContent> = {
       { title: "How to Use the Meta Tag Generator", slug: "how-to-use-meta-tag-generator" },
       { title: "SEO Checklist for 2026", slug: "seo-checklist-2026" }
     ]
+  },
+
+  "social-profile-generator": {
+    introduction: [
+      "A Link in Bio page is a crucial tool for creators, businesses, and influencers to share multiple links through a single URL on platforms like Instagram, TikTok, and Twitter where you are only allowed one bio link.",
+      "Our Link in Bio Generator lets you create a beautiful, mobile-friendly landing page with all your social profiles, websites, and important links. The best part? The entire page is encoded directly into a QR code or a unique URL, meaning it's 100% free and doesn't rely on expensive subscription services.",
+      "Whether you're networking at an event or optimizing your social media profiles, this tool ensures your audience can always find all your important content in one centralized location."
+    ],
+    howToUse: [
+      { step: "Add your links", description: "Enter the URLs for your personal website, social media profiles (Twitter, LinkedIn, Instagram), or specific content you want to promote." },
+      { step: "Customize your profile", description: "Add a profile picture, name, and bio description to make your page recognizable and professional." },
+      { step: "Choose a theme", description: "Select colors that match your personal brand or business identity." },
+      { step: "Generate your QR Code", description: "Download the generated QR code to print on business cards, or copy the URL to paste into your social media bios." }
+    ],
+    bestPractices: [
+      "Keep your link list concise. Too many links can overwhelm visitors and reduce the click-through rate for your most important content.",
+      "Prioritize your most important links at the top of the list, such as your primary website, a new product launch, or your most active social channel.",
+      "Use descriptive titles for your links so users know exactly what they're clicking on.",
+      "Regularly update your Link in Bio page to ensure all links are working and point to your most current content."
+    ],
+    relatedPosts: [
+      { title: "Free QR Code Generator for Link in Bio", slug: "free-qr-code-generator-link-in-bio" },
+      { title: "How to Use the QR Code Generator", slug: "how-to-use-qr-code-generator" }
+    ]
   }
 };
