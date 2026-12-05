@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { SITE_URL } from "@/lib/site-url";
 import { Plus, Trash2, Download, QrCode, Smartphone, ExternalLink, Info } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -102,7 +101,7 @@ export function SocialProfileGenerator({ content }: { content?: any }) {
     const compressed = LZString.compressToEncodedURIComponent(jsonString);
     
     // Build URL (using window.location.origin to get the current domain)
-    const baseUrl = typeof window !== "undefined" ? window.location.origin : SITE_URL;
+    const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://seoopti.vercel.app";
     const fullUrl = `${baseUrl}/bio?d=${compressed}`;
     setBioUrl(fullUrl);
 
