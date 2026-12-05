@@ -2,10 +2,8 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import LZString from "lz-string";
+import { type BioProfile, type Platform, decodeProfile, linkHref } from "@/lib/bio-profile";
 import { ExternalLink, UserCircle2, AlertCircle } from "lucide-react";
-
-type Platform = "tw" | "ig" | "li" | "yt" | "gh" | "fb" | "tk" | "web";
 
 const PLATFORMS: Record<Platform, { label: string; urlPrefix: string; color: string; icon: string }> = {
   tw: { label: "X (Twitter)", urlPrefix: "https://x.com/", color: "bg-black text-white hover:bg-zinc-800", icon: "X" },
@@ -18,39 +16,9 @@ const PLATFORMS: Record<Platform, { label: string; urlPrefix: string; color: str
   web: { label: "Website", urlPrefix: "https://", color: "bg-violet-600 text-white hover:bg-violet-700", icon: "W" },
 };
 
-interface ProfileData {
-  n: string; // name
-  b: string; // bio
-  t: "dark" | "light" | "colorful"; // theme
-  l: Array<{ p: Platform; u: string; n?: string }>;
-}
-
-function isProfileData(value: unknown): value is ProfileData {
-  if (!value || typeof value !== "object") return false;
-  const profile = value as Partial<ProfileData>;
-  const validThemes = ["dark", "light", "colorful"];
-
-  return (
-    typeof profile.n === "string" &&
-    typeof profile.b === "string" &&
-    typeof profile.t === "string" &&
-    validThemes.includes(profile.t) &&
-    Array.isArray(profile.l) &&
-    profile.l.every(
-      (link) =>
-        link &&
-        typeof link === "object" &&
-        typeof link.p === "string" &&
-        link.p in PLATFORMS &&
-        typeof link.u === "string" &&
-        (link.n === undefined || typeof link.n === "string")
-    )
-  );
-}
-
 function BioContent() {
   const searchParams = useSearchParams();
-  const [data, setData] = useState<ProfileData | null>(null);
+  const [data, setData] = useState<BioProfile | null>(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -60,18 +28,14 @@ function BioContent() {
       return;
     }
 
-    try {
-      const decompressed = LZString.decompressFromEncodedURIComponent(d);
-      if (!decompressed) throw new Error("Decompression failed");
-      const parsed: unknown = JSON.parse(decompressed);
-      if (!isProfileData(parsed) || (!parsed.n && parsed.l.length === 0)) {
-        throw new Error("Invalid data");
-      }
-      setData(parsed);
-    } catch (err) {
-      console.error(err);
+    // Reads both the current compact format and older links/QR codes
+    const profile = decodeProfile(d);
+    if (!profile) {
       setError(true);
+      return;
     }
+    setError(false);
+    setData(profile);
   }, [searchParams]);
 
   if (error) {
@@ -135,13 +99,8 @@ function BioContent() {
             const platform = PLATFORMS[link.p];
             if (!platform) return null;
 
-            // Secure URL construction
-            let href = "";
-            if (link.p === "web") {
-              href = link.u.startsWith("http") ? link.u : `https://${link.u}`;
-            } else {
-              href = `${platform.urlPrefix}${link.u.replace(/^@/, '')}`;
-            }
+            // Only ever produces http(s) links
+            const href = linkHref(link, platform.urlPrefix);
 
             return (
               <a

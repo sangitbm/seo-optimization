@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/tool-layout";
 import { getToolBySlug } from "@/lib/tools-data";
-import LZString from "lz-string";
+import { type BioProfile, encodeProfile } from "@/lib/bio-profile";
 import Link from "next/link";
 
 const tool = getToolBySlug("social-profile-generator")!;
@@ -35,7 +35,9 @@ export function SocialProfileGenerator({ content }: { content?: any }) {
   const [links, setLinks] = useState<{ id: string; p: Platform; u: string; n?: string }[]>([
     { id: "1", p: "tw", u: "" }
   ]);
-  const [qrDataUrl, setQrDataUrl] = useState<string>("");
+  const [qrDataUrl, setQrDataUrl] = useState<string>(""); // crisp SVG for display
+  const [qrPngUrl, setQrPngUrl] = useState<string>(""); // high-resolution PNG for download
+  const [qrInfo, setQrInfo] = useState<{ version: number; level: string } | null>(null);
   const [bioUrl, setBioUrl] = useState<string>("");
 
   const addLink = () => {
@@ -68,61 +70,80 @@ export function SocialProfileGenerator({ content }: { content?: any }) {
   };
 
   useEffect(() => {
-    generateBioLink();
+    // Each edit regenerates the QR code. Generation is async, so ignore any
+    // result that finishes after a newer edit (otherwise a stale QR code
+    // could replace the current one while typing).
+    let cancelled = false;
+    generateBioLink(() => cancelled);
+    return () => {
+      cancelled = true;
+    };
   }, [name, bio, theme, links]);
 
-  const generateBioLink = async () => {
-    // Filter out empty links
+  const generateBioLink = async (isCancelled: () => boolean) => {
     const validLinks = links.filter(l => l.u.trim() !== "");
-    
-    // Create compact payload
-    const payload = {
+
+    const profile: BioProfile = {
       n: name.trim(),
       b: bio.trim(),
       t: theme,
       l: validLinks.map(l => {
-        const linkObj: { p: Platform; u: string; n?: string } = { p: l.p, u: l.u.trim() };
-        if (l.n && l.n.trim() !== "") {
-          linkObj.n = l.n.trim();
-        }
-        return linkObj;
-      })
+        const n = l.n?.trim();
+        return n ? { p: l.p, u: l.u.trim(), n } : { p: l.p, u: l.u.trim() };
+      }),
     };
 
     // If completely empty, clear QR
-    if (!payload.n && validLinks.length === 0) {
+    if (!profile.n && validLinks.length === 0) {
       setQrDataUrl("");
+      setQrPngUrl("");
       setBioUrl("");
+      setQrInfo(null);
       return;
     }
 
-    const jsonString = JSON.stringify(payload);
-    // Compress and encode for URL
-    const compressed = LZString.compressToEncodedURIComponent(jsonString);
-    
-    // Build URL (using window.location.origin to get the current domain)
-    const baseUrl = typeof window !== "undefined" ? window.location.origin : "https://seoopti.vercel.app";
-    const fullUrl = `${baseUrl}/bio?d=${compressed}`;
-    setBioUrl(fullUrl);
+    // This runs in the browser (from useEffect), so use the current domain
+    const baseUrl = window.location.origin;
+    const fullUrl = `${baseUrl}/bio?d=${encodeProfile(profile)}`;
 
     try {
       const QRCode = (await import("qrcode")).default;
-      const dataUrl = await QRCode.toDataURL(fullUrl, {
-        width: 300,
-        margin: 2,
-        color: { dark: "#000000", light: "#ffffff" }
-      });
-      setQrDataUrl(dataUrl);
+      // Use the strongest error correction that keeps the code simple
+      // (version 10 or lower); very full profiles fall back to level L so the
+      // squares stay large enough to scan.
+      let level: "Q" | "M" | "L" = "L";
+      for (const candidate of ["Q", "M"] as const) {
+        if (QRCode.create(fullUrl, { errorCorrectionLevel: candidate }).version <= 10) {
+          level = candidate;
+          break;
+        }
+      }
+      const options = {
+        errorCorrectionLevel: level,
+        margin: 4, // the standard quiet zone; scanners need the white border
+        color: { dark: "#000000", light: "#ffffff" },
+      };
+      const [svg, png] = await Promise.all([
+        QRCode.toString(fullUrl, { ...options, type: "svg" }),
+        QRCode.toDataURL(fullUrl, { ...options, width: 1024 }),
+      ]);
+      if (isCancelled()) return;
+      setBioUrl(fullUrl);
+      setQrDataUrl(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
+      setQrPngUrl(png);
+      setQrInfo({ version: QRCode.create(fullUrl, { errorCorrectionLevel: level }).version, level });
     } catch (err) {
       console.error("Error generating QR:", err);
     }
   };
 
-  const downloadQR = () => {
-    if (!qrDataUrl) return;
+  const fileBase = `link-in-bio-${name ? name.replace(/\s+/g, "-").toLowerCase() : "profile"}`;
+
+  const download = (href: string, filename: string) => {
+    if (!href) return;
     const a = document.createElement("a");
-    a.href = qrDataUrl;
-    a.download = `link-in-bio-${name ? name.replace(/\s+/g, '-').toLowerCase() : "profile"}.png`;
+    a.href = href;
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -300,12 +321,26 @@ export function SocialProfileGenerator({ content }: { content?: any }) {
             <CardContent className="p-6 flex flex-col items-center">
               {qrDataUrl ? (
                 <>
-                  <div className="bg-white p-4 rounded-xl shadow-sm mb-6 w-full max-w-[280px] aspect-square flex items-center justify-center border">
-                    <img src={qrDataUrl} alt="QR Code" className="w-full h-full object-contain" />
+                  <div className="bg-white rounded-xl shadow-sm mb-4 w-full max-w-[300px] aspect-square flex items-center justify-center border">
+                    {/* SVG stays sharp at any size, so phones can scan it from the screen */}
+                    <img src={qrDataUrl} alt="QR Code" className="w-full h-full" />
                   </div>
-                  <Button onClick={downloadQR} className="w-full gap-2 font-semibold" size="lg">
-                    <Download className="h-5 w-5" /> Download QR Code (PNG)
-                  </Button>
+                  {qrInfo && qrInfo.version > 10 && (
+                    <p className="mb-4 text-xs text-amber-700 dark:text-amber-400 text-center">
+                      This QR code holds a lot of information, so it&apos;s quite detailed. Print it at least 3 cm wide, or shorten your bio or remove a link to make it easier to scan.
+                    </p>
+                  )}
+                  <div className="grid w-full grid-cols-2 gap-2">
+                    <Button onClick={() => download(qrPngUrl, `${fileBase}.png`)} className="gap-2 font-semibold" size="lg">
+                      <Download className="h-5 w-5" /> PNG
+                    </Button>
+                    <Button onClick={() => download(qrDataUrl, `${fileBase}.svg`)} variant="outline" className="gap-2 font-semibold" size="lg">
+                      <Download className="h-5 w-5" /> SVG
+                    </Button>
+                  </div>
+                  <p className="mt-3 text-xs text-muted-foreground text-center">
+                    PNG is 1024&times;1024 for sharing online. Use SVG for print; it stays sharp at any size.
+                  </p>
                 </>
               ) : (
                 <div className="flex flex-col items-center justify-center py-12 text-center text-muted-foreground">
