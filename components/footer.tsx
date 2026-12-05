@@ -2,6 +2,8 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 import { categories, getToolsByCategory } from "@/lib/tools-data";
+import { siteSettings } from "@/lib/site-settings";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 
 export function Footer() {
   return (
@@ -44,11 +46,18 @@ export function Footer() {
           ))}
         </div>
 
+        {siteSettings.newsletter.footerSignup && (
+          <>
+            <Separator className="my-8" />
+            <NewsletterSignup />
+          </>
+        )}
+
         <Separator className="my-8" />
 
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} SEO Utilities. All rights reserved.
+            © {new Date().getFullYear()} {siteSettings.siteName}. All rights reserved.
           </p>
           <div className="flex gap-6 flex-wrap justify-center">
             <Link

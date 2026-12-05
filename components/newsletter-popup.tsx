@@ -6,10 +6,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { subscribe } from "@/lib/public-forms";
 
 const NEWSLETTER_KEY = "seoutilities_newsletter_dismissed";
 
-export function NewsletterPopup() {
+export function NewsletterPopup({ delaySeconds = 5 }: { delaySeconds?: number }) {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,13 +40,12 @@ export function NewsletterPopup() {
 
     setIsSubmitting(true);
 
-    // Simulate API request
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    // Here you would typically send the email to your backend or ESP (e.g., Mailchimp, Resend)
-    console.log("Subscribed:", email);
-
+    const result = await subscribe(email, "popup");
     setIsSubmitting(false);
+    if (!result.ok) {
+      toast.error(result.error);
+      return;
+    }
     toast.success("Thanks for subscribing! We'll be in touch.");
     handleClose();
   };

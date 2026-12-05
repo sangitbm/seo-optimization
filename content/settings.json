@@ -1,0 +1,27 @@
+{
+  "siteName": "SEO Utilities",
+  "defaultTitle": "SEO Utilities — Free Online SEO Tools",
+  "description": "Free online SEO tools for developers and marketers. Generate meta tags, schema markup, sitemaps, robots.txt, and more. No sign-up required.",
+  "contactEmail": "seoopti654@gmail.com",
+  "analytics": {
+    "gaMeasurementId": "G-VFWZTJQKC5"
+  },
+  "ads": {
+    "enabled": false,
+    "adsenseClientId": "ca-pub-4705897632786514"
+  },
+  "announcement": {
+    "enabled": false,
+    "text": "",
+    "linkText": "",
+    "linkUrl": ""
+  },
+  "contactForm": {
+    "enabled": true
+  },
+  "newsletter": {
+    "footerSignup": true,
+    "popup": false,
+    "popupDelaySeconds": 5
+  }
+}
