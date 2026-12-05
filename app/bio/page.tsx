@@ -4,6 +4,7 @@ import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import LZString from "lz-string";
 import { ExternalLink, UserCircle2, AlertCircle } from "lucide-react";
+import { SITE_URL } from "@/lib/site-url";
 
 type Platform = "tw" | "ig" | "li" | "yt" | "gh" | "fb" | "tk" | "web";
 
@@ -165,7 +166,7 @@ function BioContent() {
 
         {/* Branding */}
         <a 
-          href="https://seoopti.vercel.app" 
+          href={SITE_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={`mt-16 text-xs flex items-center gap-1 opacity-60 hover:opacity-100 transition-opacity ${isColorful ? 'text-white' : isDark ? 'text-white' : 'text-gray-500'}`}

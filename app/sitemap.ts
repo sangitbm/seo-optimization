@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { tools } from "@/lib/tools-data";
 import { getBlogPosts } from "@/lib/blog";
+import { SITE_URL as BASE_URL } from "@/lib/site-url";
 
-const BASE_URL = "https://seoopti.vercel.app";
 
 // Use dates from each post's frontmatter. File modification times are not
 // reliable on Vercel: every deploy checks the repo out fresh, so every post
