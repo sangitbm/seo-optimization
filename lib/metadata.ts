@@ -1,7 +1,8 @@
 import { type Tool } from "./tools-data";
+import { siteSettings } from "./site-settings";
 
 const SITE_URL = "https://seoopti.vercel.app";
-const SITE_NAME = "SEO Utilities";
+const SITE_NAME = siteSettings.siteName;
 
 /** Default social share image (1200×630) used when a page has no image of its own. */
 const DEFAULT_OG_IMAGE = {

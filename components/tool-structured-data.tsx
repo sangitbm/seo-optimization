@@ -1,3 +1,4 @@
+import { safeJsonLd } from "@/lib/utils";
 import { createBreadcrumbSchema, createWebApplicationSchema } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/metadata";
 import type { Tool } from "@/lib/tools-data";
@@ -19,11 +20,11 @@ export function ToolStructuredData({ tool }: { tool: Tool }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumb) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webApp) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(webApp) }}
       />
     </>
   );

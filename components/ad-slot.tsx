@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useCookieConsent } from "@/components/cookie-consent";
+import { siteSettings } from "@/lib/site-settings";
 
 interface AdSlotProps {
   variant?: "banner" | "sidebar" | "in-content" | "footer";
@@ -19,7 +20,8 @@ const SLOT_IDS: Record<string, string> = {
 
 export function AdSlot({ variant = "banner", className = "", slotId }: AdSlotProps) {
   const consent = useCookieConsent();
-  const cmpReady = process.env.NEXT_PUBLIC_ADSENSE_CMP_READY === "true";
+  // Ads are switched on in /admin/settings (content/settings.json).
+  const cmpReady = siteSettings.ads.enabled;
 
   useEffect(() => {
     if (!cmpReady || !consent?.advertising) return;
@@ -52,7 +54,7 @@ export function AdSlot({ variant = "banner", className = "", slotId }: AdSlotPro
       <ins
         className="adsbygoogle"
         style={{ display: "block", width: "100%" }}
-        data-ad-client="ca-pub-4705897632786514"
+        data-ad-client={siteSettings.ads.adsenseClientId}
         data-ad-slot={resolvedSlot}
         data-ad-format={adFormat}
         data-full-width-responsive="true"

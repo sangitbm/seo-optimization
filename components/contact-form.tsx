@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { sendContactMessage } from "@/lib/public-forms";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -16,27 +17,21 @@ export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const [website, setWebsite] = useState(""); // honeypot
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !message) return;
 
     setIsSubmitting(true);
-
-    // Using mailto as a reliable, no-backend fallback
-    // This opens the user's email client pre-filled — works 100% without a server
-    const mailtoUrl = `mailto:seoopti654@gmail.com?subject=${encodeURIComponent(
-      subject || `Contact Form: Message from ${name}`
-    )}&body=${encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`
-    )}`;
-
-    // Short delay for UX, then open email client
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    window.location.href = mailtoUrl;
-
+    const result = await sendContactMessage({ name, email, subject, message, website });
     setIsSubmitting(false);
+
+    if (!result.ok) {
+      toast.error(result.error);
+      return;
+    }
     setSubmitted(true);
-    toast.success("Your email client has opened. Please send the email to complete your message.");
   };
 
   if (submitted) {
@@ -45,11 +40,11 @@ export function ContactForm() {
         <div className="bg-green-100 dark:bg-green-900/30 p-4 rounded-full">
           <CheckCircle2 className="h-10 w-10 text-green-600 dark:text-green-400" />
         </div>
-        <h2 className="text-2xl font-bold">Message Prepared!</h2>
+        <h2 className="text-2xl font-bold">Message Sent!</h2>
         <p className="text-muted-foreground max-w-sm">
-          Your email client should have opened with the message pre-filled. Just hit send and we'll get back to you within 24 hours.
+          Thanks for getting in touch. We&apos;ll reply to your email address as soon as we can.
         </p>
-        <Button variant="outline" onClick={() => { setSubmitted(false); setName(""); setEmail(""); setSubject(""); setMessage(""); }}>
+        <Button variant="outline" onClick={() => { setSubmitted(false); setName(""); setEmail(""); setSubject(""); setMessage(""); setWebsite(""); }}>
           Send Another Message
         </Button>
       </div>
@@ -107,6 +102,18 @@ export function ContactForm() {
         />
       </div>
 
+      {/* Honeypot: hidden from people, filled in by bots */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        className="hidden"
+        aria-hidden="true"
+      />
+
       <Button
         type="submit"
         size="lg"
@@ -114,11 +121,11 @@ export function ContactForm() {
         className="w-full gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:opacity-90"
       >
         <Send className="h-4 w-4" />
-        {isSubmitting ? "Preparing..." : "Send Message"}
+        {isSubmitting ? "Sending..." : "Send Message"}
       </Button>
 
       <p className="text-xs text-center text-muted-foreground">
-        We typically reply within 24 hours.
+        We usually reply within a few days.
       </p>
     </form>
   );
