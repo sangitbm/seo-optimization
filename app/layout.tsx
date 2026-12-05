@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
 import { CookieConsent } from "@/components/cookie-consent";
 import "./globals.css";
 
@@ -16,9 +14,9 @@ export const metadata: Metadata = {
   description:
     "Free online SEO tools for developers and marketers. Generate meta tags, schema markup, sitemaps, robots.txt, and more. No sign-up required.",
   metadataBase: new URL("https://seoopti.vercel.app"),
-  alternates: {
-    canonical: "/",
-  },
+  // No site-wide canonical here: each page sets its own (see lib/metadata.ts).
+  // A canonical in the root layout would be inherited by pages that don't
+  // override it (404, /bio) and point them at the homepage.
   openGraph: {
     title: "SEO Utilities — Free Online SEO Tools",
     description:
@@ -27,12 +25,21 @@ export const metadata: Metadata = {
     siteName: "SEO Utilities",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "SEO Utilities — Free online SEO tools",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "SEO Utilities — Free Online SEO Tools",
     description:
       "Free online SEO tools for developers and marketers. No sign-up required.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -56,9 +63,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ThemeProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          {children}
           <Toaster richColors position="bottom-right" />
           <CookieConsent />
         </ThemeProvider>
@@ -113,7 +118,9 @@ export default function RootLayout({
                   "url": "https://seoopti.vercel.app",
                   "logo": {
                     "@type": "ImageObject",
-                    "url": "https://seoopti.vercel.app/favicon.ico"
+                    "url": "https://seoopti.vercel.app/logo.png",
+                    "width": 512,
+                    "height": 512
                   }
                 }
               ]

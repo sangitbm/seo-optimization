@@ -6,8 +6,6 @@ author: "SEO Utilities Team"
 tags: ["QR Codes", "Event Planning", "Invitations", "Link in Bio"]
 ---
 
-# How to Create a QR Code for Event Invitations Using the Link in Bio Generator
-
 Planning a birthday party, wedding, corporate dinner, or a casual get-together? Instead of sending long URLs or cluttered text messages, you can now create a **beautiful, scannable QR code for your event invitation** in under two minutes — completely free and with zero sign-ups.
 
 Our [Link in Bio QR Generator](/en/social-profile-generator) is not just for social media profiles. It is a flexible tool that you can use to share any link, including a personal event invitation page. In this step-by-step guide, you will learn exactly how to use it to send event invitations that people will actually open.

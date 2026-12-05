@@ -7,8 +7,6 @@ tags: ["SEO", "Social Media", "Open Graph"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Open Graph Image Generator — Social Sharing Guide
-
 When someone shares your content on social media, the Open Graph image is the first thing they see. A compelling OG image can mean the difference between a post that gets scrolled past and one that generates thousands of clicks. This guide shows you how to create perfect OG images every time.
 
 ## What Is Open Graph?

@@ -1,19 +1,15 @@
 import type { MetadataRoute } from "next";
 import { tools } from "@/lib/tools-data";
 import { getBlogPosts } from "@/lib/blog";
-import fs from "fs";
-import path from "path";
 
 const BASE_URL = "https://seoopti.vercel.app";
 
-function getBlogPostLastModified(slug: string): Date {
-  try {
-    const filePath = path.join(process.cwd(), "content", "blog", "en", `${slug}.md`);
-    const stats = fs.statSync(filePath);
-    return stats.mtime;
-  } catch {
-    return new Date();
-  }
+// Use dates from each post's frontmatter. File modification times are not
+// reliable on Vercel: every deploy checks the repo out fresh, so every post
+// would look newly updated on each deploy.
+function getBlogPostLastModified(post: { date: string; updated?: string }): Date {
+  const date = new Date(post.updated || post.date);
+  return Number.isNaN(date.getTime()) ? new Date() : date;
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,20 +33,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // 3. Blog Index
+  // 3. Blog Index — last modified when its newest post was
+  const posts = getBlogPosts("en");
+  const newestPost = posts
+    .map(getBlogPostLastModified)
+    .sort((a, b) => b.getTime() - a.getTime())[0];
   routes.push({
     url: `${BASE_URL}/blog`,
-    lastModified: new Date(),
+    lastModified: newestPost ?? new Date(),
     changeFrequency: "weekly",
     priority: 0.7,
   });
 
-  // 4. Blog Posts — use actual file mtime for freshness signal
-  const posts = getBlogPosts("en");
+  // 4. Blog Posts — lastModified from frontmatter `updated` (or `date`)
   for (const post of posts) {
     routes.push({
       url: `${BASE_URL}/blog/${post.slug}`,
-      lastModified: getBlogPostLastModified(post.slug),
+      lastModified: getBlogPostLastModified(post),
       changeFrequency: "monthly",
       priority: 0.65,
     });

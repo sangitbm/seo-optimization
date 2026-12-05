@@ -7,8 +7,6 @@ tags: ["SEO", "International SEO", "Hreflang"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Hreflang Generator — International SEO Guide
-
 If you have a multilingual website and your international pages aren't ranking in their target regions, the culprit is almost always incorrect or missing hreflang tags. This guide covers everything you need to know about hreflang implementation.
 
 ## What Is the Hreflang Attribute?

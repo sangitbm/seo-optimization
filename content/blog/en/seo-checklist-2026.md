@@ -7,8 +7,6 @@ tags: ["SEO", "Checklist", "Best Practices"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# The Ultimate SEO Checklist for 2026 — 50+ Action Items
-
 This checklist covers everything you need to audit and optimize your website for top Google rankings in 2026. Work through each section systematically for maximum impact.
 
 ---

@@ -7,8 +7,6 @@ tags: ["SEO", "Technical SEO", "Sitemap"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Sitemap Generator — XML Sitemap Complete Guide
-
 An XML sitemap is one of the first technical SEO tasks you should complete when launching a new website. It acts as a roadmap for search engines, ensuring every important page on your site gets discovered and indexed as quickly as possible.
 
 ## What Is an XML Sitemap?

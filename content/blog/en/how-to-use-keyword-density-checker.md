@@ -7,8 +7,6 @@ tags: ["SEO", "Content", "Keyword Analysis"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Keyword Density Checker — Content Optimization Guide
-
 Getting keyword density right is a delicate balance. Too little and your page won't rank for its target keyword. Too much and Google may penalize you for keyword stuffing. Our Keyword Density Checker helps you hit the sweet spot every time.
 
 ## What Is Keyword Density?

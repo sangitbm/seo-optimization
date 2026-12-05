@@ -7,8 +7,6 @@ tags: ["SEO", "On-Page SEO", "CTR Optimization"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Meta Tag Preview — SERP Snippet Optimization Guide
-
 Getting a page to rank on page one of Google is only half the battle. If your search result snippet isn't compelling, users will scroll past you and click a competitor instead. The Meta Tag Preview tool lets you see exactly how your snippet looks before you publish — so you can optimize for clicks, not just rankings.
 
 ## What Is a SERP Snippet?
