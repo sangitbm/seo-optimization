@@ -4,6 +4,7 @@ import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { type BioProfile, type Platform, decodeProfile, linkHref } from "@/lib/bio-profile";
 import { ExternalLink, UserCircle2, AlertCircle } from "lucide-react";
+import { SITE_URL } from "@/lib/site-url";
 
 const PLATFORMS: Record<Platform, { label: string; urlPrefix: string; color: string; icon: string }> = {
   tw: { label: "X (Twitter)", urlPrefix: "https://x.com/", color: "bg-black text-white hover:bg-zinc-800", icon: "X" },
@@ -124,7 +125,7 @@ function BioContent() {
 
         {/* Branding */}
         <a 
-          href="https://seoopti.vercel.app" 
+          href={SITE_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={`mt-16 text-xs flex items-center gap-1 opacity-60 hover:opacity-100 transition-opacity ${isColorful ? 'text-white' : isDark ? 'text-white' : 'text-gray-500'}`}

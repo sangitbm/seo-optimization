@@ -28,6 +28,19 @@ subscribers go to a separate private repo.
 
 Setup and details: **[docs/ADMIN.md](docs/ADMIN.md)**.
 
+## Moving to your own domain
+
+The site's address lives in one setting. To switch domains:
+
+1. Add the domain in Vercel → Project → Settings → Domains and make it the
+   primary domain, so the old address redirects to it.
+2. Set `NEXT_PUBLIC_SITE_URL` (for example `https://seoopti.com.np`) in
+   Vercel → Settings → Environment Variables, then redeploy.
+
+Canonical tags, the sitemap, robots.txt, structured data, share links and
+the dashboard previews all follow that setting (see `lib/site-url.ts`).
+Without it, the site uses `https://seoopti.vercel.app`.
+
 ## Tech stack
 
 - [Next.js](https://nextjs.org) 16 (App Router, Turbopack) and React 19

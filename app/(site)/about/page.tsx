@@ -1,4 +1,5 @@
 import { createMetadata } from "@/lib/metadata";
+import { siteSettings } from "@/lib/site-settings";
 
 export const metadata = createMetadata({
   title: "About Us",
@@ -35,7 +36,7 @@ export default function AboutPage() {
 
         <h2>Contact Us</h2>
         <p>
-          Have questions, suggestions, or need help? We'd love to hear from you. You can reach out to us at <strong>contact@seoopti.vercel.app</strong> and our team will get back to you as soon as possible.
+          Have questions, suggestions, or need help? We'd love to hear from you. You can reach us through our <a href="/contact">contact page</a>{siteSettings.contactEmail ? <> or by email at <strong>{siteSettings.contactEmail}</strong></> : null}, and we'll get back to you as soon as possible.
         </p>
       </div>
     </div>
