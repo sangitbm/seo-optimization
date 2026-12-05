@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/tool-layout";
 import { getToolBySlug } from "@/lib/tools-data";
 import { type BioProfile, encodeProfile } from "@/lib/bio-profile";
+import { SITE_URL } from "@/lib/site-url";
 import Link from "next/link";
 
 const tool = getToolBySlug("social-profile-generator")!;
@@ -102,8 +103,12 @@ export function SocialProfileGenerator({ content }: { content?: any }) {
       return;
     }
 
-    // This runs in the browser (from useEffect), so use the current domain
-    const baseUrl = window.location.origin;
+    // Always point QR codes at the public site. Vercel preview and
+    // deployment URLs are login-protected, so a code made there would open a
+    // Vercel sign-in page on visitors' phones. Local development keeps its
+    // own address so the generator can be tested.
+    const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+    const baseUrl = isLocal ? window.location.origin : SITE_URL;
     const fullUrl = `${baseUrl}/bio?d=${encodeProfile(profile)}`;
 
     try {
