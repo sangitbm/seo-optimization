@@ -7,7 +7,7 @@
     "gaMeasurementId": "G-VFWZTJQKC5"
   },
   "ads": {
-    "enabled": false,
+    "enabled": true,
     "adsenseClientId": "ca-pub-4705897632786514"
   },
   "announcement": {
