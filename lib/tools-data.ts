@@ -19,6 +19,7 @@ import {
   MousePointerClick,
   Contact,
 } from "lucide-react";
+import rawToolOverrides from "@/content/tools.json";
 
 export interface Tool {
   name: string;
@@ -49,7 +50,13 @@ export const categories: ToolCategory[] = [
   "Utilities",
 ];
 
-export const tools: Tool[] = [
+/**
+ * Built-in tools. Each has a page in app/(site)/<slug> and a component in
+ * components/tools. Names, descriptions, keywords, the popular flag and
+ * visibility can be changed from /admin/tools; those edits are stored in
+ * content/tools.json and layered on top of these defaults.
+ */
+export const baseTools: Tool[] = [
   {
     name: "Meta Tag Generator",
     slug: "meta-tag-generator",
@@ -286,8 +293,55 @@ export const tools: Tool[] = [
   },
 ];
 
+/** Fields of a tool that the admin dashboard can change. */
+export interface ToolOverride {
+  hidden?: boolean;
+  name?: string;
+  shortDescription?: string;
+  description?: string;
+  keywords?: string[];
+  popular?: boolean;
+}
+
+export type ToolOverrides = Record<string, ToolOverride>;
+
+export interface ManagedTool extends Tool {
+  hidden: boolean;
+}
+
+/** Apply admin overrides to the built-in tools. Unknown slugs are ignored. */
+export function applyToolOverrides(overrides: ToolOverrides): ManagedTool[] {
+  return baseTools.map((tool) => {
+    const o = overrides[tool.slug] ?? {};
+    return {
+      ...tool,
+      name: o.name?.trim() || tool.name,
+      shortDescription: o.shortDescription?.trim() || tool.shortDescription,
+      description: o.description?.trim() || tool.description,
+      keywords: o.keywords && o.keywords.length > 0 ? o.keywords : tool.keywords,
+      popular: o.popular ?? tool.popular,
+      hidden: o.hidden ?? false,
+    };
+  });
+}
+
+const toolOverrides = rawToolOverrides as ToolOverrides;
+
+/** Every tool, including hidden ones (tool pages and the admin use this). */
+export const allTools: ManagedTool[] = applyToolOverrides(toolOverrides);
+
+/** Tools visible on the public site: homepage, search, footer, sitemap. */
+export const tools: Tool[] = allTools.filter((t) => !t.hidden);
+
+/** Slugs hidden from the admin dashboard; next.config.ts redirects them home. */
+export const hiddenToolSlugs: string[] = allTools.filter((t) => t.hidden).map((t) => t.slug);
+
+/**
+ * Looks a tool up by slug, including hidden tools, so every tool page can
+ * still build. Hidden tools are redirected away in next.config.ts.
+ */
 export function getToolBySlug(slug: string): Tool | undefined {
-  return tools.find((t) => t.slug === slug);
+  return allTools.find((t) => t.slug === slug);
 }
 
 export function getToolsByCategory(category: ToolCategory): Tool[] {

@@ -5,8 +5,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Link from "next/link";
 import { ChevronLeft, Calendar, User, ArrowRight } from "lucide-react";
-import { getToolBySlug, tools } from "@/lib/tools-data";
+import { tools } from "@/lib/tools-data";
 import { AuthorBio } from "@/components/author-bio";
+import { safeJsonLd } from "@/lib/utils";
 
 export async function generateMetadata({
   params,
@@ -29,6 +30,9 @@ export async function generateMetadata({
     slug: `blog/${slug}`,
   });
 }
+
+// Only published posts are built; any other slug (including drafts) is a 404.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const paths = [];
@@ -60,7 +64,10 @@ export default async function BlogPostPage({
   }
 
   const relatedToolSlug = getRelatedToolSlug(slug);
-  const relatedTool = relatedToolSlug ? getToolBySlug(relatedToolSlug) : null;
+  // Only link to tools that are visible on the site
+  const relatedTool = relatedToolSlug
+    ? tools.find((t) => t.slug === relatedToolSlug) ?? null
+    : null;
 
   // Pick 3 other tools as "related"
   const otherTools = tools
@@ -97,7 +104,7 @@ export default async function BlogPostPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }}
       />
       <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mb-10">

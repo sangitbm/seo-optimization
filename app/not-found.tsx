@@ -3,6 +3,7 @@ import { Home, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
+import { PublicExtras } from '@/components/public-extras';
 
 export default function NotFound() {
   // Unmatched URLs render here directly under the root layout (outside the
@@ -29,6 +30,7 @@ export default function NotFound() {
         </div>
       </main>
       <Footer />
+      <PublicExtras newsletterPopup={false} />
     </>
   );
 }
