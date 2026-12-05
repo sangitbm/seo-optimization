@@ -7,8 +7,6 @@ tags: ["SEO", "Technical SEO", "Canonical Tags"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Canonical URL Generator — Duplicate Content Guide
-
 Duplicate content is one of the most common and damaging SEO problems. A canonical tag is the fastest and most effective solution. This guide explains what canonicals are, when you need them, and how to generate them in seconds.
 
 ## What Is a Canonical URL?

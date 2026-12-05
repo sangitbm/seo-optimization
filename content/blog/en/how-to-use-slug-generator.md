@@ -7,8 +7,6 @@ tags: ["SEO", "URL Structure", "On-Page SEO"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Slug Generator — SEO-Friendly URL Guide
-
 Your URL structure is one of the first signals Google uses to understand what a page is about. A clean, keyword-rich slug can give your page a small but meaningful ranking boost and makes links more trustworthy when shared.
 
 ## What Is a URL Slug?

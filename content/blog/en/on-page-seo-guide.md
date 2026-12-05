@@ -7,8 +7,6 @@ tags: ["SEO", "On-Page SEO", "Content Optimization"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# On-Page SEO Guide: How to Optimize Every Page for Search Engines
-
 On-page SEO is everything you can control directly on your web pages to help them rank higher in search results. Unlike off-page SEO (which depends on external factors like backlinks), on-page SEO is entirely within your control — and it's where you should start.
 
 ## What Is On-Page SEO?

@@ -7,8 +7,6 @@ tags: ["SEO", "Technical SEO", "Robots.txt"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Robots.txt Generator — Complete Guide
-
 A robots.txt file is one of the most powerful yet often misunderstood technical SEO files. Used correctly, it ensures search engine crawlers focus their resources on your most important content. Used incorrectly, it can accidentally block your entire site from Google — a catastrophic SEO mistake.
 
 ## What Is a Robots.txt File?

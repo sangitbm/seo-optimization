@@ -7,8 +7,6 @@ tags: ["SEO", "Performance", "Core Web Vitals"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# Google Core Web Vitals: LCP, INP & CLS Explained (2026 Guide)
-
 Core Web Vitals are Google's set of specific metrics that measure real-world user experience. Since Google made them a confirmed ranking factor, they have become one of the most important technical SEO priorities for any website.
 
 ## What Are Core Web Vitals?

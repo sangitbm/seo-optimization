@@ -7,8 +7,6 @@ tags: ["SEO", "Beginner Guide"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# What Is SEO? A Beginner's Complete Guide to Search Engine Optimization
-
 SEO — Search Engine Optimization — is the practice of optimizing your website so it ranks higher in search engine results pages (SERPs) for relevant keywords. Higher rankings mean more organic (free) traffic, which translates directly into more customers, leads, and revenue.
 
 ## How Search Engines Work

@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SEO Utilities
 
-## Getting Started
+Free, browser-based SEO tools for developers and marketers. No sign-up needed.
+Live at **[seoopti.vercel.app](https://seoopti.vercel.app)**.
 
-First, run the development server:
+All tools run entirely in the browser; no user input is sent to a server.
+
+## Tools
+
+| Category        | Tools |
+| --------------- | ----- |
+| Meta Tags       | Meta Tag Generator, Meta Tag Preview, SERP Simulator |
+| Structured Data | Schema Markup Generator |
+| Technical SEO   | Sitemap Generator, Robots.txt Generator, Canonical URL Generator, Hreflang Generator, Redirect Generator |
+| Social Media    | Open Graph Image Generator, Twitter Card Generator, Link in Bio Generator |
+| Content         | Keyword Density Checker, Word & Character Counter, Slug Generator |
+| Utilities       | QR Code Generator, UTM Link Builder, JSON Formatter |
+
+The tool list lives in [`lib/tools-data.ts`](lib/tools-data.ts). The homepage,
+tool grid, search and sitemap are all generated from it.
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) 16 (App Router, Turbopack) and React 19
+- TypeScript, Tailwind CSS 4, shadcn/ui components on Base UI
+- Markdown blog posts rendered with `react-markdown` + `remark-gfm`
+- Deployed on Vercel
+
+> Next.js 16 differs from older versions in places. See [`AGENTS.md`](AGENTS.md)
+> and the docs in `node_modules/next/dist/docs/` before changing framework code.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+  layout.tsx          Root layout: <html>/<body>, theme, analytics, consent, site JSON-LD
+  (site)/             All regular pages (route group; adds header + footer)
+    layout.tsx
+    page.tsx          Homepage
+    <tool-slug>/      One folder per tool
+    blog/             Blog index and posts
+    about/ contact/ privacy/ terms/
+  bio/                Standalone "link in bio" pages (no header/footer, noindex)
+  sitemap.ts          sitemap.xml (tools, blog posts, info pages)
+  robots.ts           robots.txt
+components/
+  tools/              One component per tool
+  ui/                 shadcn/ui primitives
+content/blog/en/      Blog posts (Markdown with frontmatter)
+lib/
+  metadata.ts         createMetadata(): title, canonical, Open Graph, Twitter
+  structured-data.ts  JSON-LD helpers
+  tools-data.ts       Tool registry
+public/
+  og-image.png        Default social share image (1200×630)
+  logo.png            Logo used in structured data (512×512)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding a tool
 
-## Learn More
+1. Add an entry to `tools` in `lib/tools-data.ts`.
+2. Create the component in `components/tools/`.
+3. Add `app/(site)/<slug>/page.tsx` that exports `generateMetadata()` using
+   `createToolMetadata()` and renders the tool inside `ToolLayout`.
 
-To learn more about Next.js, take a look at the following resources:
+## Writing a blog post
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Add `content/blog/en/<slug>.md`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```markdown
+---
+title: "Post title"
+description: "One or two sentences for search results."
+date: "2026-12-05"
+updated: "2026-12-05"   # optional: set when you make a substantive edit
+author: "SEO Utilities Team"
+---
 
-## Deploy on Vercel
+Intro paragraph. Don't start with a "# Title" line: the page already shows
+the title as its only <h1>. Use ## and ### for sections.
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The sitemap's `lastmod` for a post comes from `updated` (or `date` if there is
+no `updated`), so bump `updated` when you change a post.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO conventions
+
+- Every page builds its metadata with `createMetadata()` / `createToolMetadata()`
+  in `lib/metadata.ts`, which sets a self-referencing canonical URL and the
+  default share image. Don't add a canonical to the root layout: every page
+  that doesn't set its own would inherit it.
+- One `<h1>` per page.
+- Structured data logos must be raster images (`/logo.png`), not `.ico` or SVG.

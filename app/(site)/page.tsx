@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
 import { ToolSearch } from "@/components/tool-search";
 import { ToolGrid } from "@/components/tool-grid";
@@ -6,6 +7,12 @@ import { getPopularTools, getRecentTools } from "@/lib/tools-data";
 import { createWebsiteSchema, createFAQSchema, createSiteLinksSearchBoxSchema } from "@/lib/structured-data";
 import { safeJsonLd } from "@/lib/utils";
 import { Shield, Zap, Globe } from "lucide-react";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const websiteSchema = createWebsiteSchema();
 const siteLinksSchema = createSiteLinksSearchBoxSchema();

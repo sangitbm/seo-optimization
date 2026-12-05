@@ -7,8 +7,6 @@ tags: ["SEO", "Technical SEO", "Advanced SEO"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# Technical SEO Guide: Everything You Need to Know in 2026
-
 Technical SEO is the practice of optimizing your website's infrastructure so search engines can efficiently crawl, render, index, and rank your content. While content and backlinks get most of the SEO attention, technical SEO is the foundation everything else is built on.
 
 ## What Is Technical SEO?

@@ -1,5 +1,5 @@
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
-import { createMetadata, SITE_URL, SITE_NAME } from "@/lib/metadata";
+import { createMetadata, SITE_URL, SITE_NAME, SITE_LOGO } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -73,7 +73,7 @@ export default async function BlogPostPage({
     headline: post.meta.title,
     description: post.meta.description,
     datePublished: post.meta.date,
-    dateModified: post.meta.date,
+    dateModified: post.meta.updated || post.meta.date,
     author: {
       "@type": "Person",
       name: post.meta.author || "SEO Utilities Team",
@@ -84,7 +84,7 @@ export default async function BlogPostPage({
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/favicon.ico`,
+        url: SITE_LOGO,
       },
     },
     mainEntityOfPage: {
@@ -130,7 +130,14 @@ export default async function BlogPostPage({
         </div>
 
         <div className="prose prose-violet dark:prose-invert max-w-none prose-headings:scroll-mt-28 prose-a:text-violet-600 dark:prose-a:text-violet-400">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              // The post title above is the page's only <h1>; demote any
+              // top-level heading written in the markdown body.
+              h1: ({ node: _node, ...props }) => <h2 {...props} />,
+            }}
+          >
             {post.content}
           </ReactMarkdown>
         </div>

@@ -7,8 +7,6 @@ tags: ["SEO", "Marketing", "QR Codes"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the QR Code Generator — Complete Guide
-
 QR codes have experienced a massive renaissance since 2020. They've become a standard tool for bridging offline experiences with online content — and when used strategically, they can be a powerful SEO and marketing asset.
 
 ## What Is a QR Code?

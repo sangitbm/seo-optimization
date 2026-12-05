@@ -7,8 +7,6 @@ tags: ["SEO", "Structured Data", "Schema Markup"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Schema Markup Generator — Rich Snippets Guide
-
 Structured data (schema markup) is one of the most underutilized yet powerful SEO techniques available. When implemented correctly, it can earn your pages rich snippets — enhanced search results that include star ratings, FAQs, prices, and more — dramatically increasing your visibility and click-through rate.
 
 ## What Is Schema Markup?

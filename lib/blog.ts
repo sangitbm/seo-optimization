@@ -7,6 +7,8 @@ export interface BlogPostMeta {
   title: string;
   description: string;
   date: string;
+  /** Last substantive edit (YYYY-MM-DD). Falls back to `date` when absent. */
+  updated?: string;
   author: string;
 }
 
@@ -37,6 +39,7 @@ export function getBlogPosts(lang: string): BlogPostMeta[] {
         title: data.title,
         description: data.description,
         date: data.date,
+        updated: data.updated,
         author: data.author,
       };
     })
@@ -61,6 +64,7 @@ export function getBlogPost(slug: string, lang: string): BlogPost | null {
       title: data.title,
       description: data.description,
       date: data.date,
+      updated: data.updated,
       author: data.author,
     },
     content,

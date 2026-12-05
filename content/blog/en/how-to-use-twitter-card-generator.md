@@ -7,8 +7,6 @@ tags: ["SEO", "Social Media", "Twitter Cards"]
 image: "/images/blog/placeholder.jpg"
 ---
 
-# How to Use the Twitter Card Generator — Twitter Sharing Guide
-
 Twitter Cards (now on X) transform a plain link into a rich, visual content preview that captures attention in the feed. Implementing them takes less than 5 minutes and can dramatically increase the click-through rate of shared links.
 
 ## What Are Twitter Cards?
