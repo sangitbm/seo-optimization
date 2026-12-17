@@ -159,12 +159,12 @@ export function SitemapGeneratorTool() {
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1 sm:col-span-2">
                   <Label>URL</Label>
-                  <Input placeholder="https://example.com/page" value={entry.url} onChange={(e) => updateEntry(index, "url", e.target.value)} />
+                  <Input aria-label="URL" placeholder="https://example.com/page" value={entry.url} onChange={(e) => updateEntry(index, "url", e.target.value)} />
                 </div>
                 <div className="space-y-1">
                   <Label>{t.priority || "Priority"}</Label>
                   <Select value={entry.priority} onValueChange={(v) => updateEntry(index, "priority", v)}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger aria-label={t.priority || "Priority"}><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["1.0", "0.9", "0.8", "0.7", "0.6", "0.5", "0.4", "0.3", "0.2", "0.1"].map((v) => (
                         <SelectItem key={v} value={v}>{v}</SelectItem>
@@ -175,7 +175,7 @@ export function SitemapGeneratorTool() {
                 <div className="space-y-1">
                   <Label>{t.changefreq || "Change Frequency"}</Label>
                   <Select value={entry.changefreq} onValueChange={(v) => updateEntry(index, "changefreq", v)}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger aria-label={t.changefreq || "Change Frequency"}><SelectValue /></SelectTrigger>
                     <SelectContent>
                       {["always", "hourly", "daily", "weekly", "monthly", "yearly", "never"].map((v) => (
                         <SelectItem key={v} value={v}>{v}</SelectItem>
@@ -185,7 +185,7 @@ export function SitemapGeneratorTool() {
                 </div>
                 <div className="space-y-1">
                   <Label>Last Modified</Label>
-                  <Input type="date" value={entry.lastmod} onChange={(e) => updateEntry(index, "lastmod", e.target.value)} />
+                  <Input aria-label="Last Modified" type="date" value={entry.lastmod} onChange={(e) => updateEntry(index, "lastmod", e.target.value)} />
                 </div>
               </div>
             </div>

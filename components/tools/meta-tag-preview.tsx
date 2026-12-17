@@ -58,22 +58,22 @@ export function MetaTagPreviewTool() {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label>{t.titleLabel || "Title"}</Label>
-            <Input placeholder="My Awesome Page Title" value={title} onChange={(e) => setTitle(e.target.value)} />
+            <Input aria-label={t.titleLabel || "Title"} placeholder="My Awesome Page Title" value={title} onChange={(e) => setTitle(e.target.value)} />
             <p className="text-xs text-muted-foreground">{title.length}/60 characters</p>
           </div>
           <div className="space-y-2">
             <Label>{t.descLabel || "Description"}</Label>
-            <Textarea placeholder="A compelling description of your page..." value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
+            <Textarea aria-label={t.descLabel || "Description"} placeholder="A compelling description of your page..." value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
             <p className="text-xs text-muted-foreground">{description.length}/160 characters</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <Label>{t.urlLabel || "URL"}</Label>
-              <Input placeholder="https://example.com/page" value={url} onChange={(e) => setUrl(e.target.value)} />
+              <Input aria-label={t.urlLabel || "URL"} placeholder="https://example.com/page" value={url} onChange={(e) => setUrl(e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label>{t.imageLabel || "Image URL (for social)"}</Label>
-              <Input placeholder="https://example.com/image.jpg" value={image} onChange={(e) => setImage(e.target.value)} />
+              <Input aria-label={t.imageLabel || "Image URL (for social)"} placeholder="https://example.com/image.jpg" value={image} onChange={(e) => setImage(e.target.value)} />
             </div>
           </div>
           <Button

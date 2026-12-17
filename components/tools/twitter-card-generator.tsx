@@ -17,6 +17,7 @@ import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
 import { toast } from "sonner";
+import { escapeHtml } from "@/lib/text-tools";
 
 const tool = getToolBySlug("twitter-card-generator")!;
 
@@ -24,11 +25,11 @@ const defaultState = { card: "summary_large_image", site: "", title: "", descrip
 
 function generateMeta(s: typeof defaultState): string {
   const lines = [];
-  if (s.card) lines.push(`<meta name="twitter:card" content="${s.card}">`);
-  if (s.site) lines.push(`<meta name="twitter:site" content="${s.site}">`);
-  if (s.title) lines.push(`<meta name="twitter:title" content="${s.title}">`);
-  if (s.description) lines.push(`<meta name="twitter:description" content="${s.description}">`);
-  if (s.image) lines.push(`<meta name="twitter:image" content="${s.image}">`);
+  if (s.card) lines.push(`<meta name="twitter:card" content="${escapeHtml(s.card)}">`);
+  if (s.site) lines.push(`<meta name="twitter:site" content="${escapeHtml(s.site)}">`);
+  if (s.title) lines.push(`<meta name="twitter:title" content="${escapeHtml(s.title)}">`);
+  if (s.description) lines.push(`<meta name="twitter:description" content="${escapeHtml(s.description)}">`);
+  if (s.image) lines.push(`<meta name="twitter:image" content="${escapeHtml(s.image)}">`);
   return lines.join("\n");
 }
 
@@ -64,7 +65,7 @@ export function TwitterCardGeneratorTool() {
             <div className="space-y-2">
               <Label>{t.cardTypeLabel || "Card Type"}</Label>
               <Select value={state.card} onValueChange={(v) => update("card", v)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label={t.cardTypeLabel || "Card Type"}><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="summary">Summary</SelectItem>
                   <SelectItem value="summary_large_image">Summary with Large Image</SelectItem>
@@ -73,21 +74,21 @@ export function TwitterCardGeneratorTool() {
             </div>
             <div className="space-y-2">
               <Label>{t.usernameLabel || "@Username"}</Label>
-              <Input placeholder="@yourusername" value={state.site} onChange={(e) => update("site", e.target.value)} />
+              <Input aria-label={t.usernameLabel || "@Username"} placeholder="@yourusername" value={state.site} onChange={(e) => update("site", e.target.value)} />
             </div>
             <div className="space-y-2">
               <Label>{t.titleLabel || "Title"}</Label>
-              <Input placeholder="Page title" value={state.title} onChange={(e) => update("title", e.target.value)} />
+              <Input aria-label={t.titleLabel || "Title"} placeholder="Page title" value={state.title} onChange={(e) => update("title", e.target.value)} />
               <p className="text-xs text-muted-foreground">{state.title.length}/70 characters</p>
             </div>
             <div className="space-y-2">
               <Label>{t.descLabel || "Description"}</Label>
-              <Textarea placeholder="Page description" value={state.description} onChange={(e) => update("description", e.target.value)} rows={3} />
+              <Textarea aria-label={t.descLabel || "Description"} placeholder="Page description" value={state.description} onChange={(e) => update("description", e.target.value)} rows={3} />
               <p className="text-xs text-muted-foreground">{state.description.length}/200 characters</p>
             </div>
             <div className="space-y-2">
               <Label>{t.imageLabel || "Image URL"}</Label>
-              <Input placeholder="https://example.com/image.jpg" value={state.image} onChange={(e) => update("image", e.target.value)} />
+              <Input aria-label={t.imageLabel || "Image URL"} placeholder="https://example.com/image.jpg" value={state.image} onChange={(e) => update("image", e.target.value)} />
             </div>
             <Button
               onClick={() => {

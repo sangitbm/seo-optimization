@@ -16,6 +16,7 @@ import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
 import { toast } from "sonner";
+import { isAbsoluteHttpUrl } from "@/lib/text-tools";
 
 const tool = getToolBySlug("robots-txt-generator")!;
 
@@ -36,17 +37,30 @@ const defaultBlock: UserAgentBlock = {
   crawlDelay: "",
 };
 
+/** Robots.txt paths must start with "/" (or "*"); "admin" means nothing to crawlers. */
+function normalizePath(path: string): string {
+  const p = path.trim().replace(/[\r\n]/g, "");
+  if (!p) return "";
+  return p.startsWith("/") || p.startsWith("*") ? p : `/${p}`;
+}
+
+function oneLine(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
 function generate(blocks: UserAgentBlock[], sitemapUrl: string): string {
   let output = "";
   blocks.forEach((block, i) => {
     if (i > 0) output += "\n";
-    output += `User-agent: ${block.userAgent}\n`;
+    output += `User-agent: ${oneLine(block.userAgent) || "*"}\n`;
     block.rules.forEach((r) => {
-      output += `${r.type}: ${r.path}\n`;
+      output += `${r.type}: ${normalizePath(r.path)}\n`;
     });
-    if (block.crawlDelay) output += `Crawl-delay: ${block.crawlDelay}\n`;
+    const delay = block.crawlDelay.trim();
+    if (delay && /^\d+(\.\d+)?$/.test(delay)) output += `Crawl-delay: ${delay}\n`;
   });
-  if (sitemapUrl) output += `\nSitemap: ${sitemapUrl}\n`;
+  const sitemap = sitemapUrl.trim();
+  if (sitemap && isAbsoluteHttpUrl(sitemap)) output += `\nSitemap: ${sitemap}\n`;
   return output;
 }
 
@@ -118,7 +132,7 @@ export function RobotsTxtGeneratorTool() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>{t.userAgent || "User-Agent"}</Label>
-                <Input value={block.userAgent} onChange={(e) => updateBlock(bi, "userAgent", e.target.value)} placeholder="*" />
+                <Input aria-label={t.userAgent || "User-Agent"} value={block.userAgent} onChange={(e) => updateBlock(bi, "userAgent", e.target.value)} placeholder="*" />
               </div>
 
               {block.rules.map((rule, ri) => (
@@ -126,7 +140,7 @@ export function RobotsTxtGeneratorTool() {
                   <div className="w-32 space-y-1">
                     <Label>{t.directive || "Directive"}</Label>
                     <Select value={rule.type} onValueChange={(v) => updateRule(bi, ri, "type", v)}>
-                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectTrigger aria-label={t.directive || "Directive"}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="Allow">Allow</SelectItem>
                         <SelectItem value="Disallow">Disallow</SelectItem>
@@ -135,7 +149,7 @@ export function RobotsTxtGeneratorTool() {
                   </div>
                   <div className="flex-1 space-y-1">
                     <Label>{t.path || "Path"}</Label>
-                    <Input value={rule.path} onChange={(e) => updateRule(bi, ri, "path", e.target.value)} placeholder="/" />
+                    <Input aria-label={t.path || "Path"} value={rule.path} onChange={(e) => updateRule(bi, ri, "path", e.target.value)} placeholder="/" />
                   </div>
                   {block.rules.length > 1 && (
                     <Button variant="ghost" size="icon" onClick={() => removeRule(bi, ri)} className="text-destructive h-10 w-10">
@@ -151,7 +165,7 @@ export function RobotsTxtGeneratorTool() {
 
               <div className="space-y-2">
                 <Label>{t.delay || "Crawl Delay"}</Label>
-                <Input type="number" min="0" value={block.crawlDelay} onChange={(e) => updateBlock(bi, "crawlDelay", e.target.value)} placeholder="Optional" />
+                <Input aria-label={t.delay || "Crawl Delay"} type="number" min="0" value={block.crawlDelay} onChange={(e) => updateBlock(bi, "crawlDelay", e.target.value)} placeholder="Optional" />
               </div>
             </CardContent>
           </Card>
@@ -165,13 +179,17 @@ export function RobotsTxtGeneratorTool() {
           <CardContent className="pt-6">
             <div className="space-y-2">
               <Label>{t.sitemapUrl || "Sitemap URL"}</Label>
-              <Input value={sitemapUrl} onChange={(e) => { setSitemapUrl(e.target.value); setOutput(""); }} placeholder="https://example.com/sitemap.xml" />
+              <Input aria-label={t.sitemapUrl || "Sitemap URL"} value={sitemapUrl} onChange={(e) => { setSitemapUrl(e.target.value); setOutput(""); }} placeholder="https://example.com/sitemap.xml" />
             </div>
           </CardContent>
         </Card>
 
         <Button
           onClick={() => {
+            if (sitemapUrl.trim() && !isAbsoluteHttpUrl(sitemapUrl.trim())) {
+              toast.error("The sitemap URL must be a full URL, like https://example.com/sitemap.xml");
+              return;
+            }
             setOutput(generate(blocks, sitemapUrl));
             toast.success(t.generatedCode || "robots.txt generated successfully!");
           }}

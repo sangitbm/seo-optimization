@@ -15,6 +15,7 @@ import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
 import { toast } from "sonner";
+import { escapeHtml, isAbsoluteHttpUrl, normalizeHreflang } from "@/lib/text-tools";
 
 const tool = getToolBySlug("hreflang-generator")!;
 
@@ -65,11 +66,11 @@ export function HreflangGeneratorTool() {
             <div key={i} className="flex items-end gap-2">
               <div className="w-32 space-y-1">
                 <Label>{t.languageLabel || "Language"}</Label>
-                <Input placeholder="en-US" value={entry.lang} onChange={(e) => update(i, "lang", e.target.value)} />
+                <Input aria-label={t.languageLabel || "Language"} placeholder="en-US" value={entry.lang} onChange={(e) => update(i, "lang", e.target.value)} />
               </div>
               <div className="flex-1 space-y-1">
                 <Label>{t.urlLabel || "URL"}</Label>
-                <Input placeholder="https://example.com/en/" value={entry.url} onChange={(e) => update(i, "url", e.target.value)} />
+                <Input aria-label={t.urlLabel || "URL"} placeholder="https://example.com/en/" value={entry.url} onChange={(e) => update(i, "url", e.target.value)} />
               </div>
               {entries.length > 1 && (
                 <Button variant="ghost" size="icon" onClick={() => remove(i)} className="text-destructive h-10 w-10">
@@ -84,9 +85,29 @@ export function HreflangGeneratorTool() {
                 toast.error(t.errorEmpty || "Please enter at least one URL");
                 return;
               }
-                const out = entries
-                  .filter((e) => e.lang && e.url)
-                  .map((e) => `<link rel="alternate" hreflang="${e.lang}" href="${e.url}">`)
+                const filled = entries.filter((e) => e.lang.trim() || e.url.trim());
+                // Language codes must be valid (en, en-US, zh-Hant-TW, x-default);
+                // Google ignores tags with codes like "en_US" or "english".
+                const badLang = filled.find((e) => !normalizeHreflang(e.lang));
+                if (badLang) {
+                  toast.error(`"${badLang.lang || "(empty)"}" isn't a valid language code. Use codes like en, en-US, ne-NP or x-default.`);
+                  return;
+                }
+                const badUrl = filled.find((e) => !isAbsoluteHttpUrl(e.url));
+                if (badUrl) {
+                  toast.error(`Use full URLs starting with https:// (check the ${normalizeHreflang(badUrl.lang)} row).`);
+                  return;
+                }
+                const codes = filled.map((e) => normalizeHreflang(e.lang)!);
+                const dup = codes.find((c, i) => codes.indexOf(c) !== i);
+                if (dup) {
+                  toast.error(`"${dup}" is listed twice. Each language code should appear once.`);
+                  return;
+                }
+                // Show the corrected codes in the form too (e.g. en_us → en-US)
+                setEntries(entries.map((e) => (e.lang.trim() ? { ...e, lang: normalizeHreflang(e.lang) ?? e.lang } : e)));
+                const out = filled
+                  .map((e) => `<link rel="alternate" hreflang="${normalizeHreflang(e.lang)}" href="${escapeHtml(new URL(e.url.trim()).href)}">`)
                   .join("\n");
                 setOutput(out);
                 toast.success(t.generatedCode || "Hreflang Tags generated!");

@@ -16,6 +16,7 @@ import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
 import { toast } from "sonner";
+import { escapeVcard, escapeWifi } from "@/lib/text-tools";
 
 const tool = getToolBySlug("qr-code-generator")!;
 
@@ -80,11 +81,42 @@ export function QRCodeGeneratorTool() {
       case "url":
         return text;
       case "wifi":
-        return `WIFI:T:${wifiEncryption};S:${wifiSsid};P:${wifiPassword};H:${wifiHidden ? "true" : "false"};;`;
+        // Special characters in the network name and password must be
+        // backslash-escaped, or phones join with the wrong password.
+        return wifiEncryption === "nopass"
+          ? `WIFI:T:nopass;S:${escapeWifi(wifiSsid)};${wifiHidden ? "H:true;" : ""};`
+          : `WIFI:T:${wifiEncryption};S:${escapeWifi(wifiSsid)};P:${escapeWifi(wifiPassword)};${wifiHidden ? "H:true;" : ""};`;
       case "vcard":
-        return `BEGIN:VCARD\nVERSION:3.0\nFN:${vcardName}\nTEL:${vcardPhone}\nEMAIL:${vcardEmail}\nORG:${vcardCompany}\nTITLE:${vcardTitle}\nURL:${vcardWebsite}\nEND:VCARD`;
+        {
+          // vCard 3.0 needs both N (structured name) and FN, and commas,
+          // semicolons and line breaks in values must be escaped.
+          const name = vcardName.trim();
+          const parts = name.split(/\s+/);
+          const last = parts.length > 1 ? parts.pop()! : "";
+          const first = parts.join(" ");
+          const lines = [
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            `N:${escapeVcard(last)};${escapeVcard(first)};;;`,
+            `FN:${escapeVcard(name)}`,
+          ];
+          if (vcardPhone.trim()) lines.push(`TEL;TYPE=CELL:${escapeVcard(vcardPhone.trim())}`);
+          if (vcardEmail.trim()) lines.push(`EMAIL:${escapeVcard(vcardEmail.trim())}`);
+          if (vcardCompany.trim()) lines.push(`ORG:${escapeVcard(vcardCompany.trim())}`);
+          if (vcardTitle.trim()) lines.push(`TITLE:${escapeVcard(vcardTitle.trim())}`);
+          if (vcardWebsite.trim()) lines.push(`URL:${escapeVcard(vcardWebsite.trim())}`);
+          lines.push("END:VCARD");
+          return name || vcardPhone.trim() || vcardEmail.trim() ? lines.join("\n") : "";
+        }
       case "email":
-        return `MATMSG:TO:${emailTo};SUB:${emailSubject};BODY:${emailBody};;`;
+        {
+          // mailto: works with every phone camera (iPhone cameras ignore MATMSG)
+          const params = new URLSearchParams();
+          if (emailSubject) params.set("subject", emailSubject);
+          if (emailBody) params.set("body", emailBody);
+          const query = params.toString().replace(/\+/g, "%20");
+          return emailTo.trim() ? `mailto:${emailTo.trim()}${query ? `?${query}` : ""}` : "";
+        }
       case "sms":
         return `SMSTO:${smsPhone}:${smsMessage}`;
       case "whatsapp":
@@ -107,7 +139,7 @@ export function QRCodeGeneratorTool() {
 
       const dataUrl = await QRCode.toDataURL(payload, {
         width: sizeNum,
-        margin: 2,
+        margin: 4, // the standard quiet zone; scanners need the white border
         color: { dark: fgColor, light: bgColor },
         errorCorrectionLevel: "M",
       });
@@ -116,7 +148,7 @@ export function QRCodeGeneratorTool() {
       const svgStr = await QRCode.toString(payload, {
         type: "svg",
         width: sizeNum,
-        margin: 2,
+        margin: 4, // the standard quiet zone; scanners need the white border
         color: { dark: fgColor, light: bgColor },
         errorCorrectionLevel: "M",
       });
@@ -187,29 +219,29 @@ export function QRCodeGeneratorTool() {
                 <TabsContent value="url" className="space-y-4">
                   <div className="space-y-2">
                     <Label>Website URL or Text</Label>
-                    <Input value={text} onChange={(e) => { setText(e.target.value); handleChange(); }} placeholder="https://example.com" className="h-12" />
+                    <Input aria-label="Website URL or Text" value={text} onChange={(e) => { setText(e.target.value); handleChange(); }} placeholder="https://example.com" className="h-12" />
                   </div>
                 </TabsContent>
 
                 <TabsContent value="vcard" className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2"><Label>Full Name</Label><Input value={vcardName} onChange={(e) => { setVcardName(e.target.value); handleChange(); }} placeholder="John Doe" /></div>
-                    <div className="space-y-2"><Label>Phone Number</Label><Input value={vcardPhone} onChange={(e) => { setVcardPhone(e.target.value); handleChange(); }} placeholder="+1 234 567 8900" /></div>
-                    <div className="space-y-2"><Label>Email Address</Label><Input value={vcardEmail} onChange={(e) => { setVcardEmail(e.target.value); handleChange(); }} placeholder="john@example.com" /></div>
-                    <div className="space-y-2"><Label>Company</Label><Input value={vcardCompany} onChange={(e) => { setVcardCompany(e.target.value); handleChange(); }} placeholder="Acme Inc" /></div>
-                    <div className="space-y-2"><Label>Job Title</Label><Input value={vcardTitle} onChange={(e) => { setVcardTitle(e.target.value); handleChange(); }} placeholder="Software Engineer" /></div>
-                    <div className="space-y-2"><Label>Website URL</Label><Input value={vcardWebsite} onChange={(e) => { setVcardWebsite(e.target.value); handleChange(); }} placeholder="https://example.com" /></div>
+                    <div className="space-y-2"><Label>Full Name</Label><Input aria-label="Full Name" value={vcardName} onChange={(e) => { setVcardName(e.target.value); handleChange(); }} placeholder="John Doe" /></div>
+                    <div className="space-y-2"><Label>Phone Number</Label><Input aria-label="Phone Number" value={vcardPhone} onChange={(e) => { setVcardPhone(e.target.value); handleChange(); }} placeholder="+1 234 567 8900" /></div>
+                    <div className="space-y-2"><Label>Email Address</Label><Input aria-label="Email Address" value={vcardEmail} onChange={(e) => { setVcardEmail(e.target.value); handleChange(); }} placeholder="john@example.com" /></div>
+                    <div className="space-y-2"><Label>Company</Label><Input aria-label="Company" value={vcardCompany} onChange={(e) => { setVcardCompany(e.target.value); handleChange(); }} placeholder="Acme Inc" /></div>
+                    <div className="space-y-2"><Label>Job Title</Label><Input aria-label="Job Title" value={vcardTitle} onChange={(e) => { setVcardTitle(e.target.value); handleChange(); }} placeholder="Software Engineer" /></div>
+                    <div className="space-y-2"><Label>Website URL</Label><Input aria-label="Website URL" value={vcardWebsite} onChange={(e) => { setVcardWebsite(e.target.value); handleChange(); }} placeholder="https://example.com" /></div>
                   </div>
                 </TabsContent>
 
                 <TabsContent value="wifi" className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="col-span-2 space-y-2"><Label>Network Name (SSID)</Label><Input value={wifiSsid} onChange={(e) => { setWifiSsid(e.target.value); handleChange(); }} placeholder="MyWiFiNetwork" /></div>
-                    <div className="space-y-2"><Label>Password</Label><Input type="password" value={wifiPassword} onChange={(e) => { setWifiPassword(e.target.value); handleChange(); }} placeholder="secretpassword" /></div>
+                    <div className="col-span-2 space-y-2"><Label>Network Name (SSID)</Label><Input aria-label="Network Name (SSID)" value={wifiSsid} onChange={(e) => { setWifiSsid(e.target.value); handleChange(); }} placeholder="MyWiFiNetwork" /></div>
+                    <div className="space-y-2"><Label>Password</Label><Input aria-label="Password" type="password" value={wifiPassword} onChange={(e) => { setWifiPassword(e.target.value); handleChange(); }} placeholder="secretpassword" /></div>
                     <div className="space-y-2">
                       <Label>Encryption</Label>
                       <Select value={wifiEncryption} onValueChange={(v) => { setWifiEncryption(v); handleChange(); }}>
-                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectTrigger aria-label="Encryption"><SelectValue /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="WPA">WPA/WPA2/WPA3</SelectItem>
                           <SelectItem value="WEP">WEP</SelectItem>
@@ -225,19 +257,19 @@ export function QRCodeGeneratorTool() {
                 </TabsContent>
 
                 <TabsContent value="email" className="space-y-4">
-                  <div className="space-y-2"><Label>To Email</Label><Input value={emailTo} onChange={(e) => { setEmailTo(e.target.value); handleChange(); }} placeholder="hello@example.com" /></div>
-                  <div className="space-y-2"><Label>Subject</Label><Input value={emailSubject} onChange={(e) => { setEmailSubject(e.target.value); handleChange(); }} placeholder="Inquiry about services" /></div>
-                  <div className="space-y-2"><Label>Message Body</Label><Textarea value={emailBody} onChange={(e) => { setEmailBody(e.target.value); handleChange(); }} placeholder="Write your message here..." className="min-h-[100px]" /></div>
+                  <div className="space-y-2"><Label>To Email</Label><Input aria-label="To Email" value={emailTo} onChange={(e) => { setEmailTo(e.target.value); handleChange(); }} placeholder="hello@example.com" /></div>
+                  <div className="space-y-2"><Label>Subject</Label><Input aria-label="Subject" value={emailSubject} onChange={(e) => { setEmailSubject(e.target.value); handleChange(); }} placeholder="Inquiry about services" /></div>
+                  <div className="space-y-2"><Label>Message Body</Label><Textarea aria-label="Message Body" value={emailBody} onChange={(e) => { setEmailBody(e.target.value); handleChange(); }} placeholder="Write your message here..." className="min-h-[100px]" /></div>
                 </TabsContent>
 
                 <TabsContent value="sms" className="space-y-4">
-                  <div className="space-y-2"><Label>Phone Number</Label><Input value={smsPhone} onChange={(e) => { setSmsPhone(e.target.value); handleChange(); }} placeholder="+1 234 567 8900" /></div>
-                  <div className="space-y-2"><Label>Message</Label><Textarea value={smsMessage} onChange={(e) => { setSmsMessage(e.target.value); handleChange(); }} placeholder="Write your text message here..." className="min-h-[100px]" /></div>
+                  <div className="space-y-2"><Label>Phone Number</Label><Input aria-label="Phone Number" value={smsPhone} onChange={(e) => { setSmsPhone(e.target.value); handleChange(); }} placeholder="+1 234 567 8900" /></div>
+                  <div className="space-y-2"><Label>Message</Label><Textarea aria-label="Message" value={smsMessage} onChange={(e) => { setSmsMessage(e.target.value); handleChange(); }} placeholder="Write your text message here..." className="min-h-[100px]" /></div>
                 </TabsContent>
 
                 <TabsContent value="whatsapp" className="space-y-4">
-                  <div className="space-y-2"><Label>WhatsApp Number (with country code)</Label><Input value={waPhone} onChange={(e) => { setWaPhone(e.target.value); handleChange(); }} placeholder="12345678900" /></div>
-                  <div className="space-y-2"><Label>Message</Label><Textarea value={waMessage} onChange={(e) => { setWaMessage(e.target.value); handleChange(); }} placeholder="Write your WhatsApp message here..." className="min-h-[100px]" /></div>
+                  <div className="space-y-2"><Label>WhatsApp Number (with country code)</Label><Input aria-label="WhatsApp Number (with country code)" value={waPhone} onChange={(e) => { setWaPhone(e.target.value); handleChange(); }} placeholder="12345678900" /></div>
+                  <div className="space-y-2"><Label>Message</Label><Textarea aria-label="Message" value={waMessage} onChange={(e) => { setWaMessage(e.target.value); handleChange(); }} placeholder="Write your WhatsApp message here..." className="min-h-[100px]" /></div>
                 </TabsContent>
 
               </Tabs>
@@ -250,7 +282,7 @@ export function QRCodeGeneratorTool() {
               <div className="space-y-2">
                 <Label>Size</Label>
                 <Select value={size} onValueChange={(v) => { setSize(v); handleChange(); }}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger aria-label="Size"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="128">128 × 128</SelectItem>
                     <SelectItem value="256">256 × 256</SelectItem>
@@ -263,14 +295,14 @@ export function QRCodeGeneratorTool() {
                 <Label>Foreground Color</Label>
                 <div className="flex gap-2">
                   <input type="color" value={fgColor} onChange={(e) => { setFgColor(e.target.value); handleChange(); }} className="h-10 w-10 cursor-pointer rounded border" />
-                  <Input value={fgColor} onChange={(e) => { setFgColor(e.target.value); handleChange(); }} />
+                  <Input aria-label="Foreground Color" value={fgColor} onChange={(e) => { setFgColor(e.target.value); handleChange(); }} />
                 </div>
               </div>
               <div className="space-y-2">
                 <Label>Background Color</Label>
                 <div className="flex gap-2">
                   <input type="color" value={bgColor} onChange={(e) => { setBgColor(e.target.value); handleChange(); }} className="h-10 w-10 cursor-pointer rounded border" />
-                  <Input value={bgColor} onChange={(e) => { setBgColor(e.target.value); handleChange(); }} />
+                  <Input aria-label="Background Color" value={bgColor} onChange={(e) => { setBgColor(e.target.value); handleChange(); }} />
                 </div>
               </div>
             </CardContent>

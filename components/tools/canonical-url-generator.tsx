@@ -15,6 +15,7 @@ import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
 import { toast } from "sonner";
+import { escapeHtml, isAbsoluteHttpUrl } from "@/lib/text-tools";
 
 const tool = getToolBySlug("canonical-url-generator")!;
 
@@ -59,7 +60,13 @@ export function CanonicalUrlGeneratorTool() {
                 toast.error(t.errorEmpty || "Please enter a URL first");
                 return;
               }
-              setOutput(`<link rel="canonical" href="${url}">`);
+              // Canonical URLs must be absolute (https://example.com/page)
+              const value = url.trim();
+              if (!isAbsoluteHttpUrl(value)) {
+                toast.error(t.errorInvalid || "Enter the full URL, starting with https:// (for example https://example.com/page)");
+                return;
+              }
+              setOutput(`<link rel="canonical" href="${escapeHtml(new URL(value).href)}">`);
               toast.success(t.generatedCode || "Canonical Tag generated!");
             }}
             size="lg"

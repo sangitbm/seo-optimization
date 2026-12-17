@@ -13,6 +13,7 @@ import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
+import { countCharacters, countSentences, wordsOf } from "@/lib/text-tools";
 import { toast } from "sonner";
 
 const tool = getToolBySlug("keyword-density-checker")!;
@@ -20,15 +21,16 @@ const tool = getToolBySlug("keyword-density-checker")!;
 const STOP_WORDS = new Set(["the","a","an","and","or","but","in","on","at","to","for","of","with","by","is","was","are","were","be","been","being","have","has","had","do","does","did","will","would","could","should","may","might","shall","can","it","its","i","you","he","she","we","they","this","that","these","those","my","your","his","her","our","their","me","him","us","them","not","no","from","as","if","then","than","so","up","out","about","into","over","after","before","between","under","again","further","once"]);
 
 function analyzeText(text: string) {
-  const words = text.toLowerCase().match(/[a-z']+/g) || [];
+  // Words in any language, including numbers (2026, web3) and accents (café)
+  const words = wordsOf(text.toLowerCase());
   const totalWords = words.length;
-  const chars = text.length;
-  const sentences = text.split(/[.!?]+/).filter((s) => s.trim()).length;
+  const chars = countCharacters(text);
+  const sentences = countSentences(text);
   const paragraphs = text.split(/\n\n+/).filter((s) => s.trim()).length;
 
   const freq: Record<string, number> = {};
   for (const w of words) {
-    if (!STOP_WORDS.has(w) && w.length > 1) {
+    if (!STOP_WORDS.has(w) && countCharacters(w) > 1) {
       freq[w] = (freq[w] || 0) + 1;
     }
   }

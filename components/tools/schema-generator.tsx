@@ -343,7 +343,7 @@ export function SchemaGeneratorTool() {
       <div className="mt-6 space-y-4">
         <CodePreview code={output} language="json" label={t.generatedCode || "JSON-LD Output"} />
         <div className="flex flex-wrap gap-2">
-          <CopyButton text={`<script type="application/ld+json">\n${output}\n</script>`} label={ui.copy || "Copy with Script Tag"} />
+          <CopyButton text={`<script type="application/ld+json">\n${output.replace(/</g, "\\u003c")}\n</script>`} label={ui.copy || "Copy with Script Tag"} />
           <CopyButton text={output} label={t.copyJson || "Copy JSON"} variant="outline" />
           <DownloadButton content={output} filename={`${activeType.toLowerCase()}-schema.json`} mimeType="application/json" label={ui.download || "Download JSON"} />
           <ResetButton onReset={() => { setData((prev) => ({ ...prev, [activeType]: {} })); setOutput(""); }} />
