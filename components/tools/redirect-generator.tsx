@@ -17,6 +17,7 @@ import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
 import { toast } from "sonner";
+import { escapeRegExp } from "@/lib/text-tools";
 
 const tool = getToolBySlug("redirect-generator")!;
 
@@ -24,7 +25,9 @@ interface Redirect { from: string; to: string; type: "301" | "302"; }
 
 function genApache(redirects: Redirect[]): string {
   return `RewriteEngine On\n\n${redirects.filter((r) => r.from && r.to).map((r) =>
-    `RewriteRule ^${r.from.replace(/^\//, "")}$ ${r.to} [R=${r.type},L]`
+    // The old path is a regular expression in Apache, so escape . ? + ( ) etc.
+    // ("/old.html" must not also match "/oldXhtml")
+    `RewriteRule ^${escapeRegExp(r.from.trim().replace(/^\//, ""))}$ ${r.to.trim()} [R=${r.type},L]`
   ).join("\n")}`;
 }
 
@@ -91,16 +94,16 @@ export function RedirectGeneratorTool() {
             <div key={i} className="flex items-end gap-2">
               <div className="flex-1 space-y-1">
                 <Label>{t.fromLabel || "From"}</Label>
-                <Input placeholder="/old-page" value={r.from} onChange={(e) => update(i, "from", e.target.value)} />
+                <Input aria-label={t.fromLabel || "From"} placeholder="/old-page" value={r.from} onChange={(e) => update(i, "from", e.target.value)} />
               </div>
               <div className="flex-1 space-y-1">
                 <Label>{t.toLabel || "To"}</Label>
-                <Input placeholder="/new-page" value={r.to} onChange={(e) => update(i, "to", e.target.value)} />
+                <Input aria-label={t.toLabel || "To"} placeholder="/new-page" value={r.to} onChange={(e) => update(i, "to", e.target.value)} />
               </div>
               <div className="w-24 space-y-1">
                 <Label>{t.typeLabel || "Type"}</Label>
                 <Select value={r.type} onValueChange={(v) => update(i, "type", v)}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger aria-label={t.typeLabel || "Type"}><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="301">301</SelectItem>
                     <SelectItem value="302">302</SelectItem>

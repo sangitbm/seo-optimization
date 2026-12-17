@@ -8,6 +8,7 @@ import { RefreshCw, Type, Hash, AlignLeft, BarChart } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { toolContent } from "@/lib/tool-content";
 import { getToolBySlug } from "@/lib/tools-data";
+import { countCharacters, countSentences, wordsOf } from "@/lib/text-tools";
 
 export function WordCounter() {
   const tool = getToolBySlug("word-counter")!;
@@ -19,16 +20,18 @@ export function WordCounter() {
       return { words: 0, characters: 0, charactersNoSpaces: 0, paragraphs: 0, sentences: 0 };
     }
 
-    const characters = text.length;
-    const charactersNoSpaces = text.replace(/\s/g, "").length;
+    // Count what people see: an emoji or accented letter is one character
+    const characters = countCharacters(text);
+    const charactersNoSpaces = countCharacters(text.replace(/\s/g, ""));
     
     // Better word count that handles line breaks and multiple spaces
     const words = trimmedText.split(/\s+/).filter((word) => word.length > 0).length;
     
     const paragraphs = trimmedText.split(/\n+/).filter((p) => p.trim().length > 0).length;
     
-    // Basic sentence splitting (periods, exclamation marks, question marks)
-    const sentences = trimmedText.split(/[.!?]+/).filter((s) => s.trim().length > 0).length;
+    // Sentences end at . ! ? or । followed by a space, so "example.com" and
+    // "3.5" don't split a sentence
+    const sentences = countSentences(trimmedText);
 
     return { words, characters, charactersNoSpaces, paragraphs, sentences };
   };
@@ -37,11 +40,7 @@ export function WordCounter() {
 
   // Keyword density map
   const getKeywordDensity = () => {
-    const words = text
-      .toLowerCase()
-      .replace(/[^a-z0-9\s]/g, "")
-      .split(/\s+/)
-      .filter((w) => w.length > 3); // Only words > 3 chars
+    const words = wordsOf(text.toLowerCase()).filter((w) => countCharacters(w) > 3); // Only words > 3 chars
 
     const counts: Record<string, number> = {};
     words.forEach((word) => {

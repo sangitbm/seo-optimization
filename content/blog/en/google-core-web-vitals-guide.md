@@ -51,8 +51,8 @@ LCP measures how long it takes for the largest visible element on the page to lo
 ```
 
 **3. Minimize render-blocking resources**
-- Minify CSS using our [CSS Minifier](/css-minifier)
-- Minify JavaScript using our [JS Minifier](/js-minifier)
+- Minify CSS (most build tools and frameworks, such as Next.js and Vite, do this automatically for production builds)
+- Minify JavaScript, and remove code you don't use
 - Defer non-critical scripts with `defer` or `async`
 - Inline critical CSS in the `<head>`
 
@@ -88,7 +88,7 @@ Split large JavaScript operations into smaller chunks using `setTimeout` or `sch
 **2. Reduce JavaScript bundle size**
 - Remove unused code (tree shaking)
 - Split code into smaller chunks loaded on demand
-- Minify with our [JS Minifier](/js-minifier)
+- Minify JavaScript (your build tool usually does this for production)
 
 **3. Audit third-party scripts**
 Every third-party script you add (analytics, chat widgets, ad networks) can impact INP. Load them asynchronously and only when needed.
@@ -163,4 +163,4 @@ More importantly, better performance leads to:
 
 Core Web Vitals are not just SEO metrics — they are genuine measures of user experience. Improving them benefits everyone: users get a faster, more stable website, and you get better rankings and higher conversions.
 
-Start by minifying your code with our free [HTML](/html-minifier), [CSS](/css-minifier), and [JavaScript](/js-minifier) minifiers, then work through the other optimizations in this guide.
+Start by making sure your HTML, CSS and JavaScript are minified in production (most build tools do this for you), then work through the other optimizations in this guide.

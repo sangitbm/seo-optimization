@@ -1,5 +1,6 @@
 ---
 title: "How to Use the Open Graph Image Generator — Social Sharing Guide"
+seoTitle: "How to Use the Open Graph Image Generator"
 description: "Create stunning Open Graph images that stand out when shared on Facebook, LinkedIn, and Twitter. Learn OG image best practices and ideal dimensions."
 date: "2026-08-09"
 author: "SEO Utilities Team"

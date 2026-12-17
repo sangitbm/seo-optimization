@@ -32,7 +32,7 @@ This checklist covers everything you need to audit and optimize your website for
 - [ ] LCP (Largest Contentful Paint) under 2.5 seconds
 - [ ] INP (Interaction to Next Paint) under 200ms
 - [ ] CLS (Cumulative Layout Shift) under 0.1
-- [ ] Minify HTML, CSS, and JavaScript (use our [HTML](/html-minifier), [CSS](/css-minifier), [JS](/js-minifier) minifiers)
+- [ ] Minify HTML, CSS, and JavaScript (most build tools do this automatically for production)
 - [ ] Enable GZIP or Brotli compression on your server
 - [ ] Use a CDN for static assets
 

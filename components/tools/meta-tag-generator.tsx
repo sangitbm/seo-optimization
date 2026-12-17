@@ -24,6 +24,7 @@ import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
 import { toast } from "sonner";
+import { escapeHtml } from "@/lib/text-tools";
 
 const tool = getToolBySlug("meta-tag-generator")!;
 
@@ -74,37 +75,37 @@ const defaultState: MetaState = {
 function generateHTML(state: MetaState): string {
   const lines: string[] = [];
 
-  if (state.charset) lines.push(`<meta charset="${state.charset}">`);
-  if (state.viewport) lines.push(`<meta name="viewport" content="${state.viewport}">`);
-  if (state.title) lines.push(`<title>${state.title}</title>`);
-  if (state.description) lines.push(`<meta name="description" content="${state.description}">`);
-  if (state.keywords) lines.push(`<meta name="keywords" content="${state.keywords}">`);
-  if (state.robots) lines.push(`<meta name="robots" content="${state.robots}">`);
-  if (state.themeColor) lines.push(`<meta name="theme-color" content="${state.themeColor}">`);
-  if (state.canonicalUrl) lines.push(`<link rel="canonical" href="${state.canonicalUrl}">`);
+  if (state.charset) lines.push(`<meta charset="${escapeHtml(state.charset)}">`);
+  if (state.viewport) lines.push(`<meta name="viewport" content="${escapeHtml(state.viewport)}">`);
+  if (state.title) lines.push(`<title>${escapeHtml(state.title)}</title>`);
+  if (state.description) lines.push(`<meta name="description" content="${escapeHtml(state.description)}">`);
+  if (state.keywords) lines.push(`<meta name="keywords" content="${escapeHtml(state.keywords)}">`);
+  if (state.robots) lines.push(`<meta name="robots" content="${escapeHtml(state.robots)}">`);
+  if (state.themeColor) lines.push(`<meta name="theme-color" content="${escapeHtml(state.themeColor)}">`);
+  if (state.canonicalUrl) lines.push(`<link rel="canonical" href="${escapeHtml(state.canonicalUrl)}">`);
 
   // Open Graph
   if (state.ogTitle || state.title)
-    lines.push(`<meta property="og:title" content="${state.ogTitle || state.title}">`);
+    lines.push(`<meta property="og:title" content="${escapeHtml(state.ogTitle || state.title)}">`);
   if (state.ogDescription || state.description)
-    lines.push(`<meta property="og:description" content="${state.ogDescription || state.description}">`);
+    lines.push(`<meta property="og:description" content="${escapeHtml(state.ogDescription || state.description)}">`);
   if (state.ogUrl || state.canonicalUrl)
-    lines.push(`<meta property="og:url" content="${state.ogUrl || state.canonicalUrl}">`);
-  if (state.ogImage) lines.push(`<meta property="og:image" content="${state.ogImage}">`);
-  if (state.ogType) lines.push(`<meta property="og:type" content="${state.ogType}">`);
-  if (state.ogSiteName) lines.push(`<meta property="og:site_name" content="${state.ogSiteName}">`);
+    lines.push(`<meta property="og:url" content="${escapeHtml(state.ogUrl || state.canonicalUrl)}">`);
+  if (state.ogImage) lines.push(`<meta property="og:image" content="${escapeHtml(state.ogImage)}">`);
+  if (state.ogType) lines.push(`<meta property="og:type" content="${escapeHtml(state.ogType)}">`);
+  if (state.ogSiteName) lines.push(`<meta property="og:site_name" content="${escapeHtml(state.ogSiteName)}">`);
 
   // Twitter
   if (state.twitterCard)
-    lines.push(`<meta name="twitter:card" content="${state.twitterCard}">`);
+    lines.push(`<meta name="twitter:card" content="${escapeHtml(state.twitterCard)}">`);
   if (state.twitterTitle || state.title)
-    lines.push(`<meta name="twitter:title" content="${state.twitterTitle || state.title}">`);
+    lines.push(`<meta name="twitter:title" content="${escapeHtml(state.twitterTitle || state.title)}">`);
   if (state.twitterDescription || state.description)
-    lines.push(`<meta name="twitter:description" content="${state.twitterDescription || state.description}">`);
+    lines.push(`<meta name="twitter:description" content="${escapeHtml(state.twitterDescription || state.description)}">`);
   if (state.twitterImage || state.ogImage)
-    lines.push(`<meta name="twitter:image" content="${state.twitterImage || state.ogImage}">`);
+    lines.push(`<meta name="twitter:image" content="${escapeHtml(state.twitterImage || state.ogImage)}">`);
   if (state.twitterSite)
-    lines.push(`<meta name="twitter:site" content="${state.twitterSite}">`);
+    lines.push(`<meta name="twitter:site" content="${escapeHtml(state.twitterSite)}">`);
 
   return lines.join("\n");
 }

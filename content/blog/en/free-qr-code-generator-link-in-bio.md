@@ -1,5 +1,6 @@
 ---
 title: "Free QR Generator for Link in Bio: Create Your Social Profile Instantly"
+seoTitle: "Free QR Code Generator for Your Link in Bio"
 description: "Discover how to use a QR generator for free to create a stunning link in bio page. Combine all your social links into one scannable QR code with zero sign-ups."
 date: "2026-08-16"
 author: "SEO Utilities Team"

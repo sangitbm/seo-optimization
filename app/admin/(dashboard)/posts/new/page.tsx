@@ -16,6 +16,7 @@ export default async function NewPostPage() {
           originalSlug: "",
           slug: "",
           title: "",
+          seoTitle: "",
           description: "",
           date: today,
           updated: "",

@@ -1,5 +1,6 @@
 ---
 title: "What Is SEO? A Beginner's Complete Guide to Search Engine Optimization"
+seoTitle: "What Is SEO? A Complete Beginner's Guide"
 description: "Learn what SEO is, how search engines work, and the fundamental strategies that drive organic traffic. A complete beginner's guide to search engine optimization."
 date: "2026-08-09"
 author: "SEO Utilities Team"

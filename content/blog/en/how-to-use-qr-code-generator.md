@@ -103,4 +103,4 @@ QR codes are a versatile bridge between physical and digital marketing. When use
 
 ---
 
-*Explore our other utility tools: [Favicon Generator](/favicon-generator) and [Slug Generator](/slug-generator).*
+*Explore our other utility tools: [Link in Bio Generator](/social-profile-generator) and [Slug Generator](/slug-generator).*

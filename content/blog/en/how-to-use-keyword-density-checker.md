@@ -1,5 +1,6 @@
 ---
 title: "How to Use the Keyword Density Checker — Content Optimization Guide"
+seoTitle: "How to Use the Keyword Density Checker"
 description: "Analyze your content's keyword density to avoid keyword stuffing while hitting the sweet spot for SEO. Learn the ideal keyword density and how to measure it."
 date: "2026-08-09"
 author: "SEO Utilities Team"

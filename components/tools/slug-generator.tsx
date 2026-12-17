@@ -15,21 +15,14 @@ import { ResetButton } from "@/components/reset-button";
 
 import { getToolBySlug } from "@/lib/tools-data";
 import { toast } from "sonner";
+import { slugify } from "@/lib/text-tools";
 
 const tool = getToolBySlug("slug-generator")!;
 
 function generateSlug(text: string, separator: string, lowercase: boolean, maxLength: number): string {
-  let slug = text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zA-Z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, separator);
-
-  if (lowercase) slug = slug.toLowerCase();
-  if (maxLength > 0) slug = slug.substring(0, maxLength).replace(new RegExp(`${separator.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "");
-
-  return slug;
+  // Shared, tested implementation: collapses separators, strips accents,
+  // and keeps letters from every script (Nepali, Hindi, Arabic, …).
+  return slugify(text, separator, lowercase, maxLength);
 }
 
 const seoTips = [
@@ -68,13 +61,13 @@ export function SlugGeneratorTool() {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label>{t.inputLabel || "Title or Text"}</Label>
-            <Input value={text} onChange={(e) => { setText(e.target.value); handleChange(); }} placeholder={t.inputPlaceholder || "How to Generate SEO-Friendly URLs"} className="h-12 text-base" />
+            <Input aria-label={t.inputLabel || "Title or Text"} value={text} onChange={(e) => { setText(e.target.value); handleChange(); }} placeholder={t.inputPlaceholder || "How to Generate SEO-Friendly URLs"} className="h-12 text-base" />
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-2">
               <Label>Separator</Label>
               <Select value={separator} onValueChange={(v) => { setSeparator(v); handleChange(); }}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="Separator"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="-">Hyphen (-)</SelectItem>
                   <SelectItem value="_">Underscore (_)</SelectItem>
@@ -84,7 +77,7 @@ export function SlugGeneratorTool() {
             </div>
             <div className="space-y-2">
               <Label>Max Length (0 = unlimited)</Label>
-              <Input type="number" min="0" value={maxLength} onChange={(e) => { setMaxLength(parseInt(e.target.value) || 0); handleChange(); }} />
+              <Input aria-label="Max Length (0 = unlimited)" type="number" min="0" value={maxLength} onChange={(e) => { setMaxLength(parseInt(e.target.value) || 0); handleChange(); }} />
             </div>
             <div className="flex items-end gap-2 pb-0.5">
               <Switch checked={lowercase} onCheckedChange={(v) => { setLowercase(v); handleChange(); }} id="lowercase-switch" />

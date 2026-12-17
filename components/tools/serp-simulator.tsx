@@ -18,21 +18,42 @@ export function SerpSimulator() {
   const [url, setUrl] = useState("https://www.example.com/category/product");
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
 
+  // Google truncates by rendered width, not character count. Measure the
+  // text with the same fonts Google uses (Arial 20px titles, 14px snippets).
+  const maxTitlePx = 600;
+  const maxDescPx = device === "desktop" ? 920 : 680;
   const [titlePixels, setTitlePixels] = useState(0);
   const [descPixels, setDescPixels] = useState(0);
+  const [displayTitle, setDisplayTitle] = useState(title);
+  const [displayDesc, setDisplayDesc] = useState(description);
 
-  // Approximate pixel width calculations for Google font (arial 20px / 14px)
   useEffect(() => {
-    // A rough estimation of pixel width (desktop title max is ~600px, desc max is ~920px)
-    const titleWidth = title.length * 8.5; // very rough heuristic
-    const descWidth = description.length * 5.8;
-    
-    setTitlePixels(titleWidth);
-    setDescPixels(descWidth);
-  }, [title, description]);
-
-  const maxTitlePx = 600;
-  const maxDescChars = device === "desktop" ? 156 : 120;
+    const ctx = document.createElement("canvas").getContext("2d");
+    if (!ctx) return;
+    const width = (text: string, font: string) => {
+      ctx.font = font;
+      return ctx.measureText(text).width;
+    };
+    // Longest prefix (ending at a word where possible) that fits with "..."
+    const fit = (text: string, font: string, max: number) => {
+      if (width(text, font) <= max) return text;
+      let lo = 0, hi = text.length;
+      while (lo < hi) {
+        const mid = Math.ceil((lo + hi) / 2);
+        if (width(text.slice(0, mid) + "...", font) <= max) lo = mid; else hi = mid - 1;
+      }
+      let cut = text.slice(0, lo);
+      const space = cut.lastIndexOf(" ");
+      if (space > lo * 0.7) cut = cut.slice(0, space);
+      return cut.trimEnd() + "...";
+    };
+    const titleFont = "20px arial, sans-serif";
+    const descFont = "14px arial, sans-serif";
+    setTitlePixels(width(title, titleFont));
+    setDescPixels(width(description, descFont));
+    setDisplayTitle(fit(title, titleFont, maxTitlePx));
+    setDisplayDesc(fit(description, descFont, maxDescPx));
+  }, [title, description, maxDescPx]);
 
   // Format URL for Google's breadcrumb style display
   const formatUrl = (fullUrl: string) => {
@@ -51,9 +72,6 @@ export function SerpSimulator() {
 
   const breadcrumbUrl = formatUrl(url);
 
-  // Check truncation
-  const displayTitle = titlePixels > maxTitlePx ? title.substring(0, 60) + "..." : title;
-  const displayDesc = description.length > maxDescChars ? description.substring(0, maxDescChars) + "..." : description;
 
   return (
     <ToolLayout tool={tool} content={toolContent["serp-simulator"]} seoTips={[]} faqs={[]}>
@@ -93,8 +111,8 @@ export function SerpSimulator() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="desc">Meta Description</Label>
-              <span className={`text-xs font-semibold ${description.length > maxDescChars ? "text-red-500" : "text-green-500"}`}>
-                {description.length} / {maxDescChars} chars
+              <span className={`text-xs font-semibold ${descPixels > maxDescPx ? "text-red-500" : "text-green-500"}`}>
+                {Math.round(descPixels)} / {maxDescPx} px
               </span>
             </div>
             <Textarea
@@ -103,7 +121,7 @@ export function SerpSimulator() {
               onChange={(e) => setDescription(e.target.value)}
               className="resize-y min-h-[120px]"
             />
-            {description.length > maxDescChars && (
+            {descPixels > maxDescPx && (
               <p className="text-xs text-red-500">Your description is too long for {device} and may be truncated.</p>
             )}
           </div>
