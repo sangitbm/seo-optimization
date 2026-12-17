@@ -1,5 +1,6 @@
 ---
 title: "How to Use the Canonical URL Generator — Duplicate Content Guide"
+seoTitle: "How to Use the Canonical URL Generator"
 description: "Learn what canonical tags are, why they prevent duplicate content penalties, and how to generate them instantly with our free Canonical URL Generator."
 date: "2026-08-09"
 author: "SEO Utilities Team"

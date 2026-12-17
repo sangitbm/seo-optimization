@@ -1,5 +1,6 @@
 ---
 title: "How to Use the Meta Tag Preview — SERP Snippet Optimization Guide"
+seoTitle: "How to Use Meta Tag Preview for Better Snippets"
 description: "Preview exactly how your page appears in Google search results before publishing. Learn how to optimize title tags and meta descriptions for maximum CTR."
 date: "2026-08-09"
 author: "SEO Utilities Team"

@@ -1,5 +1,6 @@
 ---
 title: "How to Create a QR Code for Event Invitations Using the Link in Bio Generator"
+seoTitle: "QR Codes for Event Invitations: A Simple Guide"
 description: "Learn how to create a free QR code for your event invitation using the Link in Bio Generator. Share your event details with a single scannable QR code — no sign-up required."
 date: "2026-08-19"
 author: "SEO Utilities Team"

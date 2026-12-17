@@ -5,6 +5,9 @@ import matter from "gray-matter";
 export interface BlogPostMeta {
   slug: string;
   title: string;
+  /** Shorter title for search results and the browser tab (the page heading
+   *  stays `title`). Use when `title` is wider than Google shows (~60 chars). */
+  seoTitle?: string;
   description: string;
   date: string;
   /** Last substantive edit (YYYY-MM-DD). Falls back to `date` when absent. */
@@ -39,6 +42,7 @@ export function parsePost(slug: string, raw: string): BlogPost {
     meta: {
       slug,
       title: asString(data.title) ?? slug,
+      seoTitle: asString(data.seoTitle),
       description: asString(data.description) ?? "",
       date: asString(data.date) ?? "",
       updated: asString(data.updated),
@@ -53,11 +57,12 @@ export function parsePost(slug: string, raw: string): BlogPost {
 
 /** Turn a post back into file contents. Empty optional fields are left out. */
 export function serializePost(meta: BlogPostMeta, content: string): string {
-  const front: Record<string, unknown> = {
-    title: meta.title,
+  const front: Record<string, unknown> = { title: meta.title };
+  if (meta.seoTitle) front.seoTitle = meta.seoTitle;
+  Object.assign(front, {
     description: meta.description,
     date: meta.date,
-  };
+  });
   if (meta.updated) front.updated = meta.updated;
   front.author = meta.author;
   if (meta.tags && meta.tags.length > 0) front.tags = meta.tags;

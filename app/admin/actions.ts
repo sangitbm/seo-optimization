@@ -94,6 +94,8 @@ export interface PostInput {
   version?: string;
   slug: string;
   title: string;
+  /** Optional shorter title for search results; empty = use title. */
+  seoTitle: string;
   description: string;
   date: string;
   updated: string;
@@ -114,6 +116,7 @@ function validatePost(input: PostInput): string | null {
   if (!SLUG_PATTERN.test(input.slug) || input.slug.length > 80)
     return "URL slug must be lowercase letters, numbers and hyphens (up to 80 characters).";
   if (!input.title.trim() || input.title.length > 150) return "Title is required (up to 150 characters).";
+  if (input.seoTitle.length > 70) return "Search title is too long (up to 70 characters; Google shows about 60).";
   if (!input.description.trim() || input.description.length > 300)
     return "Description is required (up to 300 characters).";
   if (!validDate(input.date)) return "Publish date must be a valid date.";
@@ -136,6 +139,7 @@ export async function savePost(
     ...input,
     slug: input.slug.trim(),
     title: input.title.trim(),
+    seoTitle: (input.seoTitle ?? "").trim(),
     description: input.description.trim(),
     author: input.author.trim(),
     image: input.image.trim(),
@@ -156,6 +160,7 @@ export async function savePost(
     const meta: BlogPostMeta = {
       slug: post.slug,
       title: post.title,
+      seoTitle: post.seoTitle || undefined,
       description: post.description,
       date: post.date,
       updated: post.updated || undefined,

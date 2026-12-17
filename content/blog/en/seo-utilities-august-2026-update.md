@@ -1,5 +1,6 @@
 ---
 title: "SEO Utilities August 2026 Update: Faster Tools, Stronger Privacy & Safer Ads"
+seoTitle: "SEO Utilities August 2026 Update: What's New"
 description: "Discover the latest SEO Utilities update: more reliable generators, improved privacy controls, safer AdSense handling, and a production-ready performance upgrade."
 date: "2026-08-18"
 author: "SEO Utilities Team"

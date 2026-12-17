@@ -97,7 +97,7 @@ Strong internal linking:
 As covered in our [Core Web Vitals guide](/blog/google-core-web-vitals-guide), Google uses LCP, INP, and CLS as direct ranking signals.
 
 Key speed optimizations:
-- Minify HTML, CSS, and JavaScript — use our [HTML](/html-minifier), [CSS](/css-minifier), and [JS](/js-minifier) minifiers
+- Minify HTML, CSS, and JavaScript; most build tools and frameworks do this automatically for production
 - Compress images (WebP/AVIF format)
 - Enable server-level Gzip/Brotli compression
 - Use a CDN for global asset delivery

@@ -24,10 +24,18 @@ export async function generateMetadata({
     });
   }
 
+  // Google cuts titles wider than about 600px (roughly 60 characters).
+  // Use the post's short search title if it has one, and add
+  // " | SEO Utilities" only when the result still fits.
+  const searchTitle = post.meta.seoTitle || post.meta.title;
   return createMetadata({
-    title: post.meta.title,
+    title: searchTitle,
+    socialTitle: post.meta.title,
     description: post.meta.description,
     slug: `blog/${slug}`,
+    withSiteName:
+      `${searchTitle} | ${SITE_NAME}`.length <= 60 &&
+      !searchTitle.toLowerCase().includes(SITE_NAME.toLowerCase()),
   });
 }
 

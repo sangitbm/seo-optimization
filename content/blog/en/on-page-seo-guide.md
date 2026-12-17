@@ -1,5 +1,6 @@
 ---
 title: "On-Page SEO Guide: How to Optimize Every Page for Search Engines"
+seoTitle: "On-Page SEO Guide: How to Optimize Every Page"
 description: "Master on-page SEO with this comprehensive guide. Learn how to optimize title tags, meta descriptions, headings, content, and internal links for maximum rankings."
 date: "2026-08-09"
 author: "SEO Utilities Team"

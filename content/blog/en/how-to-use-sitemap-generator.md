@@ -1,5 +1,6 @@
 ---
 title: "How to Use the Sitemap Generator — XML Sitemap Complete Guide"
+seoTitle: "How to Use the Sitemap Generator (XML Guide)"
 description: "Create and submit an XML sitemap to get all your pages indexed by Google fast. Learn sitemap best practices and how to use our free Sitemap Generator."
 date: "2026-08-09"
 author: "SEO Utilities Team"

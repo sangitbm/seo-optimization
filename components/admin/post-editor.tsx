@@ -137,6 +137,21 @@ export function PostEditor({ initial }: { initial: PostInput }) {
           </div>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
+              <Label htmlFor="post-seo-title">Search title (optional)</Label>
+              <Counter value={post.seoTitle || post.title} ideal={60} max={70} />
+            </div>
+            <Input
+              id="post-seo-title"
+              value={post.seoTitle}
+              onChange={(e) => update("seoTitle", e.target.value)}
+              placeholder="A shorter title for Google, if the title above is over 60 characters"
+            />
+            <p className="text-xs text-muted-foreground">
+              Shown in Google and the browser tab. The page heading still uses the title above.
+            </p>
+          </div>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
               <Label htmlFor="post-description">Meta description</Label>
               <Counter value={post.description} ideal={160} max={300} />
             </div>
@@ -295,7 +310,7 @@ export function PostEditor({ initial }: { initial: PostInput }) {
               {SITE_URL_DISPLAY} › blog › {post.slug || "…"}
             </p>
             <p className="line-clamp-1 text-[17px] leading-snug text-[#1a0dab] dark:text-[#8ab4f8]">
-              {post.title || "Post title"}
+              {post.seoTitle || post.title || "Post title"}
             </p>
             <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
               {post.description || "The meta description appears here."}

@@ -28,6 +28,7 @@ export default async function EditPostPage({ params }: { params: Promise<{ slug:
           version: post.version,
           slug: post.meta.slug,
           title: post.meta.title,
+          seoTitle: post.meta.seoTitle ?? "",
           description: post.meta.description,
           date: post.meta.date,
           updated: post.meta.updated ?? "",

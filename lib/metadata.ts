@@ -21,6 +21,8 @@ export function createMetadata({
   slug,
   noIndex = false,
   titleSuffix,
+  socialTitle,
+  withSiteName = true,
 }: {
   title: string;
   description: string;
@@ -30,20 +32,26 @@ export function createMetadata({
    *  automatically once via the title template in app/layout.tsx, so it
    *  must never be included here. */
   titleSuffix?: string;
+  /** Title for social shares, if it should differ from the search title. */
+  socialTitle?: string;
+  /** false = use the title as-is, without " | Site Name" (for long titles). */
+  withSiteName?: boolean;
 }) {
   const path = slug ? `/${slug}` : "";
   const url = `${SITE_URL}${path}`;
   const fullTitle = titleSuffix ? `${title} — ${titleSuffix}` : title;
 
+  const shareTitle = socialTitle || title;
+
   return {
-    title: fullTitle,
+    title: withSiteName ? fullTitle : { absolute: fullTitle },
     description,
     ...(noIndex && { robots: "noindex, nofollow" }),
     alternates: {
       canonical: url,
     },
     openGraph: {
-      title,
+      title: shareTitle,
       description,
       url,
       siteName: SITE_NAME,
@@ -53,7 +61,7 @@ export function createMetadata({
     },
     twitter: {
       card: "summary_large_image" as const,
-      title,
+      title: shareTitle,
       description,
       images: [DEFAULT_OG_IMAGE.url],
     },
