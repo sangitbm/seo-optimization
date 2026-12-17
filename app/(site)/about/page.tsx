@@ -10,7 +10,7 @@ export const metadata = createMetadata({
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="prose prose-violet dark:prose-invert max-w-none">
+      <div className="prose prose-stone prose-a:text-brand dark:prose-invert max-w-none">
         <h1 className="mb-6 text-4xl font-bold tracking-tight">About SEO Utilities</h1>
         <p className="text-lg text-muted-foreground leading-relaxed">
           Welcome to SEO Utilities. Our mission is to provide developers, marketers, and SEO professionals with high-quality, free tools to optimize their websites.

@@ -28,11 +28,11 @@ export function Header() {
           href="/"
           className="flex items-center gap-2.5 transition-opacity hover:opacity-80"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 shadow-lg shadow-violet-500/25">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary shadow-sm">
             <Search className="h-4 w-4 text-white" />
           </div>
           <span className="text-lg font-bold tracking-tight">
-            SEO<span className="text-violet-500">Utilities</span>
+            SEO<span className="text-brand">Utilities</span>
           </span>
         </Link>
 
@@ -99,7 +99,7 @@ export function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-80 overflow-y-auto">
               <SheetTitle className="text-lg font-bold">
-                SEO<span className="text-violet-500">Utilities</span>
+                SEO<span className="text-brand">Utilities</span>
               </SheetTitle>
               <nav className="mt-6 flex flex-col gap-1">
                 <Link

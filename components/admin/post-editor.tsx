@@ -188,7 +188,7 @@ export function PostEditor({ initial }: { initial: PostInput }) {
               </p>
             </TabsContent>
             <TabsContent value="preview">
-              <article className="prose prose-violet min-h-[480px] max-w-none rounded-lg border p-5 dark:prose-invert">
+              <article className="prose prose-stone prose-a:text-brand min-h-[480px] max-w-none rounded-lg border p-5 dark:prose-invert">
                 <h1>{post.title || "Untitled post"}</h1>
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}

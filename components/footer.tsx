@@ -13,11 +13,11 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
                 <Search className="h-4 w-4 text-white" />
               </div>
               <span className="text-lg font-bold">
-                SEO<span className="text-violet-500">Utilities</span>
+                SEO<span className="text-brand">Utilities</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">

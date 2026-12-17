@@ -10,14 +10,14 @@ export function AuthorBio({ author = "SEO Utilities Team" }: AuthorBioProps) {
       <div className="flex flex-col sm:flex-row items-start gap-5">
         {/* Avatar */}
         <div className="shrink-0">
-          <div className="h-16 w-16 rounded-full bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-violet-500/25">
+          <div className="h-16 w-16 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-2xl font-bold shadow-sm">
             S
           </div>
         </div>
 
         {/* Bio text */}
         <div className="flex-1">
-          <p className="text-xs font-semibold uppercase tracking-widest text-violet-500 mb-1">
+          <p className="text-xs font-semibold uppercase tracking-widest text-brand mb-1">
             Written by
           </p>
           <h3 className="text-lg font-bold mb-2">{author}</h3>
@@ -29,7 +29,7 @@ export function AuthorBio({ author = "SEO Utilities Team" }: AuthorBioProps) {
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               href={`/about`}
-              className="inline-flex items-center rounded-lg border border-violet-500/30 bg-violet-500/5 px-3 py-1.5 text-xs font-medium text-violet-500 hover:bg-violet-500/10 transition-colors"
+              className="inline-flex items-center rounded-lg border border-brand/30 bg-brand/5 px-3 py-1.5 text-xs font-medium text-brand hover:bg-brand/10 transition-colors"
             >
               About Us
             </Link>

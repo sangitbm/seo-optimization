@@ -4,6 +4,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { siteSettings } from "@/lib/site-settings";
 import { SITE_URL, SITE_LOGO, DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { isValidAdsenseClientId } from "@/lib/tracking-ids";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
 
 const { siteName, defaultTitle, description, ads } = siteSettings;

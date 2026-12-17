@@ -10,7 +10,7 @@ export function AnnouncementBar() {
   const isExternal = safeUrl.startsWith("http");
 
   return (
-    <div className="bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2 text-center text-sm text-white">
+    <div className="bg-primary px-4 py-2 text-center text-sm text-primary-foreground">
       <span>{text}</span>
       {safeUrl && linkText && (
         <>

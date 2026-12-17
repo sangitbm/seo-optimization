@@ -118,7 +118,7 @@ export function ContactForm() {
         type="submit"
         size="lg"
         disabled={isSubmitting}
-        className="w-full gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:opacity-90"
+        className="w-full gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
       >
         <Send className="h-4 w-4" />
         {isSubmitting ? "Sending..." : "Send Message"}

@@ -93,7 +93,7 @@ export function JsonFormatter() {
               </select>
             </div>
             
-            <Button onClick={formatJson} className="flex-1 bg-violet-600 hover:bg-violet-700">
+            <Button onClick={formatJson} className="flex-1 bg-brand hover:bg-brand">
               <Code className="mr-2 h-4 w-4" />
               Format / Validate
             </Button>

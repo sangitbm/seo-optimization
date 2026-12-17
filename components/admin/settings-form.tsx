@@ -220,7 +220,7 @@ export function SettingsForm({ initial, version: initialVersion }: { initial: Si
           </Field>
         </div>
         {s.announcement.enabled && s.announcement.text && (
-          <div className="rounded-md bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2 text-center text-sm text-white">
+          <div className="rounded-md bg-primary px-4 py-2 text-center text-sm text-primary-foreground">
             {s.announcement.text}{" "}
             {s.announcement.linkText && <span className="font-semibold underline">{s.announcement.linkText}</span>}
           </div>

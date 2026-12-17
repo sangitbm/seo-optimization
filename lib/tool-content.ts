@@ -28,7 +28,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Test your meta tags using Google's Rich Results Test and the Facebook Sharing Debugger to verify they render correctly."
     ],
     relatedPosts: [
-      { title: "How to Use the Meta Tag Generator", slug: "how-to-use-meta-tag-generator" },
       { title: "On-Page SEO Guide for 2026", slug: "on-page-seo-guide" },
       { title: "What Is SEO? A Complete Beginner's Guide", slug: "what-is-seo" }
     ]
@@ -55,7 +54,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Implement FAQ schema on pages that genuinely answer common questions. This can earn expandable FAQ rich results that significantly increase your SERP real estate."
     ],
     relatedPosts: [
-      { title: "How to Use the Schema Markup Generator", slug: "how-to-use-schema-generator" },
       { title: "Technical SEO Guide", slug: "technical-seo-guide" }
     ]
   },
@@ -81,7 +79,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Update your sitemap whenever you publish or modify content. Dynamic sitemaps that auto-update are ideal for active websites."
     ],
     relatedPosts: [
-      { title: "How to Use the Sitemap Generator", slug: "how-to-use-sitemap-generator" },
       { title: "Technical SEO Guide", slug: "technical-seo-guide" },
       { title: "SEO Checklist for 2026", slug: "seo-checklist-2026" }
     ]
@@ -108,7 +105,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Disallow rules don't remove pages from the index — they only prevent crawling. To remove indexed pages, use the noindex meta tag instead."
     ],
     relatedPosts: [
-      { title: "How to Use the Robots.txt Generator", slug: "how-to-use-robots-txt-generator" },
       { title: "Technical SEO Guide", slug: "technical-seo-guide" }
     ]
   },
@@ -133,7 +129,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Use unique OG images for important pages rather than reusing the same generic image across your entire site."
     ],
     relatedPosts: [
-      { title: "How to Use the Open Graph Generator", slug: "how-to-use-open-graph-generator" },
       { title: "On-Page SEO Guide", slug: "on-page-seo-guide" }
     ]
   },
@@ -157,7 +152,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Validate your cards using the Twitter Card Validator before publishing. Cached cards may take time to update."
     ],
     relatedPosts: [
-      { title: "How to Use the Twitter Card Generator", slug: "how-to-use-twitter-card-generator" },
       { title: "On-Page SEO Guide", slug: "on-page-seo-guide" }
     ]
   },
@@ -182,7 +176,6 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     relatedPosts: [
       { title: "What Is a Canonical URL?", slug: "what-is-canonical-url" },
-      { title: "How to Use the Canonical URL Generator", slug: "how-to-use-canonical-url-generator" }
     ]
   },
 
@@ -205,7 +198,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Use ISO 639-1 language codes and, when needed, ISO 3166-1 Alpha-2 country codes. For example: 'en-US' for American English, 'pt-BR' for Brazilian Portuguese."
     ],
     relatedPosts: [
-      { title: "How to Use the Hreflang Generator", slug: "how-to-use-hreflang-generator" },
       { title: "Technical SEO Guide", slug: "technical-seo-guide" }
     ]
   },
@@ -231,7 +223,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Remove outdated redirects periodically. Old redirect rules that are no longer needed can slow down server response times."
     ],
     relatedPosts: [
-      { title: "How to Use the Redirect Generator", slug: "how-to-use-redirect-generator" },
       { title: "Technical SEO Guide", slug: "technical-seo-guide" }
     ]
   },
@@ -256,7 +247,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Don't ignore stop words in your analysis — phrases like 'how to' or 'best for' are often part of long-tail keywords that drive traffic."
     ],
     relatedPosts: [
-      { title: "How to Use the Keyword Density Checker", slug: "how-to-use-keyword-density-checker" },
       { title: "On-Page SEO Guide", slug: "on-page-seo-guide" }
     ]
   },
@@ -280,7 +270,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Preview your Open Graph image at both high and low resolutions to ensure it looks good on all devices."
     ],
     relatedPosts: [
-      { title: "How to Use the Meta Tag Preview", slug: "how-to-use-meta-tag-preview" },
       { title: "On-Page SEO Guide", slug: "on-page-seo-guide" }
     ]
   },
@@ -304,7 +293,6 @@ export const toolContent: Record<string, ToolContent> = {
       "Avoid changing slugs after publication. If you must change a URL, always set up a 301 redirect from the old slug to the new one."
     ],
     relatedPosts: [
-      { title: "How to Use the Slug Generator", slug: "how-to-use-slug-generator" },
       { title: "On-Page SEO Guide", slug: "on-page-seo-guide" }
     ]
   },
@@ -329,7 +317,6 @@ export const toolContent: Record<string, ToolContent> = {
       "For print materials, ensure the QR code is at least 2cm × 2cm (0.8 × 0.8 inches) for reliable scanning from a comfortable distance."
     ],
     relatedPosts: [
-      { title: "How to Use the QR Code Generator", slug: "how-to-use-qr-code-generator" },
       { title: "Free QR Code Generator for Link in Bio", slug: "free-qr-code-generator-link-in-bio" }
     ]
   },
@@ -404,7 +391,6 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     relatedPosts: [
       { title: "Technical SEO Guide", slug: "technical-seo-guide" },
-      { title: "How to Use the Schema Markup Generator", slug: "how-to-use-schema-generator" }
     ]
   },
 
@@ -429,7 +415,6 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     relatedPosts: [
       { title: "On-Page SEO Guide", slug: "on-page-seo-guide" },
-      { title: "How to Use the Meta Tag Generator", slug: "how-to-use-meta-tag-generator" },
       { title: "SEO Checklist for 2026", slug: "seo-checklist-2026" }
     ]
   },
@@ -454,7 +439,6 @@ export const toolContent: Record<string, ToolContent> = {
     ],
     relatedPosts: [
       { title: "Free QR Code Generator for Link in Bio", slug: "free-qr-code-generator-link-in-bio" },
-      { title: "How to Use the QR Code Generator", slug: "how-to-use-qr-code-generator" }
     ]
   }
 };

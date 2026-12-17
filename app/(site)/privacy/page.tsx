@@ -9,7 +9,7 @@ export const metadata = createMetadata({
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="prose prose-violet dark:prose-invert max-w-none">
+      <div className="prose prose-stone prose-a:text-brand dark:prose-invert max-w-none">
         <h1 className="mb-6 text-4xl font-bold tracking-tight">Privacy Policy</h1>
         <p className="text-muted-foreground">Last updated: September 2, 2026</p>
 

@@ -13,7 +13,7 @@ export default function ContactPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="prose prose-violet dark:prose-invert max-w-none">
+      <div className="prose prose-stone prose-a:text-brand dark:prose-invert max-w-none">
         <h1 className="mb-6 text-4xl font-bold tracking-tight">Contact Us</h1>
         <p className="text-lg text-muted-foreground leading-relaxed">
           We&apos;d love to hear from you. Whether you have a question, feature request, or just want to say hi, feel free to reach out.
@@ -52,7 +52,7 @@ export default function ContactPage() {
         </div>
       )}
 
-      <div className="prose prose-violet dark:prose-invert max-w-none">
+      <div className="prose prose-stone prose-a:text-brand dark:prose-invert max-w-none">
         <h2>Support FAQ</h2>
         <ul>
           <li><strong>How much do the tools cost?</strong> They are 100% free forever.</li>

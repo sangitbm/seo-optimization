@@ -7,6 +7,14 @@ import path from "path";
  * build, but visitors are sent to the homepage until the tool is shown again.
  * Temporary (307) redirects, so search engines keep the URL.
  */
+const REMOVED_HOW_TO_POSTS = [
+  "canonical-url-generator", "hreflang-generator", "keyword-density-checker",
+  "meta-tag-generator", "meta-tag-preview", "open-graph-generator",
+  "qr-code-generator", "redirect-generator", "robots-txt-generator",
+  "schema-generator", "sitemap-generator", "slug-generator",
+  "twitter-card-generator",
+];
+
 function getHiddenToolSlugs(): string[] {
   try {
     const raw = fs.readFileSync(path.join(process.cwd(), "content", "tools.json"), "utf-8");
@@ -47,6 +55,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The "How to use <tool>" posts were removed (they repeated each tool
+      // page). Send their old URLs, links and rankings to the tool itself.
+      ...REMOVED_HOW_TO_POSTS.map((slug) => ({
+        source: `/blog/how-to-use-${slug}`,
+        destination: `/${slug}`,
+        permanent: true,
+      })),
       ...getHiddenToolSlugs().map((slug) => ({
         source: `/${slug}`,
         destination: "/",

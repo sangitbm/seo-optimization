@@ -194,7 +194,7 @@ export function RobotsTxtGeneratorTool() {
             toast.success(t.generatedCode || "robots.txt generated successfully!");
           }}
           size="lg"
-          className="w-full gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md hover:opacity-95"
+          className="w-full gap-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
         >
           <Bot className="h-5 w-5" /> {t.generateBtn || "Generate robots.txt"}
         </Button>

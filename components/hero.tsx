@@ -1,44 +1,41 @@
-"use client";
-
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { tools } from "@/lib/tools-data";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-border/40">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-violet-600/10 via-indigo-500/5 to-transparent dark:from-violet-600/20 dark:via-indigo-500/10" />
-      <div className="absolute -top-40 right-0 h-80 w-80 rounded-full bg-violet-500/10 blur-3xl" />
-      <div className="absolute -bottom-40 left-0 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl" />
+    <section className="relative overflow-hidden border-b">
+      {/* Fine grid, like graph paper */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.35] [background-image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] [background-size:32px_32px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+      />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
-        <div className="mx-auto max-w-3xl text-center">
-          {/* Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/10 px-4 py-1.5 text-sm text-violet-600 dark:text-violet-400">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Free SEO Tools — No Sign-up Required</span>
-          </div>
-
-          <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            Powerful{" "}
-            <span className="bg-gradient-to-r from-violet-600 to-indigo-600 bg-clip-text text-transparent">
-              SEO Utilities
-            </span>
-          </h1>
-
-          <p className="mb-10 text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            A collection of free, fast, and privacy-friendly SEO tools. Generate meta tags, schema markup, sitemaps, and more — all running in your browser with zero server round-trips.
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
+        <div className="max-w-3xl">
+          <p className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+            <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
+            Free · No sign-up · Runs in your browser
           </p>
 
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <h1 className="mb-6 text-5xl font-bold leading-[1.02] sm:text-6xl lg:text-7xl">
+            SEO tools that do <span className="text-brand">one job well</span>.
+          </h1>
+
+          <p className="mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+            Meta tags, schema markup, sitemaps, robots.txt, redirects, QR codes and more. Everything
+            you type stays on your device.
+          </p>
+
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Button
               size="lg"
               nativeButton={false}
-              className="gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all duration-300 hover:scale-[1.02]"
+              className="h-12 gap-2 px-6 text-base"
               render={
                 <Link href="/#tools">
-                  Explore Tools
+                  Browse the tools
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               }
@@ -47,24 +44,24 @@ export function Hero() {
               variant="outline"
               size="lg"
               nativeButton={false}
-              className="gap-2"
-              render={<Link href="/about">Learn More</Link>}
+              className="h-12 px-6 text-base"
+              render={<Link href="/blog/free-seo-tools-guide">How to use them</Link>}
             />
           </div>
 
-          {/* Stats */}
-          <div className="mt-12 sm:mt-16 grid grid-cols-3 gap-4 sm:gap-8">
+          <dl className="mt-14 flex flex-wrap gap-x-10 gap-y-4 border-t pt-6">
             {[
-              { value: "17+", label: "Free Tools" },
-              { value: "100%", label: "Privacy Friendly" },
-              { value: "0", label: "Sign-ups Needed" },
+              { value: String(tools.length), label: "free tools" },
+              { value: "0", label: "accounts needed" },
+              { value: "0", label: "data sent to a server" },
             ].map((stat) => (
-              <div key={stat.label}>
-                <p className="text-xl font-bold sm:text-2xl lg:text-3xl">{stat.value}</p>
-                <p className="text-xs sm:text-sm text-muted-foreground leading-tight">{stat.label}</p>
+              <div key={stat.label} className="flex items-baseline gap-2">
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="font-display text-3xl font-bold">{stat.value}</dd>
+                <dd className="text-sm text-muted-foreground">{stat.label}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>
