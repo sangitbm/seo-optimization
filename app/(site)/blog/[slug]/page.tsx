@@ -144,7 +144,7 @@ export default async function BlogPostPage({
           </div>
         </div>
 
-        <div className="prose prose-violet dark:prose-invert max-w-none prose-headings:scroll-mt-28 prose-a:text-violet-600 dark:prose-a:text-violet-400">
+        <div className="prose prose-stone prose-a:text-brand dark:prose-invert max-w-none prose-headings:scroll-mt-28 prose-a:text-brand dark:prose-a:text-brand">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
@@ -159,12 +159,12 @@ export default async function BlogPostPage({
 
         {/* Try the Tool CTA */}
         {relatedTool && (
-          <div className="mt-16 rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-600/10 to-indigo-600/5 p-8 text-center">
+          <div className="mt-16 rounded-2xl border border-brand/20 bg-brand/10 p-8 text-center">
             <h2 className="mb-2 text-2xl font-bold">Try the {relatedTool.name}</h2>
             <p className="mb-6 text-muted-foreground">{relatedTool.shortDescription}</p>
             <Link
               href={`/${relatedTool.slug}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-500/25 transition-all hover:scale-[1.02] hover:shadow-violet-500/40"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:scale-[1.02]"
             >
               Open {relatedTool.name}
               <ArrowRight className="h-4 w-4" />
@@ -183,12 +183,12 @@ export default async function BlogPostPage({
               <Link
                 key={tool.slug}
                 href={`/${tool.slug}`}
-                className="group rounded-xl border border-border/60 bg-card p-5 transition-all hover:border-violet-500/40 hover:shadow-lg"
+                className="group rounded-xl border border-border/60 bg-card p-5 transition-all hover:border-brand/40 hover:shadow-lg"
               >
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600/10 to-indigo-600/10">
-                  <tool.icon className="h-5 w-5 text-violet-600 dark:text-violet-400" />
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-brand/10">
+                  <tool.icon className="h-5 w-5 text-brand dark:text-brand" />
                 </div>
-                <h3 className="font-semibold group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                <h3 className="font-semibold group-hover:text-brand dark:group-hover:text-brand transition-colors">
                   {tool.name}
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground line-clamp-2">

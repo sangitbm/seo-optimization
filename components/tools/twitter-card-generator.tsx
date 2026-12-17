@@ -100,7 +100,7 @@ export function TwitterCardGeneratorTool() {
                   toast.success(t.successGenerate || "Twitter Card tags generated successfully!");
               }}
               size="lg"
-              className="w-full gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md hover:opacity-95 mt-4"
+              className="w-full gap-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 mt-4"
             >
               <Share2 className="h-5 w-5" /> {t.generateBtn || "Generate Twitter Card"}
             </Button>

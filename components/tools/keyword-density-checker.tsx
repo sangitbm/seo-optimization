@@ -95,7 +95,7 @@ export function KeywordDensityCheckerTool() {
               toast.success(t.successAnalyze || "Keyword density analyzed!");
             }}
             size="lg"
-            className="w-full gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md hover:opacity-95"
+            className="w-full gap-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
           >
             <Search className="h-5 w-5" /> {t.analyzeBtn || "Check Keyword Density"}
           </Button>
@@ -147,7 +147,7 @@ export function KeywordDensityCheckerTool() {
                           <td className="py-2.5 pl-4">
                             <div className="h-2 w-full max-w-[200px] rounded-full bg-muted overflow-hidden">
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-violet-600 to-indigo-600"
+                                className="h-full rounded-full bg-primary"
                                 style={{ width: `${Math.min(parseFloat(kw.density) * 20, 100)}%` }}
                               />
                             </div>

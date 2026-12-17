@@ -13,7 +13,7 @@ export default function NotFound() {
       <Header />
       <main className="flex-1">
         <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-background px-4 text-center">
-          <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-violet-600 to-indigo-600 shadow-2xl shadow-violet-500/20">
+          <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-3xl bg-primary shadow-2xl">
             <Search className="h-12 w-12 text-white" />
           </div>
           <h1 className="mb-2 text-6xl font-extrabold tracking-tight sm:text-7xl">404</h1>

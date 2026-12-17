@@ -127,8 +127,8 @@ export default function HomePage() {
                 key={feature.title}
                 className="rounded-xl border border-border/50 bg-card p-8 text-center"
               >
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/10 to-indigo-600/10">
-                  <feature.icon className="h-6 w-6 text-violet-600 dark:text-violet-400" />
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand/10">
+                  <feature.icon className="h-6 w-6 text-brand dark:text-brand" />
                 </div>
                 <h3 className="mb-2 text-lg font-semibold">{feature.title}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">

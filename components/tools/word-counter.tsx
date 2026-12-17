@@ -93,11 +93,11 @@ export function WordCounter() {
           
           <div className="grid grid-cols-2 gap-px bg-border/50">
             <div className="bg-background p-4 text-center">
-              <p className="text-3xl font-bold text-violet-500">{stats.words}</p>
+              <p className="text-3xl font-bold text-brand">{stats.words}</p>
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-1">Words</p>
             </div>
             <div className="bg-background p-4 text-center">
-              <p className="text-3xl font-bold text-violet-500">{stats.characters}</p>
+              <p className="text-3xl font-bold text-brand">{stats.characters}</p>
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-1">Characters</p>
             </div>
             <div className="bg-background p-4 text-center">
@@ -129,7 +129,7 @@ export function WordCounter() {
                 {keywords.map(([word, count]) => (
                   <li key={word} className="flex items-center justify-between px-4 py-2.5 text-sm bg-background">
                     <span className="font-medium">{word}</span>
-                    <span className="flex items-center justify-center rounded-full bg-violet-500/10 px-2 py-0.5 text-xs font-semibold text-violet-600">
+                    <span className="flex items-center justify-center rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">
                       {count}
                     </span>
                   </li>

@@ -289,11 +289,7 @@ export function SchemaGeneratorTool() {
               <button
                 key={type}
                 onClick={() => { setActiveType(type); setOutput(""); }}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                  activeType === type
-                    ? "bg-violet-600 text-white"
-                    : "bg-muted text-muted-foreground hover:bg-muted/80"
-                }`}
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${ activeType === type ? "bg-brand text-white" : "bg-muted text-muted-foreground hover:bg-muted/80" }`}
               >
                 {type}
               </button>
@@ -332,7 +328,7 @@ export function SchemaGeneratorTool() {
               toast.success(t.successGenerate || `${activeType} Schema generated successfully!`);
             }}
             size="lg"
-            className="w-full gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md hover:opacity-95 mt-6"
+            className="w-full gap-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 mt-6"
           >
             <Code2 className="h-5 w-5" /> {t.generateBtn || "Generate Schema Markup"}
           </Button>

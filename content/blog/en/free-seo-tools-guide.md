@@ -41,7 +41,7 @@ How it helps you rank: there's no ideal word count for SEO. Length matters only 
 
 The [Keyword Density Checker](/keyword-density-checker) shows how often each word appears in your text and what share of the total it makes up.
 
-How to use it: paste the finished article, then look at the top terms. Your main topic should be near the top. If a word you didn't mean to emphasise is there instead, or your keyword appears so often the text reads like a robot wrote it, revise. There's a [full walkthrough of the Keyword Density Checker](/blog/how-to-use-keyword-density-checker) on the blog.
+How to use it: paste the finished article, then look at the top terms. Your main topic should be near the top. If a word you didn't mean to emphasise is there instead, or your keyword appears so often the text reads like a robot wrote it, revise.
 
 How it helps you rank: keyword density is not a Google ranking factor. Google's John Mueller has said so directly, and modern search understands topics and synonyms, not word counts. The checker is still useful as a self-edit tool. It catches keyword stuffing, which reads badly and can hurt you, and it shows whether you've actually covered the related terms people search for. Aim for natural writing, never a percentage.
 
@@ -49,7 +49,7 @@ How it helps you rank: keyword density is not a Google ranking factor. Google's 
 
 The [Slug Generator](/slug-generator) turns a title into a clean URL slug: lowercase, hyphens between words, no special characters.
 
-How to use it: paste your page title, then trim the result to the few words that describe the page. "How to Choose the Best Running Shoes for Flat Feet in 2026" can become `running-shoes-flat-feet`. Leave the year out so you can update the page later without changing its URL. More tips are in the [Slug Generator guide](/blog/how-to-use-slug-generator).
+How to use it: paste your page title, then trim the result to the few words that describe the page. "How to Choose the Best Running Shoes for Flat Feet in 2026" can become `running-shoes-flat-feet`. Leave the year out so you can update the page later without changing its URL.
 
 How it helps you rank: words in a URL are a very small signal, but a readable URL is shown in search results, gets shared more cleanly, and tells people what they're clicking. The bigger win is stability. Pick a good slug once, because changing it later means setting up redirects (see Step 4).
 
@@ -61,7 +61,7 @@ Your title and meta description are often what searchers see in the results. The
 
 The [Meta Tag Generator](/meta-tag-generator) builds the HTML for your page's `<head>`: title, meta description, robots directives, viewport, Open Graph and Twitter tags, ready to copy.
 
-How to use it: fill in a title (aim for about 50 to 60 characters) and a description (about 150 to 160), add social tags if you want them, and copy the code into your page. The [Meta Tag Generator guide](/blog/how-to-use-meta-tag-generator) covers each field.
+How to use it: fill in a title (aim for about 50 to 60 characters) and a description (about 150 to 160), add social tags if you want them, and copy the code into your page.
 
 How it helps you rank: the title tag is one of the clearest signals of what a page is about, so put your main topic near the start. The meta description is not a ranking factor, but Google often shows it as your snippet, and a description that matches the search wins more clicks. Skip the meta keywords tag. Google has ignored it for years, and it has no effect on indexing or ranking.
 
@@ -79,7 +79,7 @@ How it helps you rank: truncation is measured in pixels, not characters, so a ti
 
 [Meta Tag Preview](/meta-tag-preview) shows how one page looks in Google, on Facebook and on X (Twitter) side by side.
 
-How to use it: enter your title, description, URL and image, then check each preview. It's the quickest way to catch a missing image or a description that works on Google but looks wrong as a social card. See the [Meta Tag Preview guide](/blog/how-to-use-meta-tag-preview) for examples.
+How to use it: enter your title, description, URL and image, then check each preview. It's the quickest way to catch a missing image or a description that works on Google but looks wrong as a social card.
 
 How it helps you rank: indirectly, the same way as the simulator. It improves how your page looks everywhere it's shared, which brings more visits.
 
@@ -91,7 +91,7 @@ Structured data describes your content in a format machines read reliably: this 
 
 The [Schema Markup Generator](/schema-generator) creates JSON-LD structured data for common types, including Organization, Person, Product, Article, Event, LocalBusiness, Recipe and FAQ.
 
-How to use it: choose the type that matches the page, fill in the fields with information that's visible on the page, and paste the generated `<script type="application/ld+json">` block into your HTML. Then test the page with Google's Rich Results Test. The [Schema Generator guide](/blog/how-to-use-schema-generator) walks through each type.
+How to use it: choose the type that matches the page, fill in the fields with information that's visible on the page, and paste the generated `<script type="application/ld+json">` block into your HTML. Then test the page with Google's Rich Results Test.
 
 How it helps you rank: structured data helps Google understand what a page is about, and some types can earn rich results, such as product prices, ratings, recipe details or event dates in the search listing. Those listings take up more space and tend to get more clicks. Structured data doesn't guarantee a rich result, though, and the list of supported types changes. FAQ rich results, for example, stopped appearing in Google Search on May 7, 2026. FAQ markup is still valid and still helps Google understand the page, but it no longer adds the drop-down questions to your listing. Only mark up what's actually on the page.
 
@@ -111,7 +111,7 @@ This is where tools affect rankings most directly. If Google can't crawl a page,
 
 The [Robots.txt Generator](/robots-txt-generator) builds a `robots.txt` file: which crawlers can visit which parts of your site, plus the location of your sitemap.
 
-How to use it: block areas that have no business in search, such as admin pages, internal search results or cart and checkout steps. Add your sitemap URL. Upload the file to the root of your domain (`yoursite.com/robots.txt`). The [Robots.txt Generator guide](/blog/how-to-use-robots-txt-generator) has ready-made examples.
+How to use it: block areas that have no business in search, such as admin pages, internal search results or cart and checkout steps. Add your sitemap URL. Upload the file to the root of your domain (`yoursite.com/robots.txt`).
 
 How it helps you rank: it keeps crawlers focused on pages that matter. Two things trip people up. First, robots.txt controls crawling, not indexing: a blocked URL can still appear in Google if other sites link to it. To keep a page out of search, let it be crawled and add a `noindex` robots meta tag instead. Second, Google doesn't support the `crawl-delay` rule, so the generator's crawl delay setting only affects other crawlers that honour it, such as Bing. And never block your CSS or JavaScript, because Google needs them to render the page.
 
@@ -119,7 +119,7 @@ How it helps you rank: it keeps crawlers focused on pages that matter. Two thing
 
 The [Sitemap Generator](/sitemap-generator) creates an XML sitemap from a list of URLs, ready to download.
 
-How to use it: add the pages you want indexed, with their canonical URLs and a last modified date for each. Upload the file, reference it in robots.txt, and submit it in Google Search Console. More detail is in the [Sitemap Generator guide](/blog/how-to-use-sitemap-generator).
+How to use it: add the pages you want indexed, with their canonical URLs and a last modified date for each. Upload the file, reference it in robots.txt, and submit it in Google Search Console.
 
 How it helps you rank: a sitemap helps Google find pages it might miss, especially new pages and pages with few internal links. Keep it accurate. Google ignores the `priority` and `changefreq` values, so don't spend time tuning them. It does use `lastmod` when the dates are consistently accurate, so only change a page's date when its content meaningfully changes. A sitemap where every date says "today" teaches Google to ignore the dates.
 
@@ -135,7 +135,7 @@ How it helps you rank: when the same content lives at several URLs, links and si
 
 The [Redirect Generator](/redirect-generator) writes redirect rules for Apache (`.htaccess`), Nginx, Vercel and Netlify, as 301 (permanent) or 302 (temporary) redirects.
 
-How to use it: whenever you change a URL, merge two pages or delete a page that has a close replacement, map the old URL to the new one with a 301. Use 302 only for a genuinely temporary move. Paste the rules into your server or hosting config, then visit the old URL to check it lands in the right place in one hop. The [Redirect Generator guide](/blog/how-to-use-redirect-generator) covers each platform's syntax.
+How to use it: whenever you change a URL, merge two pages or delete a page that has a close replacement, map the old URL to the new one with a 301. Use 302 only for a genuinely temporary move. Paste the rules into your server or hosting config, then visit the old URL to check it lands in the right place in one hop.
 
 How it helps you rank: a permanent redirect is one of the strongest signals that the new URL should replace the old one, so most of the old page's rankings and links carry over. Without it, the old URL returns an error, any links pointing at it stop helping you, and the page's rankings start over at the new address. Avoid redirect chains (A to B to C); point old URLs straight at the final destination.
 
@@ -143,7 +143,7 @@ How it helps you rank: a permanent redirect is one of the strongest signals that
 
 The [Hreflang Generator](/hreflang-generator) creates `hreflang` tags that tell Google which language or regional version of a page to show to which searcher.
 
-How to use it: list every version of the page with its language code, and add a region where it matters (`en-us`, `en-gb`, `es-mx`). Add an `x-default` for visitors who match none of them. Put the same full set of tags on every version, because hreflang only works when the pages point at each other. The [Hreflang Generator guide](/blog/how-to-use-hreflang-generator) shows a complete example.
+How to use it: list every version of the page with its language code, and add a region where it matters (`en-us`, `en-gb`, `es-mx`). Add an `x-default` for visitors who match none of them. Put the same full set of tags on every version, because hreflang only works when the pages point at each other.
 
 How it helps you rank: on a multilingual or multi-country site, it stops your versions competing with each other and sends searchers to the page in their language, which they're far more likely to stay on. If your site has only one language, you don't need it.
 
@@ -155,7 +155,7 @@ Social signals aren't a Google ranking factor, but a page that gets shared gets 
 
 The [Open Graph Image Generator](/open-graph-generator) designs a 1200×630 share image with your title, subtitle and colours, and exports it as a PNG.
 
-How to use it: create an image with the page title in large, readable text, upload it to your site, and reference it in your `og:image` tag (the Meta Tag Generator writes that tag for you). The [Open Graph guide](/blog/how-to-use-open-graph-generator) covers sizes for each network.
+How to use it: create an image with the page title in large, readable text, upload it to your site, and reference it in your `og:image` tag (the Meta Tag Generator writes that tag for you).
 
 How it helps you rank: indirectly. A link with a clear image stands out in a feed and gets more clicks than a bare URL or a random cropped photo.
 
@@ -163,7 +163,7 @@ How it helps you rank: indirectly. A link with a clear image stands out in a fee
 
 The [Twitter Card Generator](/twitter-card-generator) creates the `twitter:` meta tags that control how links look on X, with a live preview.
 
-How to use it: pick "Summary with Large Image" for most articles, add your title, description and image, and copy the tags into your page. See the [Twitter Card guide](/blog/how-to-use-twitter-card-generator) for the difference between card types.
+How to use it: pick "Summary with Large Image" for most articles, add your title, description and image, and copy the tags into your page.
 
 How it helps you rank: same as Open Graph. Better-looking links on X bring more visitors. X also reads Open Graph tags as a fallback, so the main reason to add Twitter tags is control over the card type.
 
@@ -191,7 +191,7 @@ How it helps you rank: it doesn't, and used wrongly it can cause duplicate URLs.
 
 The [QR Code Generator](/qr-code-generator) turns any URL or text into a QR code, with custom colours and size, as PNG or SVG.
 
-How to use it: use SVG for print so the code stays sharp at any size, keep strong contrast between the code and its background, and test the code with your phone before printing anything. Combine it with a UTM link to see how many people scan it. The [QR Code Generator guide](/blog/how-to-use-qr-code-generator) has printing tips, and [QR codes for event invitations](/blog/qr-code-for-event-invitation) shows one practical use.
+How to use it: use SVG for print so the code stays sharp at any size, keep strong contrast between the code and its background, and test the code with your phone before printing anything. Combine it with a UTM link to see how many people scan it. [QR codes for event invitations](/blog/qr-code-for-event-invitation) shows one practical use.
 
 How it helps you rank: it doesn't. It brings people from posters, packaging and business cards to your site.
 

@@ -106,7 +106,7 @@ export function CookieConsent() {
           {/* Header */}
           <div className="flex items-start justify-between gap-4 mb-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary">
                 <Cookie className="h-5 w-5 text-white" />
               </div>
               <div>
@@ -120,7 +120,7 @@ export function CookieConsent() {
           <p className="text-sm text-muted-foreground leading-relaxed mb-5">
             We use cookies to enhance your browsing experience, serve personalized ads, and analyze our traffic.
             By clicking "Accept All", you consent to our use of cookies. Read our{" "}
-            <Link href={privacyUrl} className="text-violet-500 underline underline-offset-2 hover:text-violet-400 transition-colors">
+            <Link href={privacyUrl} className="text-brand underline underline-offset-2 hover:text-brand transition-colors">
               Privacy Policy
             </Link>{" "}
             to learn more.
@@ -167,19 +167,13 @@ export function CookieConsent() {
                   <button
                     disabled={disabled}
                     onClick={() => !disabled && setConsent(prev => ({ ...prev, [key]: !prev[key] }))}
-                    className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 ${
-                      consent[key]
-                        ? "bg-gradient-to-r from-violet-600 to-indigo-600"
-                        : "bg-muted-foreground/30"
-                    } ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
+                    className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 ${ consent[key] ? "bg-primary" : "bg-muted-foreground/30" } ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
                     aria-label={`Toggle ${label} cookies`}
                     aria-checked={consent[key]}
                     role="switch"
                   >
                     <span
-                      className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${
-                        consent[key] ? "translate-x-5" : "translate-x-0"
-                      }`}
+                      className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${ consent[key] ? "translate-x-5" : "translate-x-0" }`}
                     />
                   </button>
                 </div>
@@ -198,14 +192,14 @@ export function CookieConsent() {
             {showDetails && (
               <button
                 onClick={saveCustom}
-                className="order-2 rounded-xl border border-violet-500/40 px-4 py-2.5 text-sm font-medium text-violet-500 hover:bg-violet-500/10 transition-all"
+                className="order-2 rounded-xl border border-brand/40 px-4 py-2.5 text-sm font-medium text-brand hover:bg-brand/10 transition-all"
               >
                 Save Preferences
               </button>
             )}
             <button
               onClick={acceptAll}
-              className="order-1 sm:order-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:scale-[1.02] transition-all"
+              className="order-1 sm:order-3 flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:scale-[1.02] transition-all"
             >
               <CheckCircle2 className="h-4 w-4" />
               Accept All

@@ -42,7 +42,7 @@ export function ToolSearch() {
       <div className="mb-8 flex flex-wrap gap-2">
         <Badge
           variant={activeCategory === "All" ? "default" : "secondary"}
-          className="cursor-pointer transition-colors hover:bg-violet-600 hover:text-white"
+          className="cursor-pointer transition-colors hover:bg-brand hover:text-white"
           onClick={() => setActiveCategory("All")}
         >
           All ({tools.length})
@@ -53,7 +53,7 @@ export function ToolSearch() {
             <Badge
               key={cat}
               variant={activeCategory === cat ? "default" : "secondary"}
-              className="cursor-pointer transition-colors hover:bg-violet-600 hover:text-white"
+              className="cursor-pointer transition-colors hover:bg-brand hover:text-white"
               onClick={() => setActiveCategory(cat)}
             >
               {cat} ({count})

@@ -68,7 +68,7 @@ export function ToolLayout({ tool, children, content, seoTips, faqs }: ToolLayou
         {/* Title & Description */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 shadow-lg shadow-violet-500/25">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary shadow-sm">
               <tool.icon className="h-5 w-5 text-white" />
             </div>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -83,7 +83,7 @@ export function ToolLayout({ tool, children, content, seoTips, faqs }: ToolLayou
         {/* Rich Introduction Content — Server Rendered for SEO */}
         {content && content.introduction.length > 0 && (
           <section className="mb-10 max-w-4xl">
-            <div className="prose prose-violet dark:prose-invert max-w-none">
+            <div className="prose prose-stone prose-a:text-brand dark:prose-invert max-w-none">
               {content.introduction.map((paragraph, i) => (
                 <p key={i} className="text-muted-foreground leading-relaxed mb-4">
                   {paragraph}
@@ -102,13 +102,13 @@ export function ToolLayout({ tool, children, content, seoTips, faqs }: ToolLayou
         {content && content.howToUse.length > 0 && (
           <section className="mb-12 max-w-4xl">
             <div className="flex items-center gap-2 mb-6">
-              <BookOpen className="h-5 w-5 text-violet-600 dark:text-violet-400" />
+              <BookOpen className="h-5 w-5 text-brand dark:text-brand" />
               <h2 className="text-2xl font-bold tracking-tight">How to Use This Tool</h2>
             </div>
             <ol className="space-y-4">
               {content.howToUse.map((item, i) => (
                 <li key={i} className="flex gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-sm font-bold text-violet-700 dark:bg-violet-900/30 dark:text-violet-400">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-brand dark:bg-brand/30 dark:text-brand">
                     {i + 1}
                   </span>
                   <div>
@@ -131,7 +131,7 @@ export function ToolLayout({ tool, children, content, seoTips, faqs }: ToolLayou
             <ul className="space-y-3">
               {content.bestPractices.map((tip, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-500" />
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand" />
                   <p className="text-muted-foreground leading-relaxed">{tip}</p>
                 </li>
               ))}
@@ -158,9 +158,9 @@ export function ToolLayout({ tool, children, content, seoTips, faqs }: ToolLayou
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="group rounded-xl border border-border/50 bg-card p-5 transition-all duration-300 hover:border-violet-500/30 hover:shadow-md"
+                  className="group rounded-xl border border-border/50 bg-card p-5 transition-all duration-300 hover:border-brand/30 hover:shadow-md"
                 >
-                  <h3 className="font-semibold group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                  <h3 className="font-semibold group-hover:text-brand dark:group-hover:text-brand transition-colors">
                     {post.title}
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">Read article →</p>

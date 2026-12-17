@@ -31,7 +31,7 @@ export default function BlogIndexPage() {
         <div className="grid gap-8 md:grid-cols-2">
           {posts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`}>
-              <article className="group h-full rounded-2xl border border-border/50 bg-card p-6 transition-all hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5">
+              <article className="group h-full rounded-2xl border border-border/50 bg-card p-6 transition-all hover:border-brand/30 hover:shadow-lg">
                 <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
                   <Calendar className="h-4 w-4" />
                   <time dateTime={post.date}>
@@ -42,13 +42,13 @@ export default function BlogIndexPage() {
                     })}
                   </time>
                 </div>
-                <h2 className="mb-3 text-2xl font-bold group-hover:text-violet-500 transition-colors">
+                <h2 className="mb-3 text-2xl font-bold group-hover:text-brand transition-colors">
                   {post.title}
                 </h2>
                 <p className="text-muted-foreground line-clamp-3 leading-relaxed">
                   {post.description}
                 </p>
-                <div className="mt-6 flex items-center gap-2 text-sm font-medium text-violet-500">
+                <div className="mt-6 flex items-center gap-2 text-sm font-medium text-brand">
                   Read article &rarr;
                 </div>
               </article>

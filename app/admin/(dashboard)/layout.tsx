@@ -31,11 +31,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <AdminNav />
           <div className="mt-auto hidden space-y-2 lg:block">
             <p
-              className={`rounded-md px-2 py-1.5 text-xs ${
-                status.contentStore === "unconfigured"
-                  ? "bg-amber-500/10 text-amber-700 dark:text-amber-400"
-                  : "text-muted-foreground"
-              }`}
+              className={`rounded-md px-2 py-1.5 text-xs ${ status.contentStore === "unconfigured" ? "bg-amber-500/10 text-amber-700 dark:text-amber-400" : "text-muted-foreground" }`}
             >
               {storeLabel}
             </p>
