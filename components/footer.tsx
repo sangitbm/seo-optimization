@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 import { categories, getToolsByCategory } from "@/lib/tools-data";
-import { siteSettings } from "@/lib/site-settings";
+import { siteSettings, socialProfiles } from "@/lib/site-settings";
 import { NewsletterSignup } from "@/components/newsletter-signup";
 
 export function Footer() {
@@ -73,6 +73,12 @@ export function Footer() {
               Contact
             </Link>
             <Link
+              href="/changelog"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Changelog
+            </Link>
+            <Link
               href="/privacy"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
@@ -86,6 +92,22 @@ export function Footer() {
             </Link>
           </div>
         </div>
+        {socialProfiles().length > 0 && (
+          <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 sm:justify-end" aria-label="Follow us">
+            {socialProfiles().map(({ network, url }) => (
+              <li key={network}>
+                <a
+                  href={url}
+                  rel="me noopener noreferrer"
+                  target="_blank"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {{ x: "X", facebook: "Facebook", linkedin: "LinkedIn", youtube: "YouTube", instagram: "Instagram", github: "GitHub" }[network]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </footer>
   );

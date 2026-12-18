@@ -56,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // 5. Legal & Info Pages
-  const infoPages = ["about", "contact", "privacy", "terms"];
+  const infoPages = ["about", "contact", "privacy", "terms", "changelog"];
   for (const page of infoPages) {
     routes.push({
       url: `${BASE_URL}/${page}`,

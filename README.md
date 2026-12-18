@@ -1,7 +1,7 @@
 # SEO Utilities
 
 Free, browser-based SEO tools for developers and marketers. No sign-up needed.
-Live at **[seoopti.vercel.app](https://seoopti.vercel.app)**.
+Live at **[seopti.com](https://seopti.com)**.
 
 All tools run entirely in the browser; no user input is sent to a server.
 
@@ -34,12 +34,12 @@ The site's address lives in one setting. To switch domains:
 
 1. Add the domain in Vercel → Project → Settings → Domains and make it the
    primary domain, so the old address redirects to it.
-2. Set `NEXT_PUBLIC_SITE_URL` (for example `https://seoopti.com.np`) in
+2. Set `NEXT_PUBLIC_SITE_URL` (for example `https://seopti.com`) in
    Vercel → Settings → Environment Variables, then redeploy.
 
 Canonical tags, the sitemap, robots.txt, structured data, share links and
 the dashboard previews all follow that setting (see `lib/site-url.ts`).
-Without it, the site uses `https://seoopti.vercel.app`.
+Without it, the site uses `https://seopti.com`.
 
 ## Tech stack
 

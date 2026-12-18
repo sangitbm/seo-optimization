@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
-import { siteSettings } from "@/lib/site-settings";
+import { siteSettings, socialProfiles } from "@/lib/site-settings";
 import { SITE_URL, SITE_LOGO, DEFAULT_OG_IMAGE } from "@/lib/metadata";
 import { isValidAdsenseClientId } from "@/lib/tracking-ids";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/bricolage-grotesque";
 import "./globals.css";
 
-const { siteName, defaultTitle, description, ads } = siteSettings;
+const { siteName, defaultTitle, description, ads, owner } = siteSettings;
+// Official profiles and the person behind the site help Google connect the
+// brand to its other mentions on the web (its "entity").
+const sameAs = socialProfiles().map((p) => p.url);
 
 export const metadata: Metadata = {
   title: {
@@ -108,7 +111,11 @@ export default function RootLayout({
                     "url": SITE_LOGO,
                     "width": 512,
                     "height": 512
-                  }
+                  },
+                  ...(sameAs.length > 0 && { "sameAs": sameAs }),
+                  ...(owner.name.trim() && {
+                    "founder": { "@type": "Person", "name": owner.name.trim() }
+                  })
                 }
               ]
             }).replace(/</g, "\\u003c")
