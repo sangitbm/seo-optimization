@@ -5,7 +5,16 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Save } from "lucide-react";
 import { saveSettings } from "@/app/admin/actions";
-import type { SiteSettings } from "@/lib/site-settings";
+import { SOCIAL_NETWORKS, type SiteSettings } from "@/lib/site-settings";
+
+const SOCIAL_LABELS: Record<(typeof SOCIAL_NETWORKS)[number], string> = {
+  x: "X (Twitter)",
+  facebook: "Facebook",
+  linkedin: "LinkedIn",
+  youtube: "YouTube",
+  instagram: "Instagram",
+  github: "GitHub",
+};
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -92,7 +101,7 @@ export function SettingsForm({ initial, version: initialVersion }: { initial: Si
   function set<K extends keyof SiteSettings>(key: K, value: SiteSettings[K]) {
     setS((prev) => ({ ...prev, [key]: value }));
   }
-  function setIn<K extends "analytics" | "ads" | "announcement" | "contactForm" | "newsletter">(
+  function setIn<K extends "owner" | "social" | "analytics" | "ads" | "announcement" | "contactForm" | "newsletter">(
     key: K,
     patch: Partial<SiteSettings[K]>
   ) {
@@ -158,6 +167,31 @@ export function SettingsForm({ initial, version: initialVersion }: { initial: Si
             onChange={(e) => set("contactEmail", e.target.value)}
           />
         </Field>
+      </Section>
+
+      <Section
+        title="Brand & social profiles"
+        description="Who runs the site, and its official profiles. Shown on the About page and footer, and given to Google as structured data, which helps it recognise your brand."
+      >
+        <Field id="ownerName" label="Your name or business name" hint="Shown on the About page as the person behind the site.">
+          <Input id="ownerName" value={s.owner.name} onChange={(e) => setIn("owner", { name: e.target.value })} />
+        </Field>
+        <Field id="ownerBio" label="Short bio" hint="One or two sentences: who you are and why you built these tools.">
+          <Textarea id="ownerBio" value={s.owner.bio} onChange={(e) => setIn("owner", { bio: e.target.value })} className="min-h-[72px]" />
+        </Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {SOCIAL_NETWORKS.map((k) => (
+            <Field key={k} id={`social-${k}`} label={SOCIAL_LABELS[k]}>
+              <Input
+                id={`social-${k}`}
+                type="url"
+                placeholder="https://…"
+                value={s.social[k]}
+                onChange={(e) => setIn("social", { [k]: e.target.value } as Partial<SiteSettings["social"]>)}
+              />
+            </Field>
+          ))}
+        </div>
       </Section>
 
       <Section title="Newsletter" description="Signups appear under Subscribers.">

@@ -21,6 +21,16 @@ export default function AboutPage() {
           We believe that essential SEO tools should be accessible to everyone without paywalls, sign-ups, or invasive tracking. Our tools run completely in your browser, meaning your data never touches our servers.
         </p>
 
+        {siteSettings.owner.name.trim() && (
+          <>
+            <h2>Who&apos;s behind {siteSettings.siteName}</h2>
+            <p>
+              {siteSettings.siteName} is built and maintained by <strong>{siteSettings.owner.name}</strong>.
+              {siteSettings.owner.bio.trim() && <> {siteSettings.owner.bio}</>}
+            </p>
+          </>
+        )}
+
         <h2>Our Tools</h2>
         <ul>
           <li><strong>Meta Tag Generator:</strong> Create perfect HTML meta tags for SEO and social sharing.</li>

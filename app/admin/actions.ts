@@ -24,7 +24,7 @@ import {
 } from "@/lib/admin/inbox";
 import { EMAIL_PATTERN } from "@/lib/admin/public-endpoint";
 import { type BlogPostMeta, SLUG_PATTERN } from "@/lib/blog";
-import { type SiteSettings, normalizeSettings } from "@/lib/site-settings";
+import { SOCIAL_NETWORKS, type SiteSettings, normalizeSettings } from "@/lib/site-settings";
 import { baseTools } from "@/lib/tools-data";
 import { isValidAdsenseClientId, isValidGaMeasurementId } from "@/lib/tracking-ids";
 
@@ -246,6 +246,12 @@ function validateSettings(s: SiteSettings): string | null {
   if (!s.defaultTitle.trim() || s.defaultTitle.length > 120) return "Homepage title is required (up to 120 characters).";
   if (!s.description.trim() || s.description.length > 300) return "Site description is required (up to 300 characters).";
   if (s.contactEmail && !EMAIL_PATTERN.test(s.contactEmail)) return "Contact email is not a valid email address.";
+  if (s.owner.name.length > 80) return "Owner name is too long (up to 80 characters).";
+  if (s.owner.bio.length > 400) return "Owner bio is too long (up to 400 characters).";
+  for (const k of SOCIAL_NETWORKS) {
+    const url = s.social[k];
+    if (url && !/^https:\/\/[^\s]+$/.test(url)) return `The ${k} profile must be a full https:// URL.`;
+  }
   if (s.analytics.gaMeasurementId && !isValidGaMeasurementId(s.analytics.gaMeasurementId))
     return "Google Analytics ID should look like G-XXXXXXXXXX (or leave it empty).";
   if (s.ads.adsenseClientId && !isValidAdsenseClientId(s.ads.adsenseClientId))
@@ -272,6 +278,10 @@ export async function saveSettings(
     defaultTitle: String(n.defaultTitle).trim(),
     description: String(n.description).trim(),
     contactEmail: String(n.contactEmail).trim(),
+    owner: { name: String(n.owner.name).trim(), bio: String(n.owner.bio).trim() },
+    social: Object.fromEntries(
+      SOCIAL_NETWORKS.map((k) => [k, String(n.social[k] ?? "").trim()])
+    ) as SiteSettings["social"],
     analytics: { gaMeasurementId: String(n.analytics.gaMeasurementId).trim() },
     ads: { enabled: !!n.ads.enabled, adsenseClientId: String(n.ads.adsenseClientId).trim() },
     announcement: {

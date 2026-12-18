@@ -10,6 +10,13 @@ export interface SiteSettings {
   defaultTitle: string;
   description: string;
   contactEmail: string;
+  /** The person or business behind the site (shown on About, used in structured data). */
+  owner: {
+    name: string;
+    bio: string;
+  };
+  /** Official profile URLs. Linked in the footer and as schema.org "sameAs". */
+  social: Record<SocialNetwork, string>;
   analytics: {
     /** Google Analytics 4 measurement ID, e.g. G-XXXXXXX. Empty disables GA. */
     gaMeasurementId: string;
@@ -35,12 +42,17 @@ export interface SiteSettings {
   };
 }
 
+export const SOCIAL_NETWORKS = ["x", "facebook", "linkedin", "youtube", "instagram", "github"] as const;
+export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number];
+
 export const DEFAULT_SETTINGS: SiteSettings = {
   siteName: "SEO Utilities",
   defaultTitle: "SEO Utilities — Free Online SEO Tools",
   description:
     "Free online SEO tools for developers and marketers. Generate meta tags, schema markup, sitemaps, robots.txt, and more. No sign-up required.",
   contactEmail: "",
+  owner: { name: "", bio: "" },
+  social: { x: "", facebook: "", linkedin: "", youtube: "", instagram: "", github: "" },
   analytics: { gaMeasurementId: "" },
   ads: { enabled: false, adsenseClientId: "" },
   announcement: { enabled: false, text: "", linkText: "", linkUrl: "" },
@@ -54,6 +66,8 @@ export function normalizeSettings(input: unknown): SiteSettings {
   return {
     ...DEFAULT_SETTINGS,
     ...s,
+    owner: { ...DEFAULT_SETTINGS.owner, ...s.owner },
+    social: { ...DEFAULT_SETTINGS.social, ...s.social },
     analytics: { ...DEFAULT_SETTINGS.analytics, ...s.analytics },
     ads: { ...DEFAULT_SETTINGS.ads, ...s.ads },
     announcement: { ...DEFAULT_SETTINGS.announcement, ...s.announcement },
@@ -63,3 +77,14 @@ export function normalizeSettings(input: unknown): SiteSettings {
 }
 
 export const siteSettings: SiteSettings = normalizeSettings(rawSettings);
+
+/** Social profile URLs that are filled in and valid (https only). */
+export function socialProfiles(settings: SiteSettings = siteSettings): { network: SocialNetwork; url: string }[] {
+  return SOCIAL_NETWORKS.map((network) => ({ network, url: settings.social[network].trim() })).filter(({ url }) => {
+    try {
+      return new URL(url).protocol === "https:";
+    } catch {
+      return false;
+    }
+  });
+}
