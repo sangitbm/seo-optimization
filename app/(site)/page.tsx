@@ -114,8 +114,8 @@ export default function HomePage() {
               },
               {
                 icon: Shield,
-                title: "100% Private",
-                description: "Your data never leaves your browser. No tracking, no storage, no server-side processing.",
+                title: "Private Tools",
+                description: "The tools run in your browser, so what you type into them isn't sent to our servers.",
               },
               {
                 icon: Globe,

@@ -41,7 +41,7 @@ export default function AboutPage() {
 
         <h2>Privacy First</h2>
         <p>
-          Unlike many other online tools, we don't save your content or sell your data. Every tool on this site processes data client-side, right in your web browser. This ensures complete privacy and lightning-fast results.
+          Every tool on this site runs in your web browser, so the content you paste into a tool isn't sent to our servers, and we never sell your data. We only keep what you send us on purpose, like a contact form message or a newsletter signup.
         </p>
 
         <h2>Contact Us</h2>
