@@ -55,6 +55,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The old Vercel address shows the same pages, so Google picked it as
+      // the canonical. Send every request there to the real domain.
+      {
+        source: "/:path*",
+        has: [{ type: "host" as const, value: "seoopti.vercel.app" }],
+        destination: "https://seopti.com/:path*",
+        permanent: true,
+      },
       // The "How to use <tool>" posts were removed (they repeated each tool
       // page). Send their old URLs, links and rankings to the tool itself.
       ...REMOVED_HOW_TO_POSTS.map((slug) => ({
