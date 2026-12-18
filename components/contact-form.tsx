@@ -9,13 +9,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { sendContactMessage } from "@/lib/public-forms";
 
-export function ContactForm() {
+/** fallbackEmail: shown with the visitor's message prefilled if saving fails. */
+export function ContactForm({ fallbackEmail = "" }: { fallbackEmail?: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
 
   const [website, setWebsite] = useState(""); // honeypot
 
@@ -28,11 +30,37 @@ export function ContactForm() {
     setIsSubmitting(false);
 
     if (!result.ok) {
+      // Server or network trouble: offer email so the message isn't lost.
+      const serverSide = (result.status ?? 0) === 0 || (result.status ?? 0) >= 500;
+      if (serverSide && fallbackEmail) {
+        setSaveFailed(true);
+        return;
+      }
       toast.error(result.error);
       return;
     }
     setSubmitted(true);
   };
+
+  if (saveFailed) {
+    const mailto = `mailto:${fallbackEmail}?subject=${encodeURIComponent(
+      subject || `Message from ${name}`
+    )}&body=${encodeURIComponent(`${message}\n\n${name} (${email})`)}`;
+    return (
+      <div className="flex flex-col items-center justify-center text-center py-16 space-y-4" role="alert">
+        <h2 className="text-2xl font-bold">We couldn&apos;t send that just now</h2>
+        <p className="text-muted-foreground max-w-sm">
+          Your message is still here. Send it by email instead and we&apos;ll get it straight away.
+        </p>
+        <Button render={<a href={mailto} />} nativeButton={false}>
+          Email {fallbackEmail}
+        </Button>
+        <button type="button" className="text-sm underline text-muted-foreground" onClick={() => setSaveFailed(false)}>
+          Back to the form
+        </button>
+      </div>
+    );
+  }
 
   if (submitted) {
     return (

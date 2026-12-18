@@ -48,7 +48,7 @@ export default function ContactPage() {
 
       {contactForm.enabled && (
         <div className="my-10 rounded-2xl border bg-card p-6 sm:p-8">
-          <ContactForm />
+          <ContactForm fallbackEmail={contactEmail} />
         </div>
       )}
 

@@ -3,6 +3,8 @@
 export interface FormResult {
   ok: boolean;
   error?: string;
+  /** HTTP status; 0 for a network error. 5xx means the server could not save it. */
+  status?: number;
 }
 
 async function post(url: string, body: Record<string, string>): Promise<FormResult> {
@@ -13,10 +15,12 @@ async function post(url: string, body: Record<string, string>): Promise<FormResu
       body: JSON.stringify(body),
     });
     const data = (await res.json().catch(() => ({}))) as { error?: string };
-    if (!res.ok) return { ok: false, error: data.error || "Something went wrong. Please try again." };
-    return { ok: true };
+    if (!res.ok) {
+      return { ok: false, status: res.status, error: data.error || "Something went wrong. Please try again." };
+    }
+    return { ok: true, status: res.status };
   } catch {
-    return { ok: false, error: "Network error. Please check your connection and try again." };
+    return { ok: false, status: 0, error: "Network error. Please check your connection and try again." };
   }
 }
 
