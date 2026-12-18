@@ -70,10 +70,11 @@ export function createMetadata({
 
 export function createToolMetadata(tool: Tool) {
   return createMetadata({
-    title: tool.name,
+    title: tool.seoTitle || tool.name,
     description: tool.description,
     slug: tool.slug,
-    titleSuffix: "Free Online Tool",
+    titleSuffix: tool.seoTitle ? undefined : "Free Online Tool",
+    socialTitle: tool.name,
   });
 }
 
