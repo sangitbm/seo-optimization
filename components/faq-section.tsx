@@ -16,7 +16,7 @@ const homeFAQs = [
   {
     question: "Is my data safe? Do you store any information?",
     answer:
-      "Absolutely. All tools run entirely in your browser. We never send your data to any server, and nothing is stored or logged. Your content stays private.",
+      "The tools run in your browser, so the text, code and URLs you enter aren't sent to our servers. We only store what you send us on purpose: your name, email and message if you use the contact form, or your email if you subscribe to the newsletter. See our Privacy Policy for details.",
   },
   {
     question: "What SEO tools are available?",
