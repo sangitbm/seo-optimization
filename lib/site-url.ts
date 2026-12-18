@@ -6,7 +6,7 @@
  * site moves to its own domain, then redeploy. It's read at build time, so
  * the same value reaches server and browser code.
  */
-const DEFAULT_SITE_URL = "https://seoopti.vercel.app";
+const DEFAULT_SITE_URL = "https://seopti.com";
 
 function normalize(value: string | undefined): string {
   const raw = (value ?? "").trim().replace(/\/+$/, "");
@@ -22,5 +22,5 @@ function normalize(value: string | undefined): string {
 
 export const SITE_URL: string = normalize(process.env.NEXT_PUBLIC_SITE_URL);
 
-/** Host name only, e.g. "seoopti.vercel.app", for display. */
+/** Host name only, e.g. "seopti.com", for display. */
 export const SITE_HOST: string = new URL(SITE_URL).host;
