@@ -3,6 +3,18 @@
   "defaultTitle": "SEO Utilities — Free Online SEO Tools",
   "description": "Free online SEO tools for developers and marketers. Generate meta tags, schema markup, sitemaps, robots.txt, and more. No sign-up required.",
   "contactEmail": "seoopti654@gmail.com",
+  "owner": {
+    "name": "Sangit BM",
+    "bio": ""
+  },
+  "social": {
+    "x": "",
+    "facebook": "",
+    "linkedin": "",
+    "youtube": "",
+    "instagram": "",
+    "github": ""
+  },
   "analytics": {
     "gaMeasurementId": "G-VFWZTJQKC5"
   },
