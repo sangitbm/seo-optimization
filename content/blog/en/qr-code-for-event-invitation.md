@@ -9,7 +9,7 @@ tags: ["QR Codes", "Event Planning", "Invitations", "Link in Bio"]
 
 Planning a birthday party, wedding, corporate dinner, or a casual get-together? Instead of sending long URLs or cluttered text messages, you can now create a **beautiful, scannable QR code for your event invitation** in under two minutes — completely free and with zero sign-ups.
 
-Our [Link in Bio QR Generator](/en/social-profile-generator) is not just for social media profiles. It is a flexible tool that you can use to share any link, including a personal event invitation page. In this step-by-step guide, you will learn exactly how to use it to send event invitations that people will actually open.
+Our [Link in Bio QR Generator](/social-profile-generator) is not just for social media profiles. It is a flexible tool that you can use to share any link, including a personal event invitation page. In this step-by-step guide, you will learn exactly how to use it to send event invitations that people will actually open.
 
 ---
 
@@ -43,7 +43,7 @@ Once you have that link, you are ready to create your invitation QR code.
 
 ### Step 1: Open the Link in Bio QR Generator
 
-Go to the **[Link in Bio Generator](/en/social-profile-generator)** on this website. You will see two main sections:
+Go to the **[Link in Bio Generator](/social-profile-generator)** on this website. You will see two main sections:
 - A left panel for entering your profile details and links
 - A right panel showing a live QR code preview
 
@@ -171,8 +171,8 @@ Yes — 100% free, forever. No account, no watermark, no credit card needed.
 
 Creating a QR code for your event invitation has never been easier. In just a few clicks, you have a shareable, scannable, and professional-looking invitation that works on every smartphone.
 
-**[Create Your Free Event Invitation QR Code](/en/social-profile-generator)**
+**[Create Your Free Event Invitation QR Code](/social-profile-generator)**
 
 ---
 
-*Looking for more tools? Try our [QR Code Generator](/en/qr-code-generator) for encoding plain URLs, WiFi passwords, and vCards, or explore all our free [SEO and developer utilities](/).*
+*Looking for more tools? Try our [QR Code Generator](/qr-code-generator) for encoding plain URLs, WiFi passwords, and vCards, or explore all our free [SEO and developer utilities](/).*

@@ -32,8 +32,18 @@ export interface Tool {
   category: ToolCategory;
   keywords: string[];
   dateAdded: string;
+  /** Last real change to this tool's page (YYYY-MM-DD), sent to Google in the
+   *  sitemap. Falls back to TOOLS_UPDATED. */
+  dateUpdated?: string;
   popular: boolean;
 }
+
+/**
+ * When all tool pages last changed together (18 Dec 2026: new search titles).
+ * Change it only for real edits: Google ignores dates that prove wrong. For a
+ * change to one tool, set that tool's `dateUpdated` instead.
+ */
+export const TOOLS_UPDATED = "2026-12-18";
 
 export type ToolCategory =
   | "Meta Tags"

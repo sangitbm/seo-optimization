@@ -70,6 +70,13 @@ const nextConfig: NextConfig = {
         destination: `/${slug}`,
         permanent: true,
       })),
+      // Same posts under the old language folders: go straight to the tool
+      // instead of through two redirects.
+      ...REMOVED_HOW_TO_POSTS.map((slug) => ({
+        source: `/:lang(en|es|fr|de|it|pt)/blog/how-to-use-${slug}`,
+        destination: `/${slug}`,
+        permanent: true,
+      })),
       ...getHiddenToolSlugs().map((slug) => ({
         source: `/${slug}`,
         destination: "/",
