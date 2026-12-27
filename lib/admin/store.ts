@@ -34,7 +34,7 @@ export interface Store {
    * file exists); any other string = the file must still have that version.
    */
   /** Returns the file's new version. */
-  write(filePath: string, content: string, message: string, version?: string): Promise<string>;
+  write(filePath: string, content: string | Uint8Array, message: string, version?: string): Promise<string>;
   remove(filePath: string, message: string): Promise<void>;
 }
 
@@ -141,7 +141,7 @@ class GitHubStore implements Store {
     return data.filter((e) => e.type === "file").map((e) => e.name);
   }
 
-  async write(filePath: string, content: string, message: string, version?: string): Promise<string> {
+  async write(filePath: string, content: string | Uint8Array, message: string, version?: string): Promise<string> {
     const p = assertSafePath(filePath);
     // With a version, GitHub rejects the write if the file has changed since
     // (409). With "" no sha is sent, so GitHub rejects it if the file already
@@ -151,7 +151,7 @@ class GitHubStore implements Store {
       method: "PUT",
       body: JSON.stringify({
         message,
-        content: Buffer.from(content, "utf-8").toString("base64"),
+        content: (typeof content === "string" ? Buffer.from(content, "utf-8") : Buffer.from(content)).toString("base64"),
         branch: this.target.branch,
         ...(sha ? { sha } : {}),
       }),
@@ -220,7 +220,7 @@ class LocalStore implements Store {
     }
   }
 
-  async write(filePath: string, content: string, _message: string, version?: string): Promise<string> {
+  async write(filePath: string, content: string | Uint8Array, _message: string, version?: string): Promise<string> {
     const full = this.resolve(filePath);
     if (version !== undefined) {
       const current = await this.read(filePath);
@@ -229,7 +229,7 @@ class LocalStore implements Store {
       }
     }
     await fs.mkdir(path.dirname(full), { recursive: true });
-    await fs.writeFile(full, content, "utf-8");
+    await fs.writeFile(full, content);
     return String((await fs.stat(full)).mtimeMs);
   }
 

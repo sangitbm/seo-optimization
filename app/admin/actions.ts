@@ -13,6 +13,8 @@ import {
   getPost,
   postExists,
   removePost,
+  writeHero,
+  writeHeroImage,
   writePost,
   writeSettings,
   writeToolOverrides,
@@ -24,6 +26,7 @@ import {
 } from "@/lib/admin/inbox";
 import { EMAIL_PATTERN } from "@/lib/admin/public-endpoint";
 import { type BlogPostMeta, SLUG_PATTERN } from "@/lib/blog";
+import { HERO_IMAGE_PATTERN, MAX_HERO_SLIDES, type HeroConfig } from "@/lib/hero";
 import { SOCIAL_NETWORKS, type SiteSettings, normalizeSettings } from "@/lib/site-settings";
 import { baseTools } from "@/lib/tools-data";
 import { isValidAdsenseClientId, isValidGaMeasurementId } from "@/lib/tracking-ids";
@@ -301,6 +304,66 @@ export async function saveSettings(
   if (error) return { ok: false, error };
   try {
     const newVersion = await writeSettings(settings, version);
+    refresh();
+    return { ok: true, version: newVersion, notice: savedNotice() };
+  } catch (e) {
+    return failure(e);
+  }
+}
+
+/* --------------------------------------------------------- Homepage images */
+
+/** Server Actions accept up to 1 MB per request; the form shrinks pictures first. */
+const MAX_IMAGE_BYTES = 900_000;
+
+/** Goes by the file's contents, not its name, so nothing else can be saved. */
+function imageType(b: Uint8Array): "webp" | "png" | "jpg" | null {
+  const text = (from: number, to: number) => String.fromCharCode(...b.slice(from, to));
+  if (text(0, 4) === "RIFF" && text(8, 12) === "WEBP") return "webp";
+  if (b[0] === 0x89 && text(1, 4) === "PNG") return "png";
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpg";
+  return null;
+}
+
+export async function uploadHeroImage(formData: FormData): Promise<ActionResult & { path?: string }> {
+  await requireAdmin();
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) return { ok: false, error: "Choose a picture first." };
+  if (file.size > MAX_IMAGE_BYTES) return { ok: false, error: "That picture is too large. Try a smaller one." };
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const type = imageType(bytes);
+  if (!type) return { ok: false, error: "Use a WebP, PNG or JPG picture." };
+  try {
+    return { ok: true, path: await writeHeroImage(bytes, type) };
+  } catch (e) {
+    return failure(e);
+  }
+}
+
+export async function saveHero(
+  input: HeroConfig,
+  version: string | undefined
+): Promise<ActionResult & { version?: string }> {
+  await requireAdmin();
+  if (!Array.isArray(input?.slides) || input.slides.length > MAX_HERO_SLIDES)
+    return { ok: false, error: `Use up to ${MAX_HERO_SLIDES} pictures.` };
+  const seconds = Number(input.seconds);
+  if (!Number.isInteger(seconds) || seconds < 2 || seconds > 30)
+    return { ok: false, error: "Time per picture must be between 2 and 30 seconds." };
+  const slides = input.slides.map((s) => ({
+    image: String(s.image ?? ""),
+    darkImage: String(s.darkImage ?? ""),
+    alt: String(s.alt ?? "").trim(),
+  }));
+  for (const [i, s] of slides.entries()) {
+    if (!HERO_IMAGE_PATTERN.test(s.image)) return { ok: false, error: `Picture ${i + 1} has no image yet.` };
+    if (s.darkImage && !HERO_IMAGE_PATTERN.test(s.darkImage))
+      return { ok: false, error: `The dark version of picture ${i + 1} is not valid.` };
+    if (!s.alt || s.alt.length > 200)
+      return { ok: false, error: `Describe picture ${i + 1} (up to 200 characters).` };
+  }
+  try {
+    const newVersion = await writeHero({ autoplay: !!input.autoplay, seconds, slides }, version);
     refresh();
     return { ok: true, version: newVersion, notice: savedNotice() };
   } catch (e) {

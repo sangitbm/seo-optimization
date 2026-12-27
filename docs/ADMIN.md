@@ -7,6 +7,7 @@ editing code.
 | --- | --- |
 | **Overview** | Counts of posts, tools, unread messages and subscribers; setup checklist |
 | **Traffic** | Visitors by country and city, most viewed pages, where visitors come from, and which pages Google and other bots crawl |
+| **Homepage images** | Pictures beside the homepage headline: upload, replace, reorder, remove, and set how fast they slide. Saved in `content/hero.json` and `public/images/hero/` |
 | **Blog posts** | Write, edit, preview, publish/unpublish (drafts), rename and delete posts |
 | **Tools** | Show/hide tools, mark them popular, edit names, descriptions and keywords |
 | **Site settings** | Site name, homepage title and description, contact email and form, newsletter signup and popup, announcement bar, Google Analytics ID, AdSense |

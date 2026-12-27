@@ -1,0 +1,21 @@
+{
+  "autoplay": true,
+  "seconds": 5,
+  "slides": [
+    {
+      "image": "/images/hero/hero-tools-light.webp",
+      "darkImage": "/images/hero/hero-tools-dark.webp",
+      "alt": "Examples from the tools: a search result preview, an XML sitemap, a QR code and robots.txt rules"
+    },
+    {
+      "image": "/images/hero/hero-lens-light.webp",
+      "darkImage": "/images/hero/hero-lens-dark.webp",
+      "alt": "A magnifying glass over a web page, showing its title, meta description, canonical and alt text tags"
+    },
+    {
+      "image": "/images/hero/hero-labels-light.webp",
+      "darkImage": "/images/hero/hero-labels-dark.webp",
+      "alt": "A web page with its SEO parts labelled: URL slug, title, description, alt text and schema"
+    }
+  ]
+}
