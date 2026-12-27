@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { getSetupStatus } from "@/lib/admin/config";
 import { siteSettings } from "@/lib/site-settings";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { SkipOwnVisits } from "@/components/traffic-beacon";
 import { logout } from "@/app/admin/actions";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, LogOut } from "lucide-react";
@@ -19,6 +20,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="flex flex-1 flex-col lg:flex-row">
+      <SkipOwnVisits />
       <aside className="border-b bg-background lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div className="flex h-full flex-col gap-4 p-4">
           <div className="flex items-center gap-2 px-2">

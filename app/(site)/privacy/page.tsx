@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="prose prose-stone prose-a:text-brand dark:prose-invert max-w-none">
         <h1 className="mb-6 text-4xl font-bold tracking-tight">Privacy Policy</h1>
-        <p className="text-muted-foreground">Last updated: December 18, 2026</p>
+        <p className="text-muted-foreground">Last updated: December 27, 2026</p>
 
         <h2>1. Information We Collect</h2>
         <p>
@@ -21,6 +21,9 @@ export default function PrivacyPage() {
         </p>
         <p>
           We use Google Analytics to collect anonymous usage data (such as page views and interactions) to help us improve our tools.
+        </p>
+        <p>
+          We also keep our own simple visit counts: which pages are viewed, the approximate country and city, the site a visitor came from, and whether they used a phone, tablet or computer. These are saved only as daily totals and deleted after about 90 days. This uses no cookies, and we do not save IP addresses. To estimate how many different people visit, our server turns the IP address and browser type into a scrambled code that changes every day and cannot be read back.
         </p>
 
         <h2>2. How Our Tools Work</h2>

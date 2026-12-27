@@ -3,6 +3,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { CookieConsent } from "@/components/cookie-consent";
 import { AdSenseLoader } from "@/components/adsense-loader";
 import { NewsletterPopup } from "@/components/newsletter-popup";
+import { TrafficBeacon } from "@/components/traffic-beacon";
 import { siteSettings } from "@/lib/site-settings";
 import { isValidAdsenseClientId, isValidGaMeasurementId } from "@/lib/tracking-ids";
 
@@ -22,6 +23,7 @@ export function PublicExtras({ newsletterPopup = true }: { newsletterPopup?: boo
     <>
       <Toaster richColors position="bottom-right" />
       <CookieConsent />
+      <TrafficBeacon />
       {gaId && (
         <>
           <Script
