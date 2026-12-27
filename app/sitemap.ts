@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const infoPages = {
     about: "2026-12-18",
     contact: "2026-12-18",
-    privacy: "2026-12-18",
+    privacy: "2026-12-27",
     terms: "2026-09-02",
     changelog: "2026-12-18",
   };

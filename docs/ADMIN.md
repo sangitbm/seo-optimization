@@ -6,6 +6,7 @@ editing code.
 | Section | What you can do |
 | --- | --- |
 | **Overview** | Counts of posts, tools, unread messages and subscribers; setup checklist |
+| **Traffic** | Visitors by country and city, most viewed pages, where visitors come from, and which pages Google and other bots crawl |
 | **Blog posts** | Write, edit, preview, publish/unpublish (drafts), rename and delete posts |
 | **Tools** | Show/hide tools, mark them popular, edit names, descriptions and keywords |
 | **Site settings** | Site name, homepage title and description, contact email and form, newsletter signup and popup, announcement bar, Google Analytics ID, AdSense |
@@ -14,7 +15,7 @@ editing code.
 
 ## How saving works
 
-There is no database. The dashboard saves through the GitHub API:
+Except for traffic counts (see below), there is no database. The dashboard saves through the GitHub API:
 
 - **Posts, tools and settings** are files in this repo (`content/blog/en/*.md`,
   `content/tools.json`, `content/settings.json`). Saving makes a commit on
@@ -65,7 +66,28 @@ Fine-grained tokens → Generate new token**:
 
 Then **redeploy** (Deployments → ⋯ → Redeploy) so the variables take effect.
 
-### 4. Log in
+### 4. Traffic page (optional)
+
+The Traffic page needs a small Redis database. The free plan is enough for a
+site this size.
+
+1. **Vercel → your project → Storage → Create Database → Upstash → Redis**,
+   choose the free plan and connect it to this project (Production). This adds
+   `KV_REST_API_URL` and `KV_REST_API_TOKEN` by itself.
+2. **Redeploy.** Counting starts from then; older visits can't be recovered.
+
+Good to know:
+
+- People are counted by a small script on each page (`/api/visit`), so visitors
+  without JavaScript are missed. Bots are recognised by the name they give in
+  `proxy.ts`. A bot can lie about its name.
+- Old addresses that redirect are not counted, because the redirect happens
+  first.
+- Browsers where you have opened `/admin` are not counted.
+- Only daily totals are saved, for about 90 days. No IP addresses are stored.
+- Days start at midnight in `TRAFFIC_TIME_ZONE` (default `Asia/Kathmandu`).
+
+### 5. Log in
 
 Open `/admin` on your site (for example `https://seopti.com/admin`). The Overview page shows a checklist;
 every item should be green.
@@ -104,7 +126,9 @@ app/admin/(dashboard)/    Dashboard pages (layout checks the session)
 app/admin/actions.ts      Server Actions: every save, with validation
 app/api/contact/          Public contact form endpoint
 app/api/subscribe/        Public newsletter endpoint
-proxy.ts                  Redirects logged-out visitors to /admin/login
+app/api/visit/            Counts page views for the Traffic page
+proxy.ts                  Redirects logged-out visitors to /admin/login; counts crawlers
+lib/traffic/              Traffic counting and reports (Redis)
 lib/admin/                Auth, storage (GitHub / local), content and inbox helpers
 content/settings.json     Site settings (edited from the dashboard)
 content/tools.json        Tool overrides (edited from the dashboard)

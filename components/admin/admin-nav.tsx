@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Inbox, LayoutDashboard, Settings, Users, Wrench } from "lucide-react";
+import { ChartColumn, FileText, Inbox, LayoutDashboard, Settings, Users, Wrench } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/traffic", label: "Traffic", icon: ChartColumn },
   { href: "/admin/posts", label: "Blog posts", icon: FileText },
   { href: "/admin/tools", label: "Tools", icon: Wrench },
   { href: "/admin/settings", label: "Site settings", icon: Settings },

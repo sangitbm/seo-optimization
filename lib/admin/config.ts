@@ -14,6 +14,10 @@ import "server-only";
  *   GITHUB_BRANCH         Branch Vercel deploys from. Default: main.
  *   GITHUB_DATA_REPO      PRIVATE repo for contact messages and subscribers.
  *   GITHUB_DATA_BRANCH    Default: main.
+ *   KV_REST_API_URL, KV_REST_API_TOKEN
+ *                         Redis database for the Traffic page. Added by the
+ *                         Upstash integration in Vercel.
+ *   TRAFFIC_TIME_ZONE     Optional. When a day starts. Default: Asia/Kathmandu.
  *   GITHUB_API_URL        Optional, for GitHub Enterprise. Default: https://api.github.com
  *
  * Without GITHUB_TOKEN in local development (`npm run dev`), the dashboard
