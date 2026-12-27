@@ -27,7 +27,7 @@ Here are the top benefits of using our tool:
 Creating your digital calling card is incredibly simple. Follow these steps:
 
 ### Step 1: Add Your Basic Info
-Head over to our [Link in Bio Generator](/en/social-profile-generator). Enter your Display Name and a short, engaging bio (keep it under 150 characters for the best readability).
+Head over to our [Link in Bio Generator](/social-profile-generator). Enter your Display Name and a short, engaging bio (keep it under 150 characters for the best readability).
 
 ### Step 2: Choose Your Theme
 We offer three beautiful, modern themes out of the box:
@@ -53,4 +53,4 @@ Once you have downloaded your free QR code, where should you put it?
 
 Why pay for a basic feature when you can use a powerful **QR generator for free**? Our tool is designed to be fast, private, and developer-friendly. 
 
-Ready to unify your digital presence? **[Create your free Link in Bio and QR code now!](/en/social-profile-generator)**
+Ready to unify your digital presence? **[Create your free Link in Bio and QR code now!](/social-profile-generator)**
