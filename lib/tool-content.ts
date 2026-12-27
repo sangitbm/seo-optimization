@@ -175,6 +175,7 @@ export const toolContent: Record<string, ToolContent> = {
       "If you syndicate content to other sites, ask them to include a canonical tag pointing back to the original on your domain."
     ],
     relatedPosts: [
+      { title: "Google Chose a Different Canonical Than User", slug: "google-chose-different-canonical-than-user" },
       { title: "What Is a Canonical URL?", slug: "what-is-canonical-url" },
     ]
   },
@@ -223,6 +224,7 @@ export const toolContent: Record<string, ToolContent> = {
       "Remove outdated redirects periodically. Old redirect rules that are no longer needed can slow down server response times."
     ],
     relatedPosts: [
+      { title: "Google Chose a Different Canonical Than User", slug: "google-chose-different-canonical-than-user" },
       { title: "Technical SEO Guide", slug: "technical-seo-guide" }
     ]
   },
