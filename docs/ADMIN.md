@@ -71,9 +71,9 @@ Then **redeploy** (Deployments → ⋯ → Redeploy) so the variables take effec
 The Traffic page needs a small Redis database. The free plan is enough for a
 site this size.
 
-1. **Vercel → your project → Storage → Create Database → Upstash → Redis**,
-   choose the free plan and connect it to this project (Production). This adds
-   `KV_REST_API_URL` and `KV_REST_API_TOKEN` by itself.
+1. **Vercel → your project → Storage → Create Database → Redis**, choose the
+   free plan and connect it to this project (Production). This adds `REDIS_URL`
+   by itself. Upstash works too (`KV_REST_API_URL` and `KV_REST_API_TOKEN`).
 2. **Redeploy.** Counting starts from then; older visits can't be recovered.
 
 Good to know:

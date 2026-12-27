@@ -17,7 +17,7 @@ import { pipeline, trafficConfigured, visitorSecret, type Command } from "./redi
 export const RETENTION_DAYS = 90;
 const TTL = (RETENTION_DAYS + 2) * 86_400;
 /** Stops made-up paths from filling the database. */
-const MAX_FIELDS = 3000;
+const MAX_FIELDS = 1500;
 const OVERFLOW = "(other)";
 
 /** Days start at midnight here. Change with the TRAFFIC_TIME_ZONE variable. */
