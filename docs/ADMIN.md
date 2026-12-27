@@ -61,13 +61,13 @@ Fine-grained tokens → Generate new token**:
 | `GITHUB_REPO` | `sangitbm/seo-optimization` |
 | `GITHUB_BRANCH` | `main` |
 | `GITHUB_DATA_REPO` | `sangitbm/seo-optimization-data` |
-| `NEXT_PUBLIC_SITE_URL` | Optional: your own domain, e.g. `https://seoopti.com.np` |
+| `NEXT_PUBLIC_SITE_URL` | Optional: your own domain, e.g. `https://seopti.com` |
 
 Then **redeploy** (Deployments → ⋯ → Redeploy) so the variables take effect.
 
 ### 4. Log in
 
-Open `/admin` on your site (for example `https://seoopti.vercel.app/admin`). The Overview page shows a checklist;
+Open `/admin` on your site (for example `https://seopti.com/admin`). The Overview page shows a checklist;
 every item should be green.
 
 ## Security notes
