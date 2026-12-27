@@ -7,6 +7,7 @@ import {
   parsePost,
   serializePost,
 } from "@/lib/blog";
+import { type HeroConfig, normalizeHero } from "@/lib/hero";
 import { type SiteSettings, normalizeSettings } from "@/lib/site-settings";
 import {
   type ManagedTool,
@@ -24,6 +25,7 @@ import {
 const POSTS_DIR = "content/blog/en";
 const SETTINGS_PATH = "content/settings.json";
 const TOOLS_PATH = "content/tools.json";
+const HERO_PATH = "content/hero.json";
 
 function postPath(slug: string): string {
   if (!SLUG_PATTERN.test(slug)) throw new Error("Invalid slug");
@@ -90,6 +92,30 @@ export async function writeSettings(settings: SiteSettings, version: string | un
     "admin: update site settings",
     version
   );
+}
+
+/* --------------------------------------------------------- Homepage images */
+
+export async function getHero(): Promise<{ hero: HeroConfig; version?: string }> {
+  const stored = await getContentStore().read(HERO_PATH);
+  if (!stored) return { hero: normalizeHero({}) };
+  return { hero: normalizeHero(JSON.parse(stored.content)), version: stored.version };
+}
+
+export async function writeHero(hero: HeroConfig, version: string | undefined): Promise<string> {
+  return getContentStore().write(
+    HERO_PATH,
+    JSON.stringify(hero, null, 2) + "\n",
+    "admin: update homepage images",
+    version
+  );
+}
+
+/** Saves an uploaded picture under a new name and returns its address on the site. */
+export async function writeHeroImage(bytes: Uint8Array, extension: "webp" | "png" | "jpg"): Promise<string> {
+  const address = `/images/hero/${crypto.randomUUID()}.${extension}`;
+  await getContentStore().write(`public${address}`, bytes, "admin: add homepage image", "");
+  return address;
 }
 
 /* ------------------------------------------------------------------- Tools */

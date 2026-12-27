@@ -1,11 +1,9 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { HeroSlider } from "@/components/hero-slider";
+import { heroConfig } from "@/lib/hero";
 import { tools } from "@/lib/tools-data";
-
-const HERO_ALT =
-  "Examples from the tools: a search result preview, an XML sitemap, a QR code and robots.txt rules";
 
 export function Hero() {
   return (
@@ -69,20 +67,12 @@ export function Hero() {
         </div>
 
         {/* Wide screens only. Images are lazy, so phones and tablets, where
-            this is hidden, don't download them. */}
-        <div className="hidden w-[480px] shrink-0 xl:block">
-          {(["light", "dark"] as const).map((theme) => (
-            <Image
-              key={theme}
-              src={`/images/hero/hero-tools-${theme}.webp`}
-              alt={HERO_ALT}
-              width={1300}
-              height={1400}
-              sizes="480px"
-              className={theme === "light" ? "h-auto w-full dark:hidden" : "hidden h-auto w-full dark:block"}
-            />
-          ))}
-        </div>
+            this is hidden, don't download them. Edited in /admin/hero. */}
+        {heroConfig.slides.length > 0 && (
+          <div className="hidden w-[480px] shrink-0 xl:block">
+            <HeroSlider {...heroConfig} />
+          </div>
+        )}
       </div>
     </section>
   );
