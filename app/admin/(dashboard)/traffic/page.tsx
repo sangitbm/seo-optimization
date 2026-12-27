@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DailyChart } from "@/components/admin/daily-chart";
+import { PieChart, type Slice, type SliceColor } from "@/components/admin/pie-chart";
 import { LoadError, PageHeader } from "@/components/admin/page-header";
 import { load } from "@/lib/admin/load";
 import { SITE_URL } from "@/lib/site-url";
@@ -30,6 +31,22 @@ function countryName(code: string): string {
 }
 
 const number = (n: number) => n.toLocaleString("en");
+
+/**
+ * Turns counts into pie slices. Names in `fixed` always get the same color;
+ * the biggest of the rest take the free ones, and whatever is left is "Other".
+ */
+function toSlices(items: Count[], fixed: string[]): Slice[] {
+  const free = ([1, 2, 3, 4] as SliceColor[]).slice(fixed.length);
+  const slices: Slice[] = [];
+  let other = 0;
+  for (const { name, count } of items) {
+    const color = fixed.includes(name) ? ((fixed.indexOf(name) + 1) as SliceColor) : free.shift();
+    if (color && name !== "Other") slices.push({ name, count, color });
+    else other += count;
+  }
+  return other ? [...slices, { name: "Other", count: other, color: 5 }] : slices;
+}
 
 /** Addresses in the live sitemap, to spot pages Google hasn't visited. */
 async function sitemapPaths(): Promise<string[]> {
@@ -142,8 +159,10 @@ export default async function TrafficPage({
   const params = await searchParams;
   const range = RANGES.find((r) => String(r.days) === params.days)?.days ?? 7;
   const configured = trafficConfigured();
-  const [{ data, error }, paths] = await Promise.all([
+  const [{ data, error }, week, paths] = await Promise.all([
     load(async () => (configured ? getTrafficReport(range) : null)),
+    // "Today" is a single bar, so its charts show the week around it
+    load(async () => (configured && range === 1 ? getTrafficReport(7) : null)),
     configured ? sitemapPaths() : [],
   ]);
 
@@ -185,6 +204,14 @@ export default async function TrafficPage({
       : "";
   const neverCrawled = paths.filter((p) => !data.lastGoogle[p]);
   const topCountry = data.countries[0];
+  const chartDays = week.data?.days ?? data.days;
+  const chartNote = range === 1 ? "Last 7 days" : undefined;
+  const botTypes = new Map<string, number>();
+  for (const { name, count } of data.bots) {
+    // Ads crawlers are rare, so they share "Other"
+    const group = botGroup(name) === "Ads" ? "Other" : botGroup(name);
+    botTypes.set(group, (botTypes.get(group) ?? 0) + count);
+  }
 
   return (
     <>
@@ -201,13 +228,36 @@ export default async function TrafficPage({
         />
       </div>
 
-      {range > 1 && (
-        <div className="mt-4">
-          <Panel title="Page views per day">
-            <DailyChart data={data.days.map((d) => ({ day: d.day, value: d.views }))} unit="page views" />
-          </Panel>
-        </div>
-      )}
+      <div className="mt-4">
+        <Panel title="Page views per day" note={chartNote}>
+          <DailyChart data={chartDays.map((d) => ({ day: d.day, value: d.views }))} unit="page views" />
+        </Panel>
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <Panel title="Where visitors came from" note="Counted once, when they arrive">
+          <PieChart
+            slices={toSlices(data.sources, ["Google", "Direct / unknown"])}
+            unit="arrivals"
+            empty="No visits in this period."
+          />
+          {data.sources.length > 4 && (
+            <details className="mt-3 text-sm">
+              <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Show every source</summary>
+              <div className="mt-2">
+                <Ranking items={data.sources} limit={20} empty="" />
+              </div>
+            </details>
+          )}
+        </Panel>
+        <Panel title="Devices" note="By page views">
+          <PieChart
+            slices={toSlices(data.devices, ["Computer", "Phone", "Tablet"])}
+            unit="page views"
+            empty="No visits in this period."
+          />
+        </Panel>
+      </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Panel title="Countries" note="By page views">
@@ -220,17 +270,11 @@ export default async function TrafficPage({
             empty="No visits in this period."
           />
         </Panel>
+      </div>
+      <div className="mt-4">
         <Panel title="Most viewed pages">
           <Ranking items={data.pages} link empty="No visits in this period." />
         </Panel>
-        <div className="grid content-start gap-4">
-          <Panel title="Where visitors came from" note="Counted once, when they arrive">
-            <Ranking items={data.sources} limit={6} empty="No visits in this period." />
-          </Panel>
-          <Panel title="Devices">
-            <Ranking items={data.devices} empty="No visits in this period." />
-          </Panel>
-        </div>
       </div>
 
       <h2 className="mb-3 mt-10 text-lg font-semibold">Crawlers</h2>
@@ -244,13 +288,11 @@ export default async function TrafficPage({
         />
       </div>
 
-      {range > 1 && (
-        <div className="mt-4">
-          <Panel title="Pages crawled per day">
-            <DailyChart data={data.days.map((d) => ({ day: d.day, value: d.crawls }))} unit="pages crawled" />
-          </Panel>
-        </div>
-      )}
+      <div className="mt-4">
+        <Panel title="Pages crawled per day" note={chartNote}>
+          <DailyChart data={chartDays.map((d) => ({ day: d.day, value: d.crawls }))} unit="pages crawled" />
+        </Panel>
+      </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <Panel title="Most crawled pages" note={bot === "Googlebot" ? "The date is Google's latest visit" : undefined}>
@@ -280,6 +322,16 @@ export default async function TrafficPage({
           />
         </Panel>
         <div className="grid content-start gap-4">
+          <Panel title="Types of bots">
+            <PieChart
+              slices={toSlices(
+                [...botTypes].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
+                ["Search", "AI", "SEO tools", "Social"]
+              )}
+              unit="crawls"
+              empty="No crawlers in this period."
+            />
+          </Panel>
           <Panel title="Which bots" note="Bots name themselves, so a few may be pretending">
             <Ranking items={data.bots} limit={8} detail={botGroup} empty="No crawlers in this period." />
           </Panel>
