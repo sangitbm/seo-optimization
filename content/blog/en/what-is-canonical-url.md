@@ -40,5 +40,3 @@ The canonical tag is placed in the `<head>` section of your HTML document. The s
 - **Consistency:** Ensure your canonical tag matches the URL provided in your XML Sitemap.
 
 To easily generate canonical tags for your website, you can use our free [Canonical URL Generator](/canonical-url-generator) tool!
-
-If Search Console says Google picked a different URL from the one in your tag, read [what we did when it happened to our own homepage](/blog/google-chose-different-canonical-than-user).
