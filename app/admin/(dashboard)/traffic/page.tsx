@@ -123,7 +123,7 @@ function SetupNeeded() {
       </p>
       <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm">
         <li>In Vercel, open this project and go to <strong>Storage</strong>.</li>
-        <li>Choose <strong>Create Database</strong>, then <strong>Upstash</strong> and <strong>Redis</strong>.</li>
+        <li>Choose <strong>Create Database</strong>, then <strong>Redis</strong> (Upstash works too).</li>
         <li>Pick the free plan and connect it to this project.</li>
         <li>Go to <strong>Deployments</strong> and redeploy the latest one.</li>
       </ol>
