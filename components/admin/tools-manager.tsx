@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, useMemo, useState, useTransition } from "react";
+import { Fragment, useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { ChevronDown, ExternalLink, RotateCcw, Save } from "lucide-react";
+import { CircleCheck, ChevronDown, ExternalLink, LoaderCircle, RotateCcw, Save } from "lucide-react";
 import { saveTools } from "@/app/admin/actions";
 import type { ManagedToolEdit } from "@/lib/admin/content";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +12,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { toolsSignature } from "@/lib/tools-signature";
 import { cn } from "@/lib/utils";
+
+const CHECK_EVERY = 4_000;
+/** Deploys normally take under a minute; after this, say something is off. */
+const SLOW_AFTER = 4 * 60_000;
 
 type ToolRow = ManagedToolEdit & { category: string };
 type Defaults = Record<
@@ -24,14 +29,50 @@ function toEdits(rows: ToolRow[]): ManagedToolEdit[] {
   return rows.map(({ category: _category, ...rest }) => rest);
 }
 
-export function ToolsManager({ tools, defaults }: { tools: ToolRow[]; defaults: Defaults }) {
+export function ToolsManager({
+  tools,
+  defaults,
+  live: initialLive,
+}: {
+  tools: ToolRow[];
+  defaults: Defaults;
+  /** toolsSignature() of what the live site shows right now */
+  live: string;
+}) {
   const router = useRouter();
   const [rows, setRows] = useState(tools);
   const [saved, setSaved] = useState(tools);
   const [open, setOpen] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const [live, setLive] = useState(initialLive);
+  const [published, setPublished] = useState(false);
+  const [slow, setSlow] = useState(false);
 
   const dirty = useMemo(() => JSON.stringify(rows) !== JSON.stringify(saved), [rows, saved]);
+  const target = useMemo(() => toolsSignature(saved), [saved]);
+  const publishing = target !== live;
+
+  // Saving redeploys the site, so ask it until it shows what was saved
+  useEffect(() => {
+    if (!publishing) return;
+    const started = Date.now();
+    const timer = setInterval(async () => {
+      if (Date.now() - started > SLOW_AFTER) setSlow(true);
+      try {
+        const res = await fetch("/admin/live-tools", { cache: "no-store" });
+        if (!res.ok) return;
+        const { signature } = (await res.json()) as { signature: string };
+        if (signature !== target) return;
+        setLive(signature);
+        setPublished(true);
+        setSlow(false);
+      } catch {
+        // Offline or mid-deploy: the next check tries again
+      }
+    }, CHECK_EVERY);
+    return () => clearInterval(timer);
+  }, [publishing, target]);
+
   const visibleCount = rows.filter((r) => !r.hidden).length;
 
   function update(slug: string, patch: Partial<ToolRow>) {
@@ -45,7 +86,8 @@ export function ToolsManager({ tools, defaults }: { tools: ToolRow[]; defaults: 
         toast.error(result.error);
         return;
       }
-      toast.success(result.notice);
+      setSlow(false);
+      setPublished(false);
       setSaved(rows);
       router.refresh();
     });
@@ -99,7 +141,8 @@ export function ToolsManager({ tools, defaults }: { tools: ToolRow[]; defaults: 
                     </td>
                     <td className="px-4 py-3 text-center">
                       <Switch
-                        checked={tool.popular}
+                        checked={tool.popular && !tool.hidden}
+                        disabled={tool.hidden}
                         onCheckedChange={(checked) => update(tool.slug, { popular: checked })}
                         aria-label={`Mark ${tool.name} as popular`}
                       />
@@ -207,27 +250,54 @@ export function ToolsManager({ tools, defaults }: { tools: ToolRow[]; defaults: 
 
       <p className="mt-3 text-xs text-muted-foreground">
         Hidden tools disappear from the homepage, menus, search and sitemap, and their page redirects to the
-        homepage. {visibleCount} of {rows.length} tools visible.
+        homepage. Popular tools also show under &ldquo;Most Popular Tools&rdquo; at the top of the homepage; a
+        hidden tool can&apos;t be popular. {visibleCount} of {rows.length} tools visible.
       </p>
 
-      <div
-        className={cn(
-          "sticky bottom-4 mt-6 flex items-center justify-between gap-4 rounded-xl border bg-background p-3 pl-4 shadow-lg transition-opacity",
-          dirty ? "opacity-100" : "pointer-events-none opacity-0"
-        )}
-        aria-hidden={!dirty}
-      >
-        <p className="text-sm">You have unsaved changes.</p>
-        <div className="flex gap-2">
-          <Button variant="ghost" size="sm" onClick={() => setRows(saved)} disabled={pending}>
-            Discard
-          </Button>
-          <Button size="sm" className="gap-1.5" onClick={save} disabled={pending}>
-            <Save className="h-4 w-4" />
-            {pending ? "Saving…" : "Save changes"}
-          </Button>
+      {(dirty || publishing || published) && (
+        <div
+          className="sticky bottom-4 mt-6 flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border bg-background p-3 pl-4 shadow-lg"
+          role="status"
+        >
+          {dirty ? (
+            <>
+              <p className="text-sm">Not saved yet. Nothing changes on your site until you save.</p>
+              <div className="flex gap-2">
+                <Button variant="ghost" size="sm" onClick={() => setRows(saved)} disabled={pending}>
+                  Discard
+                </Button>
+                <Button size="sm" className="gap-1.5" onClick={save} disabled={pending}>
+                  <Save className="h-4 w-4" />
+                  {pending ? "Saving…" : "Save changes"}
+                </Button>
+              </div>
+            </>
+          ) : publishing ? (
+            <p className="flex items-center gap-2.5 text-sm">
+              <LoaderCircle className="h-4 w-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
+              {slow
+                ? "Saved, but it's taking longer than usual to go live. Check the latest deployment in Vercel."
+                : "Saved. Updating your live site, usually under a minute. This will say when it's done."}
+            </p>
+          ) : (
+            <>
+              <p className="flex items-center gap-2.5 text-sm">
+                <CircleCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                Your change is live.
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-1.5"
+                render={<a href="/" target="_blank" rel="noopener noreferrer" />}
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                View homepage
+              </Button>
+            </>
+          )}
         </div>
-      </div>
+      )}
     </>
   );
 }
