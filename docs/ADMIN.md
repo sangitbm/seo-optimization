@@ -135,6 +135,10 @@ content/settings.json     Site settings (edited from the dashboard)
 content/tools.json        Tool overrides (edited from the dashboard)
 ```
 
-Hidden tools still build, but `next.config.ts` redirects their URL to the
-homepage (temporary redirect) and they're left out of menus, search and the
-sitemap.
+Saving in Tools takes effect in a few seconds: the site reads
+`content/tools.json` live (`lib/live-tools.ts`), and `vercel.json` skips the
+deployment when only that file changed. Everything else goes live with a
+deployment, in about 40 seconds.
+
+Hidden tools redirect to the homepage (temporary redirect) and are left out of
+menus, search and the sitemap.

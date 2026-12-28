@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { tools, TOOLS_UPDATED } from "@/lib/tools-data";
+import { getTools } from "@/lib/live-tools";
+import { TOOLS_UPDATED } from "@/lib/tools-data";
 import { getBlogPosts } from "@/lib/blog";
 import { SITE_URL as BASE_URL } from "@/lib/site-url";
 
@@ -12,7 +13,8 @@ function getBlogPostLastModified(post: { date: string; updated?: string }): Date
   return Number.isNaN(date.getTime()) ? new Date() : date;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const tools = await getTools();
   const routes: MetadataRoute.Sitemap = [];
   const posts = getBlogPosts("en");
   const newestPost = posts

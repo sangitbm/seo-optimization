@@ -15,11 +15,9 @@ import { CopyButton } from "@/components/copy-button";
 import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
 import { escapeRegExp } from "@/lib/text-tools";
-
-const tool = getToolBySlug("redirect-generator")!;
 
 interface Redirect { from: string; to: string; type: "301" | "302"; }
 
@@ -65,6 +63,7 @@ const faqs = [
 ];
 
 export function RedirectGeneratorTool() {
+  const tool = useTool("redirect-generator");
   const dict: any = {};
   const [redirects, setRedirects] = useState<Redirect[]>([{ from: "/old-page", to: "/new-page", type: "301" }]);
   const [isGenerated, setIsGenerated] = useState(false);

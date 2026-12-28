@@ -11,10 +11,8 @@ import { ToolLayout } from "@/components/tool-layout";
 import { toolContent } from "@/lib/tool-content";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
-
-const tool = getToolBySlug("open-graph-generator")!;
 
 interface OGState {
   title: string;
@@ -47,6 +45,7 @@ const faqs = [
 ];
 
 export function OpenGraphGeneratorTool() {
+  const tool = useTool("open-graph-generator");
   const dict: any = {};
   const [state, setState] = useState<OGState>(defaultState);
   const canvasRef = useRef<HTMLCanvasElement>(null);

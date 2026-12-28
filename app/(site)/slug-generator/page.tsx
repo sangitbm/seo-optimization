@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { SlugGeneratorTool } from "@/components/tools/slug-generator";
 
-const tool = getToolBySlug("slug-generator")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("slug-generator"));
 }
 
-export default function SlugGeneratorPage() {
+export default async function SlugGeneratorPage() {
+  const tool = await getVisibleTool("slug-generator");
   return (
     <>
       <ToolStructuredData tool={tool} />

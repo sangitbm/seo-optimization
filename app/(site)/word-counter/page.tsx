@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { WordCounter } from "@/components/tools/word-counter";
 
-const tool = getToolBySlug("word-counter")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("word-counter"));
 }
 
-export default function WordCounterPage() {
+export default async function WordCounterPage() {
+  const tool = await getVisibleTool("word-counter");
   return (
     <>
       <ToolStructuredData tool={tool} />

@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { KeywordDensityCheckerTool } from "@/components/tools/keyword-density-checker";
 
-const tool = getToolBySlug("keyword-density-checker")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("keyword-density-checker"));
 }
 
-export default function KeywordDensityCheckerPage() {
+export default async function KeywordDensityCheckerPage() {
+  const tool = await getVisibleTool("keyword-density-checker");
   return (
     <>
       <ToolStructuredData tool={tool} />

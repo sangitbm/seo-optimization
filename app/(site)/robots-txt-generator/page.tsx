@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { RobotsTxtGeneratorTool } from "@/components/tools/robots-txt-generator";
 
-const tool = getToolBySlug("robots-txt-generator")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("robots-txt-generator"));
 }
 
-export default function RobotsTxtGeneratorPage() {
+export default async function RobotsTxtGeneratorPage() {
+  const tool = await getVisibleTool("robots-txt-generator");
   return (
     <>
       <ToolStructuredData tool={tool} />

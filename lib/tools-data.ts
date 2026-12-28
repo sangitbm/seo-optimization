@@ -460,36 +460,18 @@ export function applyToolOverrides(overrides: ToolOverrides): ManagedTool[] {
   });
 }
 
-const toolOverrides = rawToolOverrides as ToolOverrides;
-
-/** Every tool, including hidden ones (tool pages and the admin use this). */
-export const allTools: ManagedTool[] = applyToolOverrides(toolOverrides);
-
-/** Tools visible on the public site: homepage, search, footer, sitemap. */
-export const tools: Tool[] = allTools.filter((t) => !t.hidden);
-
-/** Slugs hidden from the admin dashboard; next.config.ts redirects them home. */
-export const hiddenToolSlugs: string[] = allTools
-  .filter((t) => t.hidden)
-  .map((t) => t.slug);
-
 /**
- * Looks a tool up by slug, including hidden tools, so every tool page can
- * still build. Hidden tools are redirected away in next.config.ts.
+ * Overrides as they were when the site was built. Pages show the saved ones:
+ * use lib/live-tools.ts on the server and components/tools-provider.tsx in
+ * client components.
  */
-export function getToolBySlug(slug: string): Tool | undefined {
-  return allTools.find((t) => t.slug === slug);
-}
+export const builtOverrides = rawToolOverrides as ToolOverrides;
 
-export function getToolsByCategory(category: ToolCategory): Tool[] {
+export function toolsInCategory(tools: Tool[], category: ToolCategory): Tool[] {
   return tools.filter((t) => t.category === category);
 }
 
-export function getPopularTools(): Tool[] {
-  return tools.filter((t) => t.popular);
-}
-
-export function getRecentTools(count = 6): Tool[] {
+export function recentTools(tools: Tool[], count = 6): Tool[] {
   return [...tools]
     .sort(
       (a, b) =>
@@ -498,7 +480,7 @@ export function getRecentTools(count = 6): Tool[] {
     .slice(0, count);
 }
 
-export function searchTools(query: string): Tool[] {
+export function searchTools(tools: Tool[], query: string): Tool[] {
   const q = query.toLowerCase().trim();
   if (!q) return tools;
   return tools.filter(

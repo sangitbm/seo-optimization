@@ -2,7 +2,8 @@ import { getManagedTools } from "@/lib/admin/content";
 import { load } from "@/lib/admin/load";
 import { LoadError, PageHeader } from "@/components/admin/page-header";
 import { ToolsManager } from "@/components/admin/tools-manager";
-import { allTools, baseTools } from "@/lib/tools-data";
+import { getAllTools } from "@/lib/live-tools";
+import { baseTools } from "@/lib/tools-data";
 import { toolsSignature } from "@/lib/tools-signature";
 
 export const metadata = { title: "Tools" };
@@ -30,7 +31,7 @@ export default async function ToolsPage() {
             keywords: t.keywords,
             popular: t.popular,
           }))}
-          live={toolsSignature(allTools)}
+          live={toolsSignature(await getAllTools())}
           defaults={Object.fromEntries(
             baseTools.map((t) => [
               t.slug,

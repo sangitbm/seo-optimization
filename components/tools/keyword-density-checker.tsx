@@ -12,11 +12,9 @@ import { CopyButton } from "@/components/copy-button";
 import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { countCharacters, countSentences, wordsOf } from "@/lib/text-tools";
 import { toast } from "sonner";
-
-const tool = getToolBySlug("keyword-density-checker")!;
 
 const STOP_WORDS = new Set(["the","a","an","and","or","but","in","on","at","to","for","of","with","by","is","was","are","were","be","been","being","have","has","had","do","does","did","will","would","could","should","may","might","shall","can","it","its","i","you","he","she","we","they","this","that","these","those","my","your","his","her","our","their","me","him","us","them","not","no","from","as","if","then","than","so","up","out","about","into","over","after","before","between","under","again","further","once"]);
 
@@ -60,6 +58,7 @@ const faqs = [
 ];
 
 export function KeywordDensityCheckerTool() {
+  const tool = useTool("keyword-density-checker");
   const dict: any = {};
   const [text, setText] = useState("");
   const [analysis, setAnalysis] = useState<ReturnType<typeof analyzeText> | null>(null);

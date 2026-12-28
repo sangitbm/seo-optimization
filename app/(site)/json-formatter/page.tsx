@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { JsonFormatter } from "@/components/tools/json-formatter";
 
-const tool = getToolBySlug("json-formatter")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("json-formatter"));
 }
 
-export default function JsonFormatterPage() {
+export default async function JsonFormatterPage() {
+  const tool = await getVisibleTool("json-formatter");
   return (
     <>
       <ToolStructuredData tool={tool} />

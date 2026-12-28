@@ -13,11 +13,9 @@ import { CopyButton } from "@/components/copy-button";
 import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
 import { escapeHtml, isAbsoluteHttpUrl, normalizeHreflang } from "@/lib/text-tools";
-
-const tool = getToolBySlug("hreflang-generator")!;
 
 interface HreflangEntry { lang: string; url: string; }
 
@@ -34,6 +32,7 @@ const faqs = [
 ];
 
 export function HreflangGeneratorTool() {
+  const tool = useTool("hreflang-generator");
   const dict: any = {};
   const [entries, setEntries] = useState<HreflangEntry[]>([
     { lang: "en", url: "" },

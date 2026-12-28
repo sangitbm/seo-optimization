@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect, unstable_rethrow } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { endSession, requireAdmin, startSession } from "@/lib/admin/auth";
 import { getAdminPassword, getContentStoreMode } from "@/lib/admin/config";
 import { passwordsMatch } from "@/lib/admin/session-token";
@@ -28,6 +28,7 @@ import { EMAIL_PATTERN } from "@/lib/admin/public-endpoint";
 import { type BlogPostMeta, SLUG_PATTERN } from "@/lib/blog";
 import { HERO_IMAGE_PATTERN, MAX_HERO_SLIDES, type HeroConfig } from "@/lib/hero";
 import { SOCIAL_NETWORKS, type SiteSettings, normalizeSettings } from "@/lib/site-settings";
+import { TOOLS_TAG } from "@/lib/live-tools";
 import { baseTools } from "@/lib/tools-data";
 import { isValidAdsenseClientId, isValidGaMeasurementId } from "@/lib/tracking-ids";
 
@@ -235,8 +236,11 @@ export async function saveTools(edits: ManagedToolEdit[]): Promise<ActionResult>
 
   try {
     await writeToolOverrides(bySlug);
-    refresh();
-    return { ok: true, notice: savedNotice() };
+    // Menus and the footer list tools too, so refresh every page
+    updateTag(TOOLS_TAG);
+    revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
+    return { ok: true };
   } catch (e) {
     return failure(e);
   }

@@ -8,10 +8,10 @@ import { CopyButton } from "@/components/copy-button";
 import { Link as LinkIcon, RefreshCw } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { toolContent } from "@/lib/tool-content";
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 
 export function UtmBuilder() {
-  const tool = getToolBySlug("utm-builder")!;
+  const tool = useTool("utm-builder");
   const [url, setUrl] = useState("");
   const [source, setSource] = useState("");
   const [medium, setMedium] = useState("");

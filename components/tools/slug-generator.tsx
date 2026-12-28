@@ -13,11 +13,9 @@ import { toolContent } from "@/lib/tool-content";
 import { CopyButton } from "@/components/copy-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
 import { slugify } from "@/lib/text-tools";
-
-const tool = getToolBySlug("slug-generator")!;
 
 function generateSlug(text: string, separator: string, lowercase: boolean, maxLength: number): string {
   // Shared, tested implementation: collapses separators, strips accents,
@@ -39,6 +37,7 @@ const faqs = [
 ];
 
 export function SlugGeneratorTool() {
+  const tool = useTool("slug-generator");
   const dict: any = {};
   const [text, setText] = useState("");
   const [separator, setSeparator] = useState("-");

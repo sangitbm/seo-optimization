@@ -14,11 +14,9 @@ import { ToolLayout } from "@/components/tool-layout";
 import { toolContent } from "@/lib/tool-content";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
 import { escapeVcard, escapeWifi } from "@/lib/text-tools";
-
-const tool = getToolBySlug("qr-code-generator")!;
 
 const seoTips = [
   "QR codes on printed materials should be at least 2cm x 2cm for reliable scanning.",
@@ -35,6 +33,7 @@ const faqs = [
 ];
 
 export function QRCodeGeneratorTool() {
+  const tool = useTool("qr-code-generator");
   const dict: any = {};
   const [activeTab, setActiveTab] = useState("url");
   

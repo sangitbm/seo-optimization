@@ -12,10 +12,8 @@ import { ToolLayout } from "@/components/tool-layout";
 import { toolContent } from "@/lib/tool-content";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
-
-const tool = getToolBySlug("meta-tag-preview")!;
 
 /** Safely extracts the hostname from a user-supplied URL without throwing. */
 function safeHostname(raw: string): string {
@@ -38,6 +36,7 @@ const faqs = [
 ];
 
 export function MetaTagPreviewTool() {
+  const tool = useTool("meta-tag-preview");
   const dict: any = {};
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");

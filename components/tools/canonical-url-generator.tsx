@@ -13,11 +13,9 @@ import { CopyButton } from "@/components/copy-button";
 import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
 import { escapeHtml, isAbsoluteHttpUrl } from "@/lib/text-tools";
-
-const tool = getToolBySlug("canonical-url-generator")!;
 
 const seoTips = [
   "Always use absolute URLs for canonical tags, not relative paths.",
@@ -34,6 +32,7 @@ const faqs = [
 ];
 
 export function CanonicalUrlGeneratorTool() {
+  const tool = useTool("canonical-url-generator");
   const dict: any = {};
   const [url, setUrl] = useState("");
   const [output, setOutput] = useState("");

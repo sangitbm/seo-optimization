@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { UtmBuilder } from "@/components/tools/utm-builder";
 
-const tool = getToolBySlug("utm-builder")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("utm-builder"));
 }
 
-export default function UtmBuilderPage() {
+export default async function UtmBuilderPage() {
+  const tool = await getVisibleTool("utm-builder");
   return (
     <>
       <ToolStructuredData tool={tool} />
