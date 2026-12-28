@@ -14,10 +14,8 @@ import { CopyButton } from "@/components/copy-button";
 import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
-
-const tool = getToolBySlug("sitemap-generator")!;
 
 interface SitemapEntry {
   url: string;
@@ -111,6 +109,7 @@ const faqs = [
 ];
 
 export function SitemapGeneratorTool() {
+  const tool = useTool("sitemap-generator");
   const dict: any = {};
   const [entries, setEntries] = useState<SitemapEntry[]>([{ ...defaultEntry }]);
   const [outputXML, setOutputXML] = useState("");

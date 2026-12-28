@@ -6,11 +6,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/tool-layout";
 import { toolContent } from "@/lib/tool-content";
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { Monitor, Smartphone, Search, MoreVertical, Globe } from "lucide-react";
 
 export function SerpSimulator() {
-  const tool = getToolBySlug("serp-simulator")!;
+  const tool = useTool("serp-simulator");
   const [title, setTitle] = useState("Your SEO Optimized Page Title | Brand Name");
   const [description, setDescription] = useState(
     "This is an example of what a meta description looks like in Google's search results. Keep it between 120 and 156 characters to ensure it doesn't get truncated."

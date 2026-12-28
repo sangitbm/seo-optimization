@@ -8,10 +8,10 @@ import { CopyButton } from "@/components/copy-button";
 import { RefreshCw, Code, CheckCircle2, XCircle } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { toolContent } from "@/lib/tool-content";
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 
 export function JsonFormatter() {
-  const tool = getToolBySlug("json-formatter")!;
+  const tool = useTool("json-formatter");
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");

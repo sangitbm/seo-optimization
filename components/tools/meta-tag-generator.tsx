@@ -22,11 +22,9 @@ import { CopyButton } from "@/components/copy-button";
 import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
 import { escapeHtml } from "@/lib/text-tools";
-
-const tool = getToolBySlug("meta-tag-generator")!;
 
 interface MetaState {
   title: string;
@@ -148,6 +146,7 @@ const faqs = [
 ];
 
 export function MetaTagGeneratorTool() {
+  const tool = useTool("meta-tag-generator");
   const dict: any = {};
   const [state, setState] = useState<MetaState>(defaultState);
   const [output, setOutput] = useState("");

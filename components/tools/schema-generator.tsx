@@ -15,10 +15,8 @@ import { CopyButton } from "@/components/copy-button";
 import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
-
-const tool = getToolBySlug("schema-generator")!;
 
 type SchemaType = "Organization" | "Person" | "Product" | "Article" | "FAQ" | "Breadcrumb" | "Event" | "LocalBusiness" | "Recipe" | "SoftwareApplication";
 
@@ -256,6 +254,7 @@ const faqs = [
 ];
 
 export function SchemaGeneratorTool() {
+  const tool = useTool("schema-generator");
   const dict: any = {};
   const [activeType, setActiveType] = useState<SchemaType>("Organization");
   const [data, setData] = useState<Record<string, Record<string, string>>>({});

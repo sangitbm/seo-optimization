@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { MetaTagPreviewTool } from "@/components/tools/meta-tag-preview";
 
-const tool = getToolBySlug("meta-tag-preview")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("meta-tag-preview"));
 }
 
-export default function MetaTagPreviewPage() {
+export default async function MetaTagPreviewPage() {
+  const tool = await getVisibleTool("meta-tag-preview");
   return (
     <>
       <ToolStructuredData tool={tool} />

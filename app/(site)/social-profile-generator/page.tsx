@@ -1,16 +1,15 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { SocialProfileGenerator } from "@/components/tools/social-profile-generator";
 import { toolContent } from "@/lib/tool-content";
 
-const tool = getToolBySlug("social-profile-generator")!;
-
 export async function generateMetadata() {
-  return createToolMetadata(tool);
+  return createToolMetadata(await getTool("social-profile-generator"));
 }
 
-export default function SocialProfileGeneratorPage() {
+export default async function SocialProfileGeneratorPage() {
+  const tool = await getVisibleTool("social-profile-generator");
   return (
     <>
       <ToolStructuredData tool={tool} />

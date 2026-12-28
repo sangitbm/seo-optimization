@@ -3,9 +3,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { HeroSlider } from "@/components/hero-slider";
 import { heroConfig } from "@/lib/hero";
-import { tools } from "@/lib/tools-data";
+import { getTools } from "@/lib/live-tools";
 
-export function Hero() {
+export async function Hero() {
+  const tools = await getTools();
   return (
     <section className="relative overflow-hidden border-b">
       {/* Fine grid, like graph paper */}

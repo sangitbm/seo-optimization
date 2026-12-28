@@ -9,12 +9,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ToolLayout } from "@/components/tool-layout";
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { type BioProfile, encodeProfile } from "@/lib/bio-profile";
 import { SITE_URL } from "@/lib/site-url";
 import Link from "next/link";
-
-const tool = getToolBySlug("social-profile-generator")!;
 
 type Platform = "tw" | "ig" | "li" | "yt" | "gh" | "fb" | "tk" | "web";
 
@@ -30,6 +28,7 @@ const PLATFORMS: { id: Platform; label: string; prefix: string; placeholder: str
 ];
 
 export function SocialProfileGenerator({ content }: { content?: any }) {
+  const tool = useTool("social-profile-generator");
   const [name, setName] = useState("");
   const [bio, setBio] = useState("");
   const [theme, setTheme] = useState<"dark" | "light" | "colorful">("dark");

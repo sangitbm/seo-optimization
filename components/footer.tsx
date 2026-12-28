@@ -1,11 +1,13 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
-import { categories, getToolsByCategory } from "@/lib/tools-data";
+import { getTools } from "@/lib/live-tools";
+import { categories, toolsInCategory } from "@/lib/tools-data";
 import { siteSettings, socialProfiles } from "@/lib/site-settings";
 import { NewsletterSignup } from "@/components/newsletter-signup";
 
-export function Footer() {
+export async function Footer() {
+  const tools = await getTools();
   return (
     <footer className="border-t border-border/40 bg-muted/30">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -31,7 +33,7 @@ export function Footer() {
             <div key={cat}>
               <h3 className="mb-3 text-sm font-semibold">{cat}</h3>
               <ul className="space-y-2">
-                {getToolsByCategory(cat as any).map((tool) => (
+                {toolsInCategory(tools, cat).map((tool) => (
                   <li key={tool.slug}>
                     <Link
                       href={`/${tool.slug}`}

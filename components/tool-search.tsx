@@ -5,13 +5,15 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ToolGrid } from "./tool-grid";
-import { categories, searchTools, tools, type ToolCategory } from "@/lib/tools-data";
+import { useTools } from "@/components/tools-provider";
+import { categories, searchTools, type Tool, type ToolCategory } from "@/lib/tools-data";
 
 export function ToolSearch() {
+  const tools = useTools();
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<ToolCategory | "All">("All");
 
-  const filtered = searchTools(query).filter(
+  const filtered = searchTools(tools, query).filter(
     (t) => activeCategory === "All" || t.category === activeCategory
   );
 
@@ -22,7 +24,7 @@ export function ToolSearch() {
       acc[cat] = catTools;
     }
     return acc;
-  }, {} as Record<string, typeof tools>);
+  }, {} as Record<string, Tool[]>);
 
   return (
     <div>

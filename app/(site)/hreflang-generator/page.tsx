@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { HreflangGeneratorTool } from "@/components/tools/hreflang-generator";
 
-const tool = getToolBySlug("hreflang-generator")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("hreflang-generator"));
 }
 
-export default function HreflangGeneratorPage() {
+export default async function HreflangGeneratorPage() {
+  const tool = await getVisibleTool("hreflang-generator");
   return (
     <>
       <ToolStructuredData tool={tool} />

@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { QRCodeGeneratorTool } from "@/components/tools/qr-code-generator";
 
-const tool = getToolBySlug("qr-code-generator")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("qr-code-generator"));
 }
 
-export default function QrCodeGeneratorPage() {
+export default async function QrCodeGeneratorPage() {
+  const tool = await getVisibleTool("qr-code-generator");
   return (
     <>
       <ToolStructuredData tool={tool} />

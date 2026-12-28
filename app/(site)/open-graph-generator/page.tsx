@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { OpenGraphGeneratorTool } from "@/components/tools/open-graph-generator";
 
-const tool = getToolBySlug("open-graph-generator")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("open-graph-generator"));
 }
 
-export default function OpenGraphGeneratorPage() {
+export default async function OpenGraphGeneratorPage() {
+  const tool = await getVisibleTool("open-graph-generator");
   return (
     <>
       <ToolStructuredData tool={tool} />

@@ -1,15 +1,14 @@
 import { ToolStructuredData } from "@/components/tool-structured-data";
 import { createToolMetadata } from "@/lib/metadata";
-import { getToolBySlug } from "@/lib/tools-data";
+import { getTool, getVisibleTool } from "@/lib/live-tools";
 import { SitemapGeneratorTool } from "@/components/tools/sitemap-generator";
 
-const tool = getToolBySlug("sitemap-generator")!;
-
-export function generateMetadata() {
-  return createToolMetadata(tool);
+export async function generateMetadata() {
+  return createToolMetadata(await getTool("sitemap-generator"));
 }
 
-export default function SitemapGeneratorPage() {
+export default async function SitemapGeneratorPage() {
+  const tool = await getVisibleTool("sitemap-generator");
   return (
     <>
       <ToolStructuredData tool={tool} />

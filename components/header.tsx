@@ -11,9 +11,11 @@ import {
   SheetTrigger,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { categories, getToolsByCategory } from "@/lib/tools-data";
+import { useTools } from "@/components/tools-provider";
+import { categories, toolsInCategory } from "@/lib/tools-data";
 
 export function Header() {
+  const tools = useTools();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -121,7 +123,7 @@ export function Header() {
                     <p className="px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       {cat}
                     </p>
-                    {getToolsByCategory(cat).map((tool) => (
+                    {toolsInCategory(tools, cat).map((tool) => (
                       <Link
                         key={tool.slug}
                         href={`/${tool.slug}`}

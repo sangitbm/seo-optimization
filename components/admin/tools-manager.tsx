@@ -15,9 +15,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { toolsSignature } from "@/lib/tools-signature";
 import { cn } from "@/lib/utils";
 
-const CHECK_EVERY = 4_000;
-/** Deploys normally take under a minute; after this, say something is off. */
-const SLOW_AFTER = 4 * 60_000;
+const CHECK_EVERY = 1_000;
+/** Normally takes a few seconds; after this, say something is off. */
+const SLOW_AFTER = 60_000;
 
 type ToolRow = ManagedToolEdit & { category: string };
 type Defaults = Record<
@@ -52,7 +52,7 @@ export function ToolsManager({
   const target = useMemo(() => toolsSignature(saved), [saved]);
   const publishing = target !== live;
 
-  // Saving redeploys the site, so ask it until it shows what was saved
+  // Ask the site until it shows what was saved
   useEffect(() => {
     if (!publishing) return;
     const started = Date.now();
@@ -276,8 +276,8 @@ export function ToolsManager({
             <p className="flex items-center gap-2.5 text-sm">
               <LoaderCircle className="h-4 w-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
               {slow
-                ? "Saved, but it's taking longer than usual to go live. Check the latest deployment in Vercel."
-                : "Saved. Updating your live site, usually under a minute. This will say when it's done."}
+                ? "Saved, but it's taking longer than usual to go live. Reload this page in a minute to check."
+                : "Saved. Updating your live site…"}
             </p>
           ) : (
             <>

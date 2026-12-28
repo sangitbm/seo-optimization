@@ -7,11 +7,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { RefreshCw, Type, Hash, AlignLeft, BarChart } from "lucide-react";
 import { ToolLayout } from "@/components/tool-layout";
 import { toolContent } from "@/lib/tool-content";
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { countCharacters, countSentences, wordsOf } from "@/lib/text-tools";
 
 export function WordCounter() {
-  const tool = getToolBySlug("word-counter")!;
+  const tool = useTool("word-counter");
   const [text, setText] = useState("");
 
   const getStats = () => {

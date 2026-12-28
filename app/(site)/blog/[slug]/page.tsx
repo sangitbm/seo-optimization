@@ -5,7 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Link from "next/link";
 import { ChevronLeft, Calendar, User, ArrowRight } from "lucide-react";
-import { tools } from "@/lib/tools-data";
+import { getTools } from "@/lib/live-tools";
 import { AuthorBio } from "@/components/author-bio";
 import { safeJsonLd } from "@/lib/utils";
 
@@ -71,6 +71,7 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  const tools = await getTools();
   const relatedToolSlug = getRelatedToolSlug(slug);
   // Only link to tools that are visible on the site
   const relatedTool = relatedToolSlug

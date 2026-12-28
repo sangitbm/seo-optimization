@@ -3,7 +3,8 @@ import { Hero } from "@/components/hero";
 import { ToolSearch } from "@/components/tool-search";
 import { ToolGrid } from "@/components/tool-grid";
 import { FAQSection } from "@/components/faq-section";
-import { getPopularTools, getRecentTools } from "@/lib/tools-data";
+import { getTools } from "@/lib/live-tools";
+import { recentTools as pickRecent } from "@/lib/tools-data";
 import { createWebsiteSchema, createFAQSchema } from "@/lib/structured-data";
 import { safeJsonLd } from "@/lib/utils";
 import { Shield, Zap, Globe } from "lucide-react";
@@ -33,9 +34,10 @@ const faqSchema = createFAQSchema([
   },
 ]);
 
-export default function HomePage() {
-  const popularTools = getPopularTools();
-  const recentTools = getRecentTools(6);
+export default async function HomePage() {
+  const tools = await getTools();
+  const popularTools = tools.filter((t) => t.popular);
+  const recentTools = pickRecent(tools, 6);
 
   return (
     <>

@@ -4,12 +4,14 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { PublicExtras } from '@/components/public-extras';
+import { ToolsProvider } from '@/components/tools-provider';
+import { getLiveOverrides } from '@/lib/live-tools';
 
-export default function NotFound() {
+export default async function NotFound() {
   // Unmatched URLs render here directly under the root layout (outside the
   // (site) route group), so add the site header and footer explicitly.
   return (
-    <>
+    <ToolsProvider overrides={await getLiveOverrides()}>
       <Header />
       <main className="flex-1">
         <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-background px-4 text-center">
@@ -31,6 +33,6 @@ export default function NotFound() {
       </main>
       <Footer />
       <PublicExtras newsletterPopup={false} />
-    </>
+    </ToolsProvider>
   );
 }

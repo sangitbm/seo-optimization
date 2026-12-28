@@ -14,11 +14,9 @@ import { CopyButton } from "@/components/copy-button";
 import { DownloadButton } from "@/components/download-button";
 import { ResetButton } from "@/components/reset-button";
 
-import { getToolBySlug } from "@/lib/tools-data";
+import { useTool } from "@/components/tools-provider";
 import { toast } from "sonner";
 import { isAbsoluteHttpUrl } from "@/lib/text-tools";
-
-const tool = getToolBySlug("robots-txt-generator")!;
 
 interface Rule {
   type: "Allow" | "Disallow";
@@ -79,6 +77,7 @@ const faqs = [
 ];
 
 export function RobotsTxtGeneratorTool() {
+  const tool = useTool("robots-txt-generator");
   const dict: any = {};
   const [blocks, setBlocks] = useState<UserAgentBlock[]>([{ ...defaultBlock, rules: [{ type: "Allow", path: "/" }] }]);
   const [sitemapUrl, setSitemapUrl] = useState("");
